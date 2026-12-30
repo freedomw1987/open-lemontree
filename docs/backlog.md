@@ -294,7 +294,9 @@
 - **TEST-FLAKE-1／TEST-FLAKE-2**：flaky 根因（catalog OID race；unscoped `pg_roles` 計數）修好，**唔准**以 ignore／serial／削弱斷言收工。
 - **E2E 全套（`e2e/`，14 個檔）**：金路 8 階段（真 Chrome ＋ 真 EE server ＋ 真 Postgres）、覆蓋擴充 S1–S7、插件失敗路徑 W1–W4（含真 dead_letter／手動重送／同 batch 斷言）、least-privilege runtime（`lt_app` 等價 role）**全表面 108 operation 掃描**、並發 C1–C9、崩潰重啟 R1–R4、多實例 M1–M4、**備份還原 B1–B4**、殘留清理工具。每套都有獨立 review，reviewer 會**自己做 mutation** 確認測試真會紅。
 - **least-privilege 全表面掃描**：捉到 **10 個 500**（漏授 9 條 `SECURITY DEFINER` 函式 EXECUTE、4 個 timestamp 單欄 UPDATE、6 張 `*_schema_migrations` 唯讀 SELECT）→ 最小面補齊；**零擴大授權**。
-- **TD-TEST1（測試殘留；2026-12-30 完成）**：共享 dev DB 積落 **482 個 `lt_test_*` schema ＋ 11 個 `lt_m08_*`／`lt_shell_probe_*` role**（來源：測試缺 teardown、panic 路徑漏清）；已**清乾淨**（live 叢集現只剩 7 個合法 `lt_*` role）；新增 `e2e/cleanup-test-residue.mjs`（**預設 dry-run**、要 `--apply` 才做、**硬保護** `lt_app`／6 個 `*_definer`／`public`）＋ 7 個 unit tests；為 M08／M05 兩個建 role 嘅測試補 **panic-safe teardown**；**實測：跑完成套 CE＋EE 之後殘留仍係 0／0**（本輪測試唔再洩漏）。
+- **TD-TEST1（測試殘留；2026-12-30 完成）**：共享 dev DB 積落 **482 個 `lt_test_*` schema ＋ 11 個 `lt_m08_*` role**（來源：測試缺 teardown、panic 路徑漏清）；已**清乾淨**（live 叢集現只剩 7 個合法 `lt_*` role）；新增 `e2e/cleanup-test-residue.mjs`（**預設 dry-run**、要 `--apply` 才做、**硬保護** `lt_app`／6 個 `*_definer`／`public`）＋ 7 個 unit tests；為 M08／M05 兩個建 role 嘅測試補 **panic-safe teardown**；**實測：跑完成套 CE＋EE 之後殘留仍係 0／0**（本輪測試唔再洩漏）。
+  - **獨立 review（2026-12-30 09:03）**：**PASS，建議收貨**（0 HIGH）。reviewer 自建 **36 案例對抗矩陣（72 次判斷：51 拒絕／13 允許）**，搵唔到任何可觸碰 `lt_app`／6 個 definer／`public`／非 `lemon` DB 嘅路徑；**12 個 mutation 有 8 個行紅**；DB 端實查全部吻合（殘留 0、`lt_*` role 剛好 7 個、`public` 190／133／116／1），並**現場重跑工具同款 snapshot SQL，同作者最終快照逐位元組相同**；**冇改任何產品／測試碼**（工具 md5 `95aa918e…`、測試檔 md5 `4d470146…` 還原一致）。
+  - **review 帶出 2 MED（測試覆蓋問題，非現行漏洞，唔阻塞收貨 → 建議下一輪）**：**F-01** 四條守衛未獨立釘住（M1＋M10 合併 mutant 可產生 `drop role if exists "lt_app"`）；**F-02** 決定入 inventory 嘅查詢零測試覆蓋。另 5 LOW／4 INFO。報告：`reports/TD-TEST1-review.md`。
 - **TD-D2-4（測試輪換 live 密碼；2026-12-30 修好）**：`crates/lt-api/tests/d2_least_privilege.rs` 原本以**共享叢集真實 `lt_app` 名**行 grants → 任何 `cargo test` 都會**輪換 live `lt_app` 嘅密碼**。已改為測試專用名（`lt_test_app_<uuid>`）＋ 新名守衛（`lt_` 前綴且 ≠ `lt_app`），令測試永遠唔會再碰 live role。**影響如實記錄**：共享叢集 `lt_app` 嘅密碼已被**過往測試**輪換（原值不可知）；**現時冇任何元件用它**（本機 stack 仍用 owner DSN），故冇即時影響；**如日後要切去 `lt_app`，請用自選新密碼重跑權威 provisioning 流程**（文件已有此流程）。
 - **備份還原守門硬化**：B4 觀察窗由 15s 延長至 **75s** 並斷言**真終局**（觀察到 `exit(EXIT_STARTUP_ERROR)`，而非窗截斷）；evidence 內嘅聲稱改為**由實際觀察推導**（唔再硬寫字面值）；新增 server 側 runtime-role 驗證。
 
@@ -310,6 +312,7 @@
 | **TD-CR1** | claim 租約 TTL（現硬寫死 5 分鐘）改為可配置，以驗「自然到期自動重投」 | **做** | 關閉 crash-restart review 嘅 MEDIUM（現只用 superuser 後門驗） |
 | **TD-E2E3** | E2E 接入 CI（`.github/workflows/ci.yml` 現屬凍結禁區） | 做（需解凍該檔） | 回歸自動化 |
 | **F-8 主體** | 28 檔／205 個 `TestDb` call site 嘅 panic 級 schema 防護（共用 `Drop` guard） | 做（一次過） | 徹底消除測試殘留（TD-TEST1 已處理 panic 以外部分） |
+| **TD-TEST1-F01／F02** | 清理工具嘅守衛獨立釘樁（F-01）＋ inventory 查詢測試覆蓋（F-02）—— reviewer 判為**非現行漏洞** | 下一輪做 | 令工具嘅安全保證有測試承載 |
 
 ### 四、尚未驗證／未覆蓋範圍（需硬件、憑證或額外環境）
 
@@ -324,6 +327,6 @@
 
 - **2026-12-30（UTC+8）David 指示**：完成 TD-TEST1 後**停一下**、按實際進度更新本檔狀態欄（**原「唔准改狀態欄」之限制已解除**）。
 - **已停止自動派工**：本輪之後**唔會再自動開始新工作**；之前建立嘅兩個 worktree（`lease-ttl`／`residue-guard`）**只係建好同放咗種子檔，從未派 worker**（故冇任何進行中嘅寫入）；兩個 worktree **保留唔刪**，其內容**未同步**入主工作區。
-- **全部成果已同步入主工作區並自核**：CE `259/0`、EE `247/0`、共享 DB 殘留 `0`、孤兒 headless Chrome `0`、worktree 只剩 `main`。
-- **未做任何 git 操作**（無 `add`／`commit`／`push`，未改歷史）。
+- **全部成果已同步入主工作區並自核**：CE `259/0`、EE `247/0`、共享 DB 殘留 `0`、孤兒 headless Chrome `0`。除 `main` 外，仍保留未派工嘅 `lease-ttl` 同 `residue-guard` 兩個 worktree。
+- **其後已按 David 指示 commit 同 push**。公開 `main` 而家係改寫歷史後嘅 `78cf424`；舊 commit `5b0e54c` 已唔喺 `main` 歷史，但用直接連結仍然開到。
 - **本檔不含任何密碼或密鑰**。

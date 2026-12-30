@@ -1,0 +1,83 @@
+=== TD-TEST1 coordinator evidence | main workspace | 2026-12-30 08:09:47 +0800 ===
+
+--- [E1] residue counts in shared lemon DB (now) ---
+lt_test_schemas|0
+lt_m08_roles|0
+lt_shell_probe_roles|0
+all_lt_roles|7
+idle_in_tx|0
+
+--- [E2] lt_app + definer fingerprints (md5 of SCRAM verifier -- NOT the password) ---
+lt_accounting_definer|f|f|f|f|<null>
+lt_app|t|f|f|f|92ea95ef7e24463603c889b46f45cdc8
+lt_enterprise_definer|f|f|f|f|<null>
+lt_inventory_definer|f|f|f|f|<null>
+lt_plugins_definer|f|f|f|f|<null>
+lt_pos_definer|f|f|f|f|<null>
+lt_purchasing_definer|f|f|f|f|<null>
+
+--- [E3] public schema object counts ---
+public_counts|190|133|1
+
+--- [E4] cleanup tool dry-run (default, no mutation) ---
+BEFORE database=lemon lt_test_schemas=0 test_roles=0 role_dependencies=0 active_test_roles=0
+MODE dry-run; protected roles=lt_app,lt_accounting_definer,lt_enterprise_definer,lt_inventory_definer,lt_plugins_definer,lt_pos_definer,lt_purchasing_definer; protected schemas=public
+PROJECTED_AFTER lt_test_schemas=0 test_roles=0 actions=0
+DRY_RUN_ONLY no database objects were changed; rerun with --apply to mutate
+
+--- [E5] cleanup tool unit tests ---
+# tests 7
+# pass 7
+# fail 0
+
+--- [E6] protection refusal matrix (pure functions, no DB) ---
+REFUSED  protected role lt_app present (apply=false) hard assertion: protected role must not be touched: lt_app
+REFUSED  protected role lt_app present (apply=true) hard assertion: protected role must not be touched: lt_app
+REFUSED  protected definer role present (apply=false) hard assertion: protected role must not be touched: lt_pos_definer
+REFUSED  protected definer role present (apply=true) hard assertion: protected role must not be touched: lt_pos_definer
+REFUSED  public schema targeted (apply=false) hard assertion: public schema is protected
+REFUSED  public schema targeted (apply=true) hard assertion: public schema is protected
+REFUSED  schema outside whitelist (apply=false) schema is outside the lt_test_ whitelist: sales_orders
+REFUSED  schema outside whitelist (apply=true) schema is outside the lt_test_ whitelist: sales_orders
+REFUSED  non-lemon database (apply=false) hard assertion: non-lemon inventory is forbidden
+
+'otherdb' !== 'lemon'
+
+REFUSED  non-lemon database (apply=true) hard assertion: non-lemon inventory is forbidden
+
+'otherdb' !== 'lemon'
+
+REFUSED  dependency on protected role (apply=false) hard assertion: protected role dependency: lt_app
+REFUSED  dependency on protected role (apply=true) hard assertion: protected role dependency: lt_app
+REFUSED  dependency in another db (apply=false) role dependency is outside lemon / in another database: lt_m08_aa
+
+'2' !== '1'
+
+REFUSED  dependency in another db (apply=true) role dependency is outside lemon / in another database: lt_m08_aa
+
+'2' !== '1'
+
+!!!ALLOWED!!!  active connection to test role (apply) (apply=false) 
+REFUSED  active connection to test role (apply) (apply=true) refusing active connection to test role(s): lt_m08_aa
++ actual - expected
+
++ [
++
+REFUSED  role outside whitelist (apply=false) role is outside the test-role whitelist: some_real_user
+REFUSED  role outside whitelist (apply=true) role is outside the test-role whitelist: some_real_user
+ALLOWED_COUNT=1 (expected 0)
+parseArgs([]) -> ACCEPTED 
+parseArgs(["--apply","--force"]) -> REJECTED usage: node e2e/cleanup-test-residue.mjs [--apply]; only --a
+parseArgs(["--force"]) -> REJECTED usage: node e2e/cleanup-test-residue.mjs [--apply]; only --a
+parseArgs(["--apply","x"]) -> REJECTED usage: node e2e/cleanup-test-residue.mjs [--apply]; only --a
+
+--- [E7] CE / EE suite result after TD-TEST1 (coordinator run) ---
+CE cargo test --workspace : 259 passed / 0 failed
+EE cargo test -p lt-api --features ee : 247 passed / 0 failed
+cargo fmt --all --check : OK
+
+--- [E8] pre-TD-TEST1 baseline commit for the two changed test files: eba2bac (2026-12-30 07:41) ---
+5b0e54c 2026-12-30 08:08 Record completed open-lemontree implementation and backlog progress
+eba2bac 2026-12-30 07:41 orca checkpoint ref=refs/orca/checkpoints/69d1dcaf300a59cb933a35ee/turn-5988069d91a190c8dcce
+e6df80c 2026-12-30 07:23 orca checkpoint ref=refs/orca/checkpoints/ce274d07b2ba7c9967ea0d35/turn-db56da0a92931b746b28
+

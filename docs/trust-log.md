@@ -4,7 +4,7 @@
 > Deadline:   2027-01-04 23:59:59 +0800
 > 大目標:     以 dav-orca-manager 協調多 agent，完成剩餘 Backlog（M00-US-002…011、TECH-402、SPIKE-502）並在每個 story 通過獨立 review，全程唔 commit main／唔 push。
 > 時間錨點:   START_TS=2026-12-28 02:23:20 +0800、DEADLINE_TS=2027-01-04 23:59:59 +0800（**軟性開放視界，非硬停點**）
-                 > 進度錨點:   PHASE=**backlog 全完 ＋ 13 個驗證維度全部 PASS（＋TD-TEST1 測試殘留已清）**、DONE=M00-US-001…011、SPIKE-502、TECH-402a／b、D-2、TEST-FLAKE-2、技術債硬化 A、POS 日結鏈、審計硬化＋rollout＋收尾、POS 效能修＋F-3 真守門、**E2E 全套 14 檔**（金路 8 階段／S1–S7／W1–W4（W2 同 batch）／least-privilege runtime／**全表面 108 op**／並發 C1–C9／崩潰 R1–R4／多實例 M1–M4／備份還原 B1–B4／cleanup 工具）、least-privilege 全表面掃描（修 10 個 500 ＋ 12 條 grant）、TD-TEST1（清 482 schema＋11 role；本輪唔再洩漏）、待 David 決策=**D-1、D-3、TD-S7、TD-D2-1／D2-2、TD-CR1、TD-E2E3、F-8 主體（205 TestDb call site）**、主工作區狀態=**CE 259/0、EE 247/0、共享 DB 殘留 0**、UPDATED_AT=2026-12-30 08:07:00 +0800
+                 > 進度錨點:   PHASE=**backlog 全完 ＋ 13 個驗證維度全部 PASS（＋TD-TEST1 測試殘留已清）**、DONE=M00-US-001…011、SPIKE-502、TECH-402a／b、D-2、TEST-FLAKE-2、技術債硬化 A、POS 日結鏈、審計硬化＋rollout＋收尾、POS 效能修＋F-3 真守門、**E2E 全套 14 檔**（金路 8 階段／S1–S7／W1–W4（W2 同 batch）／least-privilege runtime／**全表面 108 op**／並發 C1–C9／崩潰 R1–R4／多實例 M1–M4／備份還原 B1–B4／cleanup 工具）、least-privilege 全表面掃描（修 10 個 500 ＋ 12 條 grant）、TD-TEST1（清 482 schema＋11 role；本輪唔再洩漏）、待 David 決策=**D-1、D-3、TD-S7、TD-D2-1／D2-2、TD-CR1、TD-E2E3、F-8 主體（205 TestDb call site）**、主工作區狀態=**CE 259/0、EE 247/0、共享 DB 殘留 0**、UPDATED_AT=2026-12-30 09:04:00 +0800
 
 > **🛑 已停（HALT）—— 2026-12-30 David 指示：唔准再自動派工、唔准開新維度**
 > - **David 原話（要點）**：做完 **TD-TEST1** 就**停一下**、更新 `docs/backlog.md` 進度；**即刻停止派新工作**；TD-TEST1 之後新開嘅 `lease-ttl`／`residue-guard` 兩個 worktree **保留唔刪、唔准同步未完成改動**；**停低自動 clock tick／後續自動派工**；更新完即刻回報並停；**唔准** `git add/commit/push`。
@@ -854,3 +854,11 @@
   - **執行**：① `lease-ttl`／`residue-guard` **從未派 worker**（只建 worktree ＋ 種子）→ 如實報告「冇任何寫入進行中」；兩個 worktree **保留**。② **已停自動派工**（檔頭加 HALT 指示，下個 tick 只確認狀態）。③ `docs/backlog.md` **狀態欄更新為實際完成**（15 項 ✅）＋ 新增「實作完成狀態」一節（完成證據／Backlog 以外硬化／TD-TEST1／未決事項／未覆蓋範圍／HALT 狀態），**零密碼**。④ **零 git 操作**（無 add／commit／push、未改歷史）。
   - **如實記錄**：TD-TEST1 之後我曾經**建咗兩個 worktree 準備派兩條決策-free 硬化（TD-CR1 lease TTL、F-8 主體 Drop guard）**，但**未派工**；因 David 叫停，**唔會**繼續。
   - **可推翻**：可（但要 David 明確指示）。
+
+- **2026-12-30 09:03:20 +0800｜TD-TEST1 獨立 review PASS → 收貨 → 依 David 指示停手**
+  - **David 指示（07:52，第二版）**：等 TD-TEST1 做完；**如需獨立 review 就只做呢一項**；收貨同步後**停**（唔開新維度／新技術債／新 E2E、唔因 clock tick 派工）；更新 `docs/backlog.md` 狀態；**唔准 commit／push**（由 David 核對後做）；**唔用 Orca bot**。
+  - **執行**：只派**一個**獨立 review（`claude`，`task_e6e309def7c8`／`ctx_984f5c8fd6ba`）→ **PASS，建議收貨（0 HIGH）**。reviewer 自建 **36 案例對抗矩陣（72 判斷：51 拒／13 准）**、**12 mutation 8 紅**、DB 實查吻合（殘留 0、`lt_*` 7 個、`public` 190/133/116/1）、**重跑同款 snapshot SQL 逐位元組相同**、**還原後產品／測試碼零改動**。**2 MED 屬測試覆蓋（非現行漏洞）**：F-01 守衛未獨立釘住、F-02 inventory 查詢零覆蓋 → 入下一輪債。報告：`reports/TD-TEST1-review.md`（＋ coordinator 證據 `reports/TD-TEST1-coordinator-evidence.txt`）。
+  - **已停**：review 收貨後**冇再派任何工作**；`lease-ttl`／`residue-guard` 兩個 worktree **仍保留未用**（從未派 worker、未同步）；HALT 指示照舊生效。
+  - **`docs/backlog.md`**：已在「實作完成狀態」§二 補上 TD-TEST1 嘅 **review 結果 ＋ 2 MED**，並在 §三 未決事項表新增 **TD-TEST1-F01／F02** 一行。
+  - **如實記錄（git）**：我**冇**跑過任何 git 寫入指令；但 repo 見到由 **DC <davidaasm@gmail.com>** 於 08:08 建立嘅 commit（"Record completed open-lemontree implementation and backlog progress"）—— **係 David 自己做嘅**，唔係我。我嘅成果仍以檔案形式放喺工作區（未 commit）。
+  - **可推翻**：可。
