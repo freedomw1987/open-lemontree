@@ -1,0 +1,44 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Checking subtle v2.6.1
+    Checking futures-channel v0.3.34
+    Checking sync_wrapper v1.0.3
+    Checking try-lock v0.2.5
+    Checking ipnet v2.12.3
+    Checking tower v0.5.3
+    Checking axum-core v0.5.6
+    Checking want v0.3.2
+    Checking rustls v0.23.49
+    Checking digest v0.10.7
+    Checking password-hash v0.5.0
+    Checking hyper v1.13.1
+    Checking sha2 v0.10.9
+    Checking hmac v0.12.1
+    Checking blake2 v0.10.6
+    Checking tower-http v0.6.11
+    Checking argon2 v0.5.3
+    Checking hyper-util v0.1.22
+    Checking axum v0.8.9
+    Checking sqlx-core v0.9.1
+    Checking tokio-rustls v0.26.6
+    Checking hyper-rustls v0.27.11
+    Checking reqwest v0.12.28
+    Checking sqlx-postgres v0.9.1
+    Checking utoipa-axum v0.3.0
+    Checking utoipa-swagger-ui v10.0.2
+    Checking sqlx v0.9.1
+    Checking lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-core)
+    Checking lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-events)
+    Checking lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-foundation)
+    Checking lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+    Checking lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-accounting)
+    Checking lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-inventory)
+    Checking lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-catalog)
+    Checking lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-identity)
+    Checking lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-pos)
+    Checking lt-purchasing v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-purchasing)
+    Checking lt-plugins v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-plugins)
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.93s

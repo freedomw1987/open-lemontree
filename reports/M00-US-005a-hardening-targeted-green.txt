@@ -1,0 +1,77 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.72s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 15 tests
+test m06a_low1_permission_catalog_removes_dead_pos_codes ... ok
+test m06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts ... ok
+test m06a_hardening_pos_definer_acl_and_runtime_channel_are_narrowed ... ok
+test m06a_ac4_refund_reverses_gross_discount_tax_and_shipping_consistently ... ok
+test m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal ... ok
+test m06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles ... ok
+test m06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches ... ok
+test m06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row ... ok
+test m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly ... ok
+test m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation ... ok
+test m06a_medium2_fake_completed_order_insert_is_rejected_without_residue ... ok
+test m06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected ... ok
+test m06a_low2_pos_oversized_body_is_413_and_login_limit_is_unchanged ... ok
+test m06a_state_machine_pending_cancel_checkout_and_terminal_guards ... ok
+test m06a_permission_scope_and_input_guards_never_panic_or_write ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.64s
+
+     Running tests/m00_us_005a_review.rs (target/debug/deps/m00_us_005a_review-bc097ec90129687f)
+
+running 18 tests
+test rv_ac2_cross_organization_same_idempotency_key_is_isolated ... ok
+test rv_ac2_concurrent_same_key_single_order_and_payload_conflict_409 ... ok
+test rv_ac4_exact_decimal_and_json_number_rejected ... ok
+test rv_ac1_journal_lines_are_exact_balanced_and_traceable ... ok
+test rv_ac1_ar_line_carries_client_party ... ok
+test rv_ac1_atomicity_journal_stage_failure_leaves_zero_residue ... ok
+test rv_ac1_atomicity_commit_stage_failure_rolls_back_outbox_event ... ok
+test rv_ac5_day_close_matches_independent_sql_aggregation ... ok
+test rv_ac3_refund_restores_original_layer_and_db_blocks_over_refund ... ok
+test rv_concurrency_30_zero_oversell_and_full_ledger_recompute ... ok
+test rv_db_guard_gap_fake_completed_order_insert_is_accepted ... ok
+test rv_contract_oversized_body_is_json_not_plain_text ... ok
+test rv_contract_auth_scope_and_pagination_bounds ... ok
+test rv_db_guard_gap_ghost_return_can_inflate_refunded_total ... ok
+test rv_db_privilege_append_stock_ledger_is_narrowed_and_runtime_path_works ... ok
+test rv_db_guards_block_owner_and_runtime_role ... ok
+test rv_outbox_order_events_carry_actor_store_and_schema_version_1_0 ... ok
+test rv_permission_catalog_pos_legacy_codes_are_dead ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.40s
+
+    Checking lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-identity)
+    Checking lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-pos)
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+error: this expression creates a reference which is immediately dereferenced by the compiler
+    --> crates/lt-api/tests/m00_us_005a_review.rs:1249:21
+     |
+1249 |         order_input(&fx, "cash", "2", "100.00"),
+     |                     ^^^ help: change this to: `fx`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+     = note: `-D clippy::needless-borrow` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::needless_borrow)]`
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+    --> crates/lt-api/tests/m00_us_005a_review.rs:1303:24
+     |
+1303 |     assert_eq!(balance(&database, &fx).await, dec("8"), "庫存冇變");
+     |                        ^^^^^^^^^ help: change this to: `database`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: this expression creates a reference which is immediately dereferenced by the compiler
+    --> crates/lt-api/tests/m00_us_005a_review.rs:1303:35
+     |
+1303 |     assert_eq!(balance(&database, &fx).await, dec("8"), "庫存冇變");
+     |                                   ^^^ help: change this to: `fx`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_borrow
+
+error: could not compile `lt-api` (test "m00_us_005a_review") due to 3 previous errors

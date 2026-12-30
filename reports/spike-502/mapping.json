@@ -1,0 +1,4807 @@
+{
+  "spike": "SPIKE-502",
+  "scope": "code-only logical mapping; not verified against live MySQL DDL/data",
+  "mapping_kinds": {
+    "1:1": "direct semantic mapping after basic trim",
+    "transform": "conversion/crosswalk/type change required",
+    "split": "polymorphic or one-to-many regrouping required",
+    "custom_field": "requires pre-registered product/client Custom Field",
+    "opening_only": "only usable for approved cut-off snapshot; no detailed history import",
+    "archive": "no standard new-system landing zone; retain in evidence archive",
+    "gap": "business concept missing in current new core"
+  },
+  "table_count": 13,
+  "field_count": 479,
+  "mappings": [
+    {
+      "old_table": "product",
+      "old_column": "id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "transform",
+      "notes": "只作 organization／外部 ID crosswalk，不直接匯入。",
+      "old_evidence": "application/models/Product_mdl.php:13",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "website_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "transform",
+      "notes": "只作 organization／外部 ID crosswalk，不直接匯入。",
+      "old_evidence": "application/models/Product_mdl.php:14",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "languages_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:15",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "name",
+      "new_table": "products",
+      "new_column": "name",
+      "kind": "transform",
+      "notes": "僅在客戶確認 CMS product 對應存貨時可選映射；不可與 item 重複建檔。",
+      "old_evidence": "application/models/Product_mdl.php:16",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "product",
+      "old_column": "url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:17",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "content",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:18",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "info",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "route",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:20",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "departure",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:21",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "location",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:22",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "route_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:24",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "route_detail",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:25",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "price_info",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:26",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:27",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "memo2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:28",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "remove_policy",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:29",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "car_info",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:30",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "keyword",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:31",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "keyword2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:32",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "start_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:33",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image1_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:34",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image2_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:35",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image3_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:36",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image4_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:37",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image5_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:38",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image6_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:39",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image7_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:40",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image8_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:41",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image9_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:42",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image10_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:43",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image11_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:44",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image12_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:45",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image13_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:46",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image14_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:47",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image15_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:48",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image16_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:49",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image17_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:50",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image18_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:51",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image19_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:52",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "image20_url",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:53",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "code",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:55",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "is_member_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:56",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "lat",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:58",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "lng",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:59",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "is_feature",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:60",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "is_day",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:61",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "feature_image",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:62",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "currency",
+      "new_table": "products",
+      "new_column": "currency",
+      "kind": "transform",
+      "notes": "僅在客戶確認 CMS product 對應存貨時可選映射；不可與 item 重複建檔。",
+      "old_evidence": "application/models/Product_mdl.php:63",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "product",
+      "old_column": "price",
+      "new_table": "products",
+      "new_column": "price",
+      "kind": "transform",
+      "notes": "僅在客戶確認 CMS product 對應存貨時可選映射；不可與 item 重複建檔。",
+      "old_evidence": "application/models/Product_mdl.php:64",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "product",
+      "old_column": "unit",
+      "new_table": "products",
+      "new_column": "unit",
+      "kind": "transform",
+      "notes": "僅在客戶確認 CMS product 對應存貨時可選映射；不可與 item 重複建檔。",
+      "old_evidence": "application/models/Product_mdl.php:65",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "product",
+      "old_column": "status",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:66",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:67",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "user_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:68",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "rank",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:69",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "is_rel_item",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:70",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "publish_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:71",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:72",
+      "new_evidence": null
+    },
+    {
+      "old_table": "product",
+      "old_column": "created_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "CMS／展示產品欄位；新核心 CMS non-goal，標準遷移只封存。",
+      "old_evidence": "application/models/Product_mdl.php:73",
+      "new_evidence": null
+    },
+    {
+      "old_table": "item",
+      "old_column": "id",
+      "new_table": "products",
+      "new_column": "id",
+      "kind": "transform",
+      "notes": "舊整數 ID 經 crosswalk 換新 UUID；CSV 不直接提供。",
+      "old_evidence": "application/models/Item_mdl.php:13",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "website_id",
+      "new_table": "products",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization crosswalk。",
+      "old_evidence": "application/models/Item_mdl.php:14",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "supplier_id",
+      "new_table": "products",
+      "new_column": "custom_fields.supplier_id",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:15",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "item_category_id",
+      "new_table": "products",
+      "new_column": "custom_fields.item_category_id",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:16",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "symptom_id",
+      "new_table": "products",
+      "new_column": "custom_fields.symptom_id",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:17",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "code",
+      "new_table": "products",
+      "new_column": "sku",
+      "kind": "1:1",
+      "notes": "trim、必填、org 唯一。",
+      "old_evidence": "application/models/Item_mdl.php:18",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "name",
+      "new_table": "products",
+      "new_column": "name",
+      "kind": "1:1",
+      "notes": "trim 必填。",
+      "old_evidence": "application/models/Item_mdl.php:19",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "name2",
+      "new_table": "products",
+      "new_column": "custom_fields.name2",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:20",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "name3",
+      "new_table": "products",
+      "new_column": "custom_fields.name3",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:21",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "pos_code",
+      "new_table": "products",
+      "new_column": "barcode",
+      "kind": "1:1",
+      "notes": "舊空值／重複先清洗；新 barcode 必填且唯一。",
+      "old_evidence": "application/models/Item_mdl.php:22",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "weight",
+      "new_table": "products",
+      "new_column": "custom_fields.weight",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:23",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "floor",
+      "new_table": "products",
+      "new_column": "custom_fields.floor",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:24",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "price",
+      "new_table": "products",
+      "new_column": "price",
+      "kind": "transform",
+      "notes": "字串轉非負十進位、最多四位。",
+      "old_evidence": "application/models/Item_mdl.php:25",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "po_man_price",
+      "new_table": "products",
+      "new_column": "custom_fields.po_man_price",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:26",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "man_price",
+      "new_table": "products",
+      "new_column": "custom_fields.man_price",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:27",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "change_name_price",
+      "new_table": "products",
+      "new_column": "custom_fields.change_name_price",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:28",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "contract_price",
+      "new_table": "products",
+      "new_column": "custom_fields.contract_price",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:29",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "class_number",
+      "new_table": "products",
+      "new_column": "custom_fields.class_number",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:30",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "wholesale_price",
+      "new_table": "products",
+      "new_column": "custom_fields.wholesale_price",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:31",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "wholesale_price2",
+      "new_table": "products",
+      "new_column": "custom_fields.wholesale_price2",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:32",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "unit_id",
+      "new_table": "products",
+      "new_column": "unit",
+      "kind": "transform",
+      "notes": "join unit.name；不可匯整數 ID。",
+      "old_evidence": "application/models/Item_mdl.php:33",
+      "new_evidence": null
+    },
+    {
+      "old_table": "item",
+      "old_column": "item_type_id",
+      "new_table": "products",
+      "new_column": "custom_fields.item_type_id",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:34",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "color_id",
+      "new_table": "products",
+      "new_column": "custom_fields.color_id",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:35",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "brand_id",
+      "new_table": "products",
+      "new_column": "custom_fields.brand_id",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:36",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo",
+      "new_table": "products",
+      "new_column": "custom_fields.memo",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:37",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo2",
+      "new_table": "products",
+      "new_column": "custom_fields.memo2",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:38",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo3",
+      "new_table": "products",
+      "new_column": "custom_fields.memo3",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:39",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo4",
+      "new_table": "products",
+      "new_column": "custom_fields.memo4",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:40",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo5",
+      "new_table": "products",
+      "new_column": "custom_fields.memo5",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:41",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo6",
+      "new_table": "products",
+      "new_column": "custom_fields.memo6",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:42",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo7",
+      "new_table": "products",
+      "new_column": "custom_fields.memo7",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:43",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo8",
+      "new_table": "products",
+      "new_column": "custom_fields.memo8",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:44",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo9",
+      "new_table": "products",
+      "new_column": "custom_fields.memo9",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:45",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "memo10",
+      "new_table": "products",
+      "new_column": "custom_fields.memo10",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:46",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_pos",
+      "new_table": "products",
+      "new_column": "custom_fields.is_pos",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:47",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_production",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "可作屬性快照，但新核心無對應 lot／expiry／production 引擎。",
+      "old_evidence": "application/models/Item_mdl.php:48",
+      "new_evidence": null
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_stock",
+      "new_table": "products",
+      "new_column": "custom_fields.is_stock",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:49",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_temp",
+      "new_table": "products",
+      "new_column": "custom_fields.is_temp",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:50",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_subscription_plan",
+      "new_table": "products",
+      "new_column": "custom_fields.is_subscription_plan",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:51",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_lot",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "可作屬性快照，但新核心無對應 lot／expiry／production 引擎。",
+      "old_evidence": "application/models/Item_mdl.php:52",
+      "new_evidence": null
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_expire",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "可作屬性快照，但新核心無對應 lot／expiry／production 引擎。",
+      "old_evidence": "application/models/Item_mdl.php:53",
+      "new_evidence": null
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_ac",
+      "new_table": "products",
+      "new_column": "custom_fields.is_ac",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:54",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_gift",
+      "new_table": "products",
+      "new_column": "custom_fields.is_gift",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:55",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_feature",
+      "new_table": "products",
+      "new_column": "custom_fields.is_feature",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:56",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "is_product",
+      "new_table": "products",
+      "new_column": "custom_fields.is_product",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:57",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "alert_amount",
+      "new_table": "products",
+      "new_column": "custom_fields.alert_amount",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:58",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "photo_url1",
+      "new_table": "products",
+      "new_column": "custom_fields.photo_url1",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:59",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "photo_url2",
+      "new_table": "products",
+      "new_column": "custom_fields.photo_url2",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:60",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "photo_url3",
+      "new_table": "products",
+      "new_column": "custom_fields.photo_url3",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:61",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "photo_url4",
+      "new_table": "products",
+      "new_column": "custom_fields.photo_url4",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:62",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "photo_url5",
+      "new_table": "products",
+      "new_column": "custom_fields.photo_url5",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:63",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "photo_url6",
+      "new_table": "products",
+      "new_column": "custom_fields.photo_url6",
+      "kind": "custom_field",
+      "notes": "先按 website 確認語義並註冊 CF；價格／旗標不會驅動新核心計價或庫存行為。",
+      "old_evidence": "application/models/Item_mdl.php:64",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "enable",
+      "new_table": "products",
+      "new_column": "is_active",
+      "kind": "transform",
+      "notes": "標準 CSV 不收；預設 active，停用另走 CRUD／封存。",
+      "old_evidence": "application/models/Item_mdl.php:65",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "stripe_plan_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "支付整合 JSON 不進一般 CF。",
+      "old_evidence": "application/models/Item_mdl.php:66",
+      "new_evidence": null
+    },
+    {
+      "old_table": "item",
+      "old_column": "paypal_plan_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "支付整合 JSON 不進一般 CF。",
+      "old_evidence": "application/models/Item_mdl.php:67",
+      "new_evidence": null
+    },
+    {
+      "old_table": "item",
+      "old_column": "expired_at",
+      "new_table": "products",
+      "new_column": "custom_fields.expired_at",
+      "kind": "custom_field",
+      "notes": "可註冊 date CF，但不形成批次效期行為。",
+      "old_evidence": "application/models/Item_mdl.php:68",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "created_at",
+      "new_table": "products",
+      "new_column": "created_at",
+      "kind": "transform",
+      "notes": "標準匯入由新系統生成，不保留舊時間。",
+      "old_evidence": "application/models/Item_mdl.php:69",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "item",
+      "old_column": "updated_at",
+      "new_table": "products",
+      "new_column": "updated_at",
+      "kind": "transform",
+      "notes": "標準匯入由新系統生成，不保留舊時間。",
+      "old_evidence": "application/models/Item_mdl.php:70",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "id",
+      "new_table": "clients",
+      "new_column": "id",
+      "kind": "transform",
+      "notes": "舊整數 ID 經 crosswalk 換新 UUID。",
+      "old_evidence": "application/models/Client_mdl.php:13",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "client_level_id",
+      "new_table": "clients",
+      "new_column": "custom_fields.client_level_id",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:14",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "client_group_id",
+      "new_table": "clients",
+      "new_column": "custom_fields.client_group_id",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:15",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "website_id",
+      "new_table": "clients",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization crosswalk。",
+      "old_evidence": "application/models/Client_mdl.php:16",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "warehouse_id",
+      "new_table": "clients",
+      "new_column": "custom_fields.warehouse_id",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:17",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "card_id",
+      "new_table": "clients",
+      "new_column": "custom_fields.card_id",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:18",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "gender",
+      "new_table": "clients",
+      "new_column": "custom_fields.gender",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:19",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "birth_date",
+      "new_table": "clients",
+      "new_column": "custom_fields.birth_date",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:20",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "code",
+      "new_table": "clients",
+      "new_column": "code",
+      "kind": "1:1",
+      "notes": "trim／格式清洗；code org 唯一。",
+      "old_evidence": "application/models/Client_mdl.php:21",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "name",
+      "new_table": "clients",
+      "new_column": "name",
+      "kind": "transform",
+      "notes": "fullname 優先，否則組合 lastname/name；清除佔位 null 字串。",
+      "old_evidence": "application/models/Client_mdl.php:22",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "lastname",
+      "new_table": "clients",
+      "new_column": "name",
+      "kind": "transform",
+      "notes": "fullname 優先，否則組合 lastname/name；清除佔位 null 字串。",
+      "old_evidence": "application/models/Client_mdl.php:23",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "fullname",
+      "new_table": "clients",
+      "new_column": "name",
+      "kind": "transform",
+      "notes": "fullname 優先，否則組合 lastname/name；清除佔位 null 字串。",
+      "old_evidence": "application/models/Client_mdl.php:24",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "phone",
+      "new_table": "clients",
+      "new_column": "phone",
+      "kind": "1:1",
+      "notes": "trim／格式清洗；code org 唯一。",
+      "old_evidence": "application/models/Client_mdl.php:25",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "fax",
+      "new_table": "clients",
+      "new_column": "custom_fields.fax",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:26",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "email",
+      "new_table": "clients",
+      "new_column": "email",
+      "kind": "1:1",
+      "notes": "trim／格式清洗；code org 唯一。",
+      "old_evidence": "application/models/Client_mdl.php:27",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "email2",
+      "new_table": "clients",
+      "new_column": "custom_fields.email2",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:28",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "zone",
+      "new_table": "clients",
+      "new_column": "custom_fields.zone",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:29",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "street",
+      "new_table": "clients",
+      "new_column": "custom_fields.street",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:30",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "building",
+      "new_table": "clients",
+      "new_column": "custom_fields.building",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:31",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "floor",
+      "new_table": "clients",
+      "new_column": "custom_fields.floor",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:32",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "room",
+      "new_table": "clients",
+      "new_column": "custom_fields.room",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:33",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "address",
+      "new_table": "clients",
+      "new_column": "address",
+      "kind": "1:1",
+      "notes": "trim／格式清洗；code org 唯一。",
+      "old_evidence": "application/models/Client_mdl.php:34",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "country",
+      "new_table": "clients",
+      "new_column": "custom_fields.country",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:35",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "city",
+      "new_table": "clients",
+      "new_column": "custom_fields.city",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:36",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "state",
+      "new_table": "clients",
+      "new_column": "custom_fields.state",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:37",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "postal",
+      "new_table": "clients",
+      "new_column": "custom_fields.postal",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:38",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "child",
+      "new_table": "clients",
+      "new_column": "custom_fields.child",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:39",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "school",
+      "new_table": "clients",
+      "new_column": "custom_fields.school",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:40",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_man",
+      "new_table": "clients",
+      "new_column": "contact_name",
+      "kind": "transform",
+      "notes": "第一聯絡人。",
+      "old_evidence": "application/models/Client_mdl.php:41",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_phone",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_phone",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:42",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_email",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_email",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:43",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_man2",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_man2",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:44",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_phone2",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_phone2",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:45",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_email2",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_email2",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:46",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_man3",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_man3",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:47",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_phone3",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_phone3",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:48",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_email3",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_email3",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:49",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_man4",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_man4",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:50",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_phone4",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_phone4",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:51",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "contact_email4",
+      "new_table": "clients",
+      "new_column": "custom_fields.contact_email4",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:52",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "homemate",
+      "new_table": "clients",
+      "new_column": "custom_fields.homemate",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:53",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "memo",
+      "new_table": "clients",
+      "new_column": "custom_fields.memo",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:54",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "memo2",
+      "new_table": "clients",
+      "new_column": "custom_fields.memo2",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:55",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "memo3",
+      "new_table": "clients",
+      "new_column": "custom_fields.memo3",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:56",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "integral",
+      "new_table": "clients",
+      "new_column": "custom_fields.integral",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:57",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "id_number",
+      "new_table": "clients",
+      "new_column": "custom_fields.id_number",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:58",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "is_contact",
+      "new_table": "clients",
+      "new_column": "custom_fields.is_contact",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:59",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "is_credit_point",
+      "new_table": "clients",
+      "new_column": "custom_fields.is_credit_point",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:60",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "user_id",
+      "new_table": "clients",
+      "new_column": "custom_fields.user_id",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:61",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "credit_point",
+      "new_table": "clients",
+      "new_column": "custom_fields.credit_point",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:62",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "country_number",
+      "new_table": "clients",
+      "new_column": "custom_fields.country_number",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:63",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "username",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:64",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "password",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:65",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "login_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:66",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "is_chinese_treatment",
+      "new_table": "clients",
+      "new_column": "custom_fields.is_chinese_treatment",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:67",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "come_from",
+      "new_table": "clients",
+      "new_column": "custom_fields.come_from",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:68",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "enable",
+      "new_table": "clients",
+      "new_column": "is_active",
+      "kind": "transform",
+      "notes": "標準 CSV 不收；預設 active，停用另走 CRUD／封存。",
+      "old_evidence": "application/models/Client_mdl.php:69",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "type",
+      "new_table": "clients",
+      "new_column": "custom_fields.type",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:70",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "keyword",
+      "new_table": "clients",
+      "new_column": "custom_fields.keyword",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:71",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "stripe_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:72",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "stripe_subscription_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:73",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "index",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:74",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "stripe_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:75",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "stripe_subscription_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:76",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "paypal_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:77",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "paypal_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:78",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "asiapay_ref",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:79",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "wechat_membercard_code",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:80",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "status",
+      "new_table": "clients",
+      "new_column": "custom_fields.status",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:81",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "career",
+      "new_table": "clients",
+      "new_column": "custom_fields.career",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:82",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "lang",
+      "new_table": "clients",
+      "new_column": "custom_fields.lang",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:83",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "discount",
+      "new_table": "clients",
+      "new_column": "custom_fields.discount",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:84",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "show_price",
+      "new_table": "clients",
+      "new_column": "custom_fields.show_price",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:85",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "open_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "憑證／支付／會員整合資料不進標準 CF，另作安全評估。",
+      "old_evidence": "application/models/Client_mdl.php:87",
+      "new_evidence": null
+    },
+    {
+      "old_table": "client",
+      "old_column": "created_at",
+      "new_table": "clients",
+      "new_column": "created_at",
+      "kind": "transform",
+      "notes": "標準匯入由新系統生成。",
+      "old_evidence": "application/models/Client_mdl.php:89",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "updated_at",
+      "new_table": "clients",
+      "new_column": "updated_at",
+      "kind": "transform",
+      "notes": "標準匯入由新系統生成。",
+      "old_evidence": "application/models/Client_mdl.php:90",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "opened_at",
+      "new_table": "clients",
+      "new_column": "custom_fields.opened_at",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:91",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "client",
+      "old_column": "close_at",
+      "new_table": "clients",
+      "new_column": "custom_fields.close_at",
+      "kind": "custom_field",
+      "notes": "按行業註冊；ID 關聯先換名稱，未知旗標不可硬改 false。",
+      "old_evidence": "application/models/Client_mdl.php:92",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "transform",
+      "notes": "只作舊結餘 row crosswalk。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:13",
+      "new_evidence": null
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "website_id",
+      "new_table": "stock_ledger",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:14",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "item_id",
+      "new_table": "stock_ledger",
+      "new_column": "product_id",
+      "kind": "transform",
+      "notes": "item/SKU crosswalk。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:15",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "lot_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "新 ledger 無 lot；聚合後原批次只封存。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:16",
+      "new_evidence": null
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "warehouse_id",
+      "new_table": "stock_ledger",
+      "new_column": "warehouse_id",
+      "kind": "transform",
+      "notes": "warehouse code/UUID crosswalk。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:17",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "amount",
+      "new_table": "stock_ledger",
+      "new_column": "quantity",
+      "kind": "opening_only",
+      "notes": "按倉＋item 聚合；僅正數 opening，不可直接寫 balance。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:18",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "exchange_rate_id",
+      "new_table": "stock_ledger",
+      "new_column": "unit_cost",
+      "kind": "transform",
+      "notes": "只用於把成本換成基準幣；opening CSV 不收原幣。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:19",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "currency",
+      "new_table": "stock_ledger",
+      "new_column": "unit_cost",
+      "kind": "transform",
+      "notes": "只用於把成本換成基準幣；opening CSV 不收原幣。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:20",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "rate",
+      "new_table": "stock_ledger",
+      "new_column": "unit_cost",
+      "kind": "opening_only",
+      "notes": "成本換算，不直接匯入。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:21",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "cost",
+      "new_table": "stock_ledger",
+      "new_column": "unit_cost",
+      "kind": "opening_only",
+      "notes": "與 amount/rate 計加權基準成本；每 pair 一個期初 layer。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:22",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "opening dataset 無 memo。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:23",
+      "new_evidence": null
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "average_cost",
+      "new_table": "stock_ledger",
+      "new_column": "unit_cost",
+      "kind": "opening_only",
+      "notes": "只作加權成本交叉核對，不直接匯入。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:24",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "total_cost",
+      "new_table": "stock_ledger",
+      "new_column": "total_cost",
+      "kind": "opening_only",
+      "notes": "只作對帳，不直接寫入。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:25",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "transform",
+      "notes": "只納入批准的有效結餘。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:26",
+      "new_evidence": null
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "created_at",
+      "new_table": "stock_ledger",
+      "new_column": "occurred_at",
+      "kind": "archive",
+      "notes": "opening 不支援 backdate，只封存。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:27",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "warehouse_amount",
+      "old_column": "updated_at",
+      "new_table": "stock_ledger",
+      "new_column": "occurred_at",
+      "kind": "archive",
+      "notes": "opening 不支援 backdate，只封存。",
+      "old_evidence": "application/models/Warehouse_amount_mdl.php:28",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "id",
+      "new_table": "stock_ledger",
+      "new_column": "reference_id",
+      "kind": "transform",
+      "notes": "概念上換新 UUID／作 reference crosswalk；標準 opening 由 batch UUID 取代，不保留原單據 ID。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:12",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "code",
+      "new_table": "stock_ledger",
+      "new_column": "reference_id",
+      "kind": "transform",
+      "notes": "概念上換新 UUID／作 reference crosswalk；標準 opening 由 batch UUID 取代，不保留原單號。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:13",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "website_id",
+      "new_table": "stock_ledger",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization；歷史流水不在標準匯入範圍。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:14",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "entry_type",
+      "new_table": "stock_ledger",
+      "new_column": "reference_type",
+      "kind": "split",
+      "notes": "多態解析＋UUID crosswalk；opening 固定 reference_type=opening_balance。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:15",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "entry_id",
+      "new_table": "stock_ledger",
+      "new_column": "reference_id",
+      "kind": "split",
+      "notes": "多態解析＋UUID crosswalk；opening 固定 reference_type=opening_balance。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:16",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "direction",
+      "new_table": "stock_ledger",
+      "new_column": "quantity",
+      "kind": "opening_only",
+      "notes": "概念上 direction 決定符號、amount+extra 為數量；標準只遷截止結餘，不重放歷史。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:17",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "rel_type",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "另一組多態關聯，無通用新欄；不可當 product_id。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:18",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "rel_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "另一組多態關聯，無通用新欄；不可當 product_id。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "warehouse_id",
+      "new_table": "stock_ledger",
+      "new_column": "warehouse_id",
+      "kind": "opening_only",
+      "notes": "只作期初快照／成本換算證據；不逐筆重放。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:20",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "user_id",
+      "new_table": "stock_ledger",
+      "new_column": "actor_id",
+      "kind": "transform",
+      "notes": "新 opening actor 是匯入用戶，原員工另存。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:21",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "deliver_user_id",
+      "new_table": "stock_ledger",
+      "new_column": null,
+      "kind": "archive",
+      "notes": "新 opening actor 是匯入用戶，原員工另存。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:22",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "delivering_user_id",
+      "new_table": "stock_ledger",
+      "new_column": null,
+      "kind": "archive",
+      "notes": "新 opening actor 是匯入用戶，原員工另存。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:23",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:24",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "status",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:25",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "created_at",
+      "new_table": "stock_ledger",
+      "new_column": "occurred_at",
+      "kind": "opening_only",
+      "notes": "只作期初快照／成本換算證據；不逐筆重放。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:26",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_mdl.php:27",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "id",
+      "new_table": "stock_ledger",
+      "new_column": "reference_id",
+      "kind": "transform",
+      "notes": "概念上換新 UUID／作 reference crosswalk；標準 opening 由 batch UUID 取代，不保留原單據 ID。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:12",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "website_id",
+      "new_table": "stock_ledger",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization；歷史流水不在標準匯入範圍。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:13",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "warehouse_id",
+      "new_table": "stock_ledger",
+      "new_column": "warehouse_id",
+      "kind": "opening_only",
+      "notes": "只作期初快照／成本換算證據；不逐筆重放。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:14",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "stock_entry_id",
+      "new_table": "stock_ledger",
+      "new_column": "reference_id",
+      "kind": "transform",
+      "notes": "概念上換新 UUID／作 reference crosswalk；標準 opening 由 batch UUID 取代，不保留原單據 ID。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:15",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "entry_type",
+      "new_table": "stock_ledger",
+      "new_column": "reference_type",
+      "kind": "split",
+      "notes": "多態解析＋UUID crosswalk；opening 固定 reference_type=opening_balance。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:16",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "entry_id",
+      "new_table": "stock_ledger",
+      "new_column": "reference_id",
+      "kind": "split",
+      "notes": "多態解析＋UUID crosswalk；opening 固定 reference_type=opening_balance。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:17",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "entry_item_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "另一組多態關聯，無通用新欄；不可當 product_id。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:18",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "rel_type",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "另一組多態關聯，無通用新欄；不可當 product_id。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "rel_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "另一組多態關聯，無通用新欄；不可當 product_id。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:20",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "direction",
+      "new_table": "stock_ledger",
+      "new_column": "quantity",
+      "kind": "opening_only",
+      "notes": "概念上 direction 決定符號、amount+extra 為數量；標準只遷截止結餘，不重放歷史。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:21",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "item_id",
+      "new_table": "stock_ledger",
+      "new_column": "product_id",
+      "kind": "opening_only",
+      "notes": "只作期初快照／成本換算證據；不逐筆重放。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:22",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "lot_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "新 stock ledger 無完整 lot／expiry／UOM 明細。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:23",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "unit_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "新 stock ledger 無完整 lot／expiry／UOM 明細。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:24",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "lot_code",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "新 stock ledger 無完整 lot／expiry／UOM 明細。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:25",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:26",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "expired_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "新 stock ledger 無完整 lot／expiry／UOM 明細。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:27",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "lot_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "新 stock ledger 無完整 lot／expiry／UOM 明細。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:28",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "is_lot",
+      "new_table": null,
+      "new_column": null,
+      "kind": "gap",
+      "notes": "新 stock ledger 無完整 lot／expiry／UOM 明細。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:29",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "is_stock",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:30",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "amount",
+      "new_table": "stock_ledger",
+      "new_column": "quantity",
+      "kind": "opening_only",
+      "notes": "概念上 direction 決定符號、amount+extra 為數量；標準只遷截止結餘，不重放歷史。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:31",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "extra",
+      "new_table": "stock_ledger",
+      "new_column": "quantity",
+      "kind": "opening_only",
+      "notes": "概念上 direction 決定符號、amount+extra 為數量；標準只遷截止結餘，不重放歷史。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:32",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "cost",
+      "new_table": "stock_ledger",
+      "new_column": "unit_cost",
+      "kind": "opening_only",
+      "notes": "只作期初快照／成本換算證據；不逐筆重放。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:33",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "exchange_rate_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:34",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "currency",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:35",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "rate",
+      "new_table": "stock_ledger",
+      "new_column": "unit_cost",
+      "kind": "opening_only",
+      "notes": "只作期初快照／成本換算證據；不逐筆重放。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:36",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:37",
+      "new_evidence": null
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "created_at",
+      "new_table": "stock_ledger",
+      "new_column": "occurred_at",
+      "kind": "opening_only",
+      "notes": "只作期初快照／成本換算證據；不逐筆重放。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:38",
+      "new_evidence": "crates/lt-inventory/migrations/0001_inventory_init.sql"
+    },
+    {
+      "old_table": "stock_entry_item",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "狀態／幣種／時間等只作快照篩選與對帳；歷史流水無標準匯入。",
+      "old_evidence": "application/models/Stock_entry_item_mdl.php:39",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:17",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "website_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:18",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "code",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "order_code",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:20",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "client_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:21",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "warehouse_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:22",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "clinic_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:23",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "line",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:24",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "wechat",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:25",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "id_card",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:26",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "total",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:27",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "grown",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:28",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "child",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:29",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:30",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "memo2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:31",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "memo3",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:32",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "memo4",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:33",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "deliver_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:34",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "item_choice",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:35",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "full_number",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:36",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "passport_lastName",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:37",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "passport_firstname",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:38",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "item_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:39",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "company_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:40",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "address_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:41",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "discount_percent",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:42",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "subtotal",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:43",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "discount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:44",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "discount_value",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:45",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "shipping_fee",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:46",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "other_fee",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:47",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "gold_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:48",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "gold_price2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:49",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "gold_price3",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:50",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "total_amount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:51",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "exchange_rate_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:52",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "currency",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:53",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "rate",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:54",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "stripe_invoice_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:55",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "stripe_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:56",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "paypal_invoice_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:57",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "paypal_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:58",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "alipay_trade_no",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:59",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "wx_uepay_trade_no",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:60",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "fps_transaction_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:61",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "cybersource_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:62",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "upop_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:63",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "mpay_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:64",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "marsepay_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:65",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "marsepay_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:66",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "uepay_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:67",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "mpay_channel_type",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:68",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "asiapay_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:69",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "asiapay_ref",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:70",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "asiapay_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:71",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "fps_object",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:72",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "is_cook",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:73",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "is_recook",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:74",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "meal_amount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:75",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "meal_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:76",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "is_pay",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:77",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "is_m7",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:78",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "is_print",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:79",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "is_sick_leave",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:80",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "sick_start_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:81",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "sick_end_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:82",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "pickup_warehouse_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:83",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "pickup_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:84",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "user_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:85",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "user_id2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:86",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "user_id3",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:87",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "prepaired_user_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:88",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "prepaired_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:89",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "produced_user_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:90",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "produced_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:91",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "delivering_user_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:92",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "card_charge",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:93",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "card_charge_value",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:94",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "discount_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:95",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "complain_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:96",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "symptom_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:97",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "diagnosis_memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:98",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "type",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:99",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "show_qty",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:100",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "show_unit_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:101",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "show_subtotal",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:102",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:103",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "created_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:104",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "conclude_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_mdl.php:105",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:106",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order",
+      "old_column": "spec_offer",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_mdl.php:107",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:12",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "website_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:13",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "sale_order_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:14",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "client_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:15",
+      "new_evidence": "crates/lt-catalog/migrations/0001_catalog_init.sql"
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "warehouse_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:16",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "item_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:17",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "lot_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:18",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "lot_code",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "is_lot",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:20",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "is_stock",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:21",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "is_print",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:22",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "is_product",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:23",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "expired_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:24",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "installed_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:25",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:26",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "amount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:27",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "weight",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:28",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "amount_per_meal",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:29",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "meal_per_day",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:30",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "day",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:31",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "work_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:32",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "work_discount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:33",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "work_discount_value",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:34",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "man_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:35",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "change_name_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:36",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "contract_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:37",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "ac_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:39",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "company_ac_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:40",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "meeting_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:41",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "transport_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:42",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "other_ac_price",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:43",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "discount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:45",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "discount_value",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:46",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "subtotal",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:47",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "is_ac",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:48",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "extra",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:49",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "exchange_rate_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:50",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "currency",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:51",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "rate",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:52",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "memo",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:53",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "pos_tab_id_0",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:54",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "pos_tab_id_1",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:55",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "pos_tab_id_2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:56",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "pos_tab_id_3",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:57",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "pos_tab_id_4",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:58",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "pos_tab_id_5",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:59",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "pos_tab_id_6",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:60",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:61",
+      "new_evidence": null
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "created_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "opening_only",
+      "notes": "無訂單落點；只可與 receipts/journal 對帳後彙總截止 AR／會計，不可逐單重記收入。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:62",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "sale_order_item",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "現行新系統無銷售單／明細表或 POS endpoint；只封存。",
+      "old_evidence": "application/models/Sale_order_item_mdl.php:63",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account",
+      "old_column": "id",
+      "new_table": "accounts",
+      "new_column": "id",
+      "kind": "transform",
+      "notes": "舊 ID → 新 UUID crosswalk。",
+      "old_evidence": "application/models/Account_mdl.php:12",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "website_id",
+      "new_table": "accounts",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization。",
+      "old_evidence": "application/models/Account_mdl.php:13",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "uniq_code",
+      "new_table": "accounts",
+      "new_column": "code",
+      "kind": "transform",
+      "notes": "映射至標準科目碼，舊 code 留 crosswalk。",
+      "old_evidence": "application/models/Account_mdl.php:14",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "code",
+      "new_table": "accounts",
+      "new_column": "code",
+      "kind": "transform",
+      "notes": "映射至標準科目碼，舊 code 留 crosswalk。",
+      "old_evidence": "application/models/Account_mdl.php:15",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "name",
+      "new_table": "accounts",
+      "new_column": "name",
+      "kind": "1:1",
+      "notes": "科目名稱。",
+      "old_evidence": "application/models/Account_mdl.php:16",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_type",
+      "new_table": "journal_lines",
+      "new_column": "party_type",
+      "kind": "split",
+      "notes": "只解析 client/supplier；新每行一個 party。",
+      "old_evidence": "application/models/Account_mdl.php:17",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_id",
+      "new_table": "journal_lines",
+      "new_column": "party_id",
+      "kind": "split",
+      "notes": "舊關聯 ID → 新 party UUID；額外關聯只封存。",
+      "old_evidence": "application/models/Account_mdl.php:18",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_type2",
+      "new_table": "journal_lines",
+      "new_column": "party_type",
+      "kind": "archive",
+      "notes": "只解析 client/supplier；新每行一個 party。",
+      "old_evidence": "application/models/Account_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_id2",
+      "new_table": "journal_lines",
+      "new_column": "party_id",
+      "kind": "archive",
+      "notes": "舊關聯 ID → 新 party UUID；額外關聯只封存。",
+      "old_evidence": "application/models/Account_mdl.php:20",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_type3",
+      "new_table": "journal_lines",
+      "new_column": "party_type",
+      "kind": "archive",
+      "notes": "只解析 client/supplier；新每行一個 party。",
+      "old_evidence": "application/models/Account_mdl.php:21",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_id3",
+      "new_table": "journal_lines",
+      "new_column": "party_id",
+      "kind": "archive",
+      "notes": "舊關聯 ID → 新 party UUID；額外關聯只封存。",
+      "old_evidence": "application/models/Account_mdl.php:22",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_type4",
+      "new_table": "journal_lines",
+      "new_column": "party_type",
+      "kind": "archive",
+      "notes": "只解析 client/supplier；新每行一個 party。",
+      "old_evidence": "application/models/Account_mdl.php:23",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account",
+      "old_column": "rel_id4",
+      "new_table": "journal_lines",
+      "new_column": "party_id",
+      "kind": "archive",
+      "notes": "舊關聯 ID → 新 party UUID；額外關聯只封存。",
+      "old_evidence": "application/models/Account_mdl.php:24",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account",
+      "old_column": "type",
+      "new_table": "accounts",
+      "new_column": "account_type",
+      "kind": "transform",
+      "notes": "四類直接；另一套 enquity 轉 equity。",
+      "old_evidence": "application/models/Account_mdl.php:25",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "exchange_rate_id",
+      "new_table": "journal_entries",
+      "new_column": "exchange_rate",
+      "kind": "transform",
+      "notes": "幣種／匯率屬分錄而非科目；舊雙率需換算。",
+      "old_evidence": "application/models/Account_mdl.php:26",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "currency",
+      "new_table": "journal_entries",
+      "new_column": "base_currency",
+      "kind": "transform",
+      "notes": "幣種／匯率屬分錄而非科目；舊雙率需換算。",
+      "old_evidence": "application/models/Account_mdl.php:27",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "rate",
+      "new_table": "journal_entries",
+      "new_column": "exchange_rate",
+      "kind": "transform",
+      "notes": "幣種／匯率屬分錄而非科目；舊雙率需換算。",
+      "old_evidence": "application/models/Account_mdl.php:28",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "amount",
+      "new_table": "account_balances",
+      "new_column": "balance",
+      "kind": "opening_only",
+      "notes": "只作截止對帳，絕不直接寫 balance；由 opening journal 投影。",
+      "old_evidence": "application/models/Account_mdl.php:29",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "memo",
+      "new_table": "journal_entries",
+      "new_column": "memo",
+      "kind": "transform",
+      "notes": "期初彙總摘要；不是 accounts 欄。",
+      "old_evidence": "application/models/Account_mdl.php:30",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "enable",
+      "new_table": "accounts",
+      "new_column": "is_active",
+      "kind": "transform",
+      "notes": "已過帳科目只可停用。",
+      "old_evidence": "application/models/Account_mdl.php:31",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "updated_at",
+      "new_table": "accounts",
+      "new_column": "updated_at",
+      "kind": "archive",
+      "notes": "新 API 生成時間或不收舊值。",
+      "old_evidence": "application/models/Account_mdl.php:32",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account",
+      "old_column": "created_at",
+      "new_table": "accounts",
+      "new_column": "created_at",
+      "kind": "archive",
+      "notes": "新 API 生成時間或不收舊值。",
+      "old_evidence": "application/models/Account_mdl.php:33",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "id",
+      "new_table": "journal_entries",
+      "new_column": "source_id",
+      "kind": "transform",
+      "notes": "舊值經 crosswalk／時間時區轉換；標準只做期初彙總。",
+      "old_evidence": "application/models/General_ledger_mdl.php:12",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "rel_type",
+      "new_table": "journal_entries",
+      "new_column": "source_type",
+      "kind": "split",
+      "notes": "期初 source_type 必須 opening，原類型另存。",
+      "old_evidence": "application/models/General_ledger_mdl.php:13",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "rel_id",
+      "new_table": "journal_entries",
+      "new_column": "source_id",
+      "kind": "split",
+      "notes": "舊值經 crosswalk／時間時區轉換；標準只做期初彙總。",
+      "old_evidence": "application/models/General_ledger_mdl.php:14",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "website_id",
+      "new_table": "journal_entries",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "舊值經 crosswalk／時間時區轉換；標準只做期初彙總。",
+      "old_evidence": "application/models/General_ledger_mdl.php:15",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "memo",
+      "new_table": "journal_entries",
+      "new_column": "memo",
+      "kind": "1:1",
+      "notes": "舊值經 crosswalk／時間時區轉換；標準只做期初彙總。",
+      "old_evidence": "application/models/General_ledger_mdl.php:16",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "user_id",
+      "new_table": "journal_entries",
+      "new_column": "actor_id",
+      "kind": "transform",
+      "notes": "舊值經 crosswalk／時間時區轉換；標準只做期初彙總。",
+      "old_evidence": "application/models/General_ledger_mdl.php:17",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "只用於有效／反轉判斷或審計；新 journal append-only。",
+      "old_evidence": "application/models/General_ledger_mdl.php:18",
+      "new_evidence": null
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "只用於有效／反轉判斷或審計；新 journal append-only。",
+      "old_evidence": "application/models/General_ledger_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "general_ledger",
+      "old_column": "created_at",
+      "new_table": "journal_entries",
+      "new_column": "entry_date",
+      "kind": "transform",
+      "notes": "舊值經 crosswalk／時間時區轉換；標準只做期初彙總。",
+      "old_evidence": "application/models/General_ledger_mdl.php:20",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "舊行 ID／匯率關聯／狀態只作 crosswalk 或有效組判斷。",
+      "old_evidence": "application/models/Account_log_mdl.php:12",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "website_id",
+      "new_table": "journal_entries",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization。",
+      "old_evidence": "application/models/Account_log_mdl.php:13",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "general_ledger_id",
+      "new_table": "journal_lines",
+      "new_column": "entry_id",
+      "kind": "transform",
+      "notes": "同 GL 群組 → 新 entry UUID。",
+      "old_evidence": "application/models/Account_log_mdl.php:14",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "account_id",
+      "new_table": "journal_lines",
+      "new_column": "account_id",
+      "kind": "transform",
+      "notes": "account crosswalk。",
+      "old_evidence": "application/models/Account_log_mdl.php:15",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "exchange_rate_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "舊行 ID／匯率關聯／狀態只作 crosswalk 或有效組判斷。",
+      "old_evidence": "application/models/Account_log_mdl.php:16",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "currency",
+      "new_table": "journal_entries",
+      "new_column": "base_currency",
+      "kind": "transform",
+      "notes": "舊雙幣／雙率需先換算，必要時拆分錄。",
+      "old_evidence": "application/models/Account_log_mdl.php:17",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "rate",
+      "new_table": "journal_entries",
+      "new_column": "exchange_rate",
+      "kind": "transform",
+      "notes": "舊公式 amount/log_rate*rate；新只一組 entry rate。",
+      "old_evidence": "application/models/Account_log_mdl.php:18",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "log_exchange_rate_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "舊行 ID／匯率關聯／狀態只作 crosswalk 或有效組判斷。",
+      "old_evidence": "application/models/Account_log_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "log_currency",
+      "new_table": "journal_entries",
+      "new_column": "orig_currency",
+      "kind": "transform",
+      "notes": "舊雙幣／雙率需先換算，必要時拆分錄。",
+      "old_evidence": "application/models/Account_log_mdl.php:20",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "log_rate",
+      "new_table": "journal_entries",
+      "new_column": "exchange_rate",
+      "kind": "transform",
+      "notes": "舊公式 amount/log_rate*rate；新只一組 entry rate。",
+      "old_evidence": "application/models/Account_log_mdl.php:21",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "previous_amount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "只作對帳；新 balance 由 journal 投影。",
+      "old_evidence": "application/models/Account_log_mdl.php:22",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "direction",
+      "new_table": "journal_lines",
+      "new_column": "side",
+      "kind": "transform",
+      "notes": "in/out 按科目 normal balance 換 debit/credit，非固定 1:1。",
+      "old_evidence": "application/models/Account_log_mdl.php:23",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "amount",
+      "new_table": "journal_lines",
+      "new_column": "amount",
+      "kind": "transform",
+      "notes": "轉基準幣正數、最多四位；方向由 side。",
+      "old_evidence": "application/models/Account_log_mdl.php:24",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "current_amount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "只作對帳；新 balance 由 journal 投影。",
+      "old_evidence": "application/models/Account_log_mdl.php:25",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "舊行 ID／匯率關聯／狀態只作 crosswalk 或有效組判斷。",
+      "old_evidence": "application/models/Account_log_mdl.php:26",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "舊行 ID／匯率關聯／狀態只作 crosswalk 或有效組判斷。",
+      "old_evidence": "application/models/Account_log_mdl.php:27",
+      "new_evidence": null
+    },
+    {
+      "old_table": "account_log",
+      "old_column": "created_at",
+      "new_table": "journal_entries",
+      "new_column": "entry_date",
+      "kind": "transform",
+      "notes": "Unix → 簽認時區日期。",
+      "old_evidence": "application/models/Account_log_mdl.php:28",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "id",
+      "new_table": "journal_entries",
+      "new_column": "source_id",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；其他值經 crosswalk／另存。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:13",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "website_id",
+      "new_table": "journal_entries",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；其他值經 crosswalk／另存。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:14",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "warehouse_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "warehouse／狀態／更新時間無直接新欄。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:15",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "type",
+      "new_table": "journal_entries",
+      "new_column": "source_type",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；其他值經 crosswalk／另存。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:16",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "memo",
+      "new_table": "journal_entries",
+      "new_column": "memo",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；其他值經 crosswalk／另存。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:17",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "user_id",
+      "new_table": "journal_entries",
+      "new_column": "actor_id",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；其他值經 crosswalk／另存。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:18",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "warehouse／狀態／更新時間無直接新欄。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:19",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "warehouse／狀態／更新時間無直接新欄。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:20",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal_entry",
+      "old_column": "created_at",
+      "new_table": "journal_entries",
+      "new_column": "entry_date",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；其他值經 crosswalk／另存。",
+      "old_evidence": "application/models/Journal_entry_mdl.php:21",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "warehouse／行 ID／狀態／更新時間無直接新欄。",
+      "old_evidence": "application/models/Journal_mdl.php:12",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "website_id",
+      "new_table": "journal_entries",
+      "new_column": "organization_id",
+      "kind": "transform",
+      "notes": "website → organization。",
+      "old_evidence": "application/models/Journal_mdl.php:13",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "journal_entry_id",
+      "new_table": "journal_lines",
+      "new_column": "entry_id",
+      "kind": "transform",
+      "notes": "舊 ID → 新 UUID crosswalk。",
+      "old_evidence": "application/models/Journal_mdl.php:14",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "warehouse_id",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "warehouse／行 ID／狀態／更新時間無直接新欄。",
+      "old_evidence": "application/models/Journal_mdl.php:15",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "account_id",
+      "new_table": "journal_lines",
+      "new_column": "account_id",
+      "kind": "transform",
+      "notes": "舊 ID → 新 UUID crosswalk。",
+      "old_evidence": "application/models/Journal_mdl.php:16",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "account_code",
+      "new_table": "accounts",
+      "new_column": "code",
+      "kind": "transform",
+      "notes": "作科目 crosswalk；enquity 轉 equity。",
+      "old_evidence": "application/models/Journal_mdl.php:17",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "account_name",
+      "new_table": "accounts",
+      "new_column": "name",
+      "kind": "transform",
+      "notes": "作科目 crosswalk；enquity 轉 equity。",
+      "old_evidence": "application/models/Journal_mdl.php:18",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "account_type",
+      "new_table": "accounts",
+      "new_column": "account_type",
+      "kind": "transform",
+      "notes": "作科目 crosswalk；enquity 轉 equity。",
+      "old_evidence": "application/models/Journal_mdl.php:19",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_type",
+      "new_table": "journal_lines",
+      "new_column": "party_type",
+      "kind": "split",
+      "notes": "只解析 client/supplier。",
+      "old_evidence": "application/models/Journal_mdl.php:20",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_id",
+      "new_table": "journal_lines",
+      "new_column": "party_id",
+      "kind": "split",
+      "notes": "關聯舊 ID → 新 party UUID。",
+      "old_evidence": "application/models/Journal_mdl.php:21",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_type2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "額外多態關聯無新欄，完整封存。",
+      "old_evidence": "application/models/Journal_mdl.php:22",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_id2",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "額外多態關聯無新欄，完整封存。",
+      "old_evidence": "application/models/Journal_mdl.php:23",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_type3",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "額外多態關聯無新欄，完整封存。",
+      "old_evidence": "application/models/Journal_mdl.php:24",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_id3",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "額外多態關聯無新欄，完整封存。",
+      "old_evidence": "application/models/Journal_mdl.php:25",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_type4",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "額外多態關聯無新欄，完整封存。",
+      "old_evidence": "application/models/Journal_mdl.php:26",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rel_id4",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "額外多態關聯無新欄，完整封存。",
+      "old_evidence": "application/models/Journal_mdl.php:27",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "entry_type",
+      "new_table": "journal_entries",
+      "new_column": "source_type",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；原 type 留證。",
+      "old_evidence": "application/models/Journal_mdl.php:28",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "entry_id",
+      "new_table": "journal_entries",
+      "new_column": "source_id",
+      "kind": "transform",
+      "notes": "期初 source_type 固定 opening；原 type 留證。",
+      "old_evidence": "application/models/Journal_mdl.php:29",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "exchange_rate_id",
+      "new_table": "journal_entries",
+      "new_column": "exchange_rate",
+      "kind": "transform",
+      "notes": "換算成基準幣並保存原率證據。",
+      "old_evidence": "application/models/Journal_mdl.php:30",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "currency",
+      "new_table": "journal_entries",
+      "new_column": "orig_currency",
+      "kind": "transform",
+      "notes": "換算成基準幣並保存原率證據。",
+      "old_evidence": "application/models/Journal_mdl.php:31",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "rate",
+      "new_table": "journal_entries",
+      "new_column": "exchange_rate",
+      "kind": "transform",
+      "notes": "換算成基準幣並保存原率證據。",
+      "old_evidence": "application/models/Journal_mdl.php:32",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "direction",
+      "new_table": "journal_lines",
+      "new_column": "side",
+      "kind": "1:1",
+      "notes": "debit/credit 直接對應。",
+      "old_evidence": "application/models/Journal_mdl.php:33",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "amount",
+      "new_table": "journal_lines",
+      "new_column": "amount",
+      "kind": "transform",
+      "notes": "基準幣正數、最多四位。",
+      "old_evidence": "application/models/Journal_mdl.php:34",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    },
+    {
+      "old_table": "journal",
+      "old_column": "current_amount",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "只作對帳，不直接寫新 balance。",
+      "old_evidence": "application/models/Journal_mdl.php:35",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "enable",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "warehouse／行 ID／狀態／更新時間無直接新欄。",
+      "old_evidence": "application/models/Journal_mdl.php:36",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "updated_at",
+      "new_table": null,
+      "new_column": null,
+      "kind": "archive",
+      "notes": "warehouse／行 ID／狀態／更新時間無直接新欄。",
+      "old_evidence": "application/models/Journal_mdl.php:37",
+      "new_evidence": null
+    },
+    {
+      "old_table": "journal",
+      "old_column": "created_at",
+      "new_table": "journal_entries",
+      "new_column": "entry_date",
+      "kind": "transform",
+      "notes": "Unix → 簽認時區日期。",
+      "old_evidence": "application/models/Journal_mdl.php:38",
+      "new_evidence": "crates/lt-accounting/migrations/0001_accounting_init.sql"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.15s
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-03bf03020075c804)
+
+running 1 test
+M05_OP1_PROVISION round=1 rolcanlogin=true nosuperuser=true nocreatedb=true nocreaterole=true noinherit=true
+M05_OP1_PROVISION round=2 rolcanlogin=true nosuperuser=true nocreatedb=true nocreaterole=true noinherit=true
+M05_OP1_CONNECT before=FATAL_NOLOGIN after=current_user_lt_runtime_op1_7aad3fb2a19145ada098ead09e008916 definer_execute=5/5
+M05_ROLE_COUNT before=20 after=20 temporary_role_dropped=true
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+

@@ -1,0 +1,25 @@
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-identity)
+   Compiling lt-plugins v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-plugins)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.74s
+     Running unittests src/lib.rs (target/debug/deps/lt_plugins-1c47c52405d68370)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m07_unit.rs (target/debug/deps/m07_unit-d9f508e86ad8ca14)
+
+running 4 tests
+test m07_ac2_retry_backoff_is_bounded_exponential_and_never_infinite ... ok
+test m07_ac3_scope_mapping_does_not_turn_custom_field_write_into_full_catalog_admin ... ok
+test m07_dod1_signature_sha256_prefix_and_replay_window_are_real ... ok
+test m07_dod1_every_registered_event_has_v1_schema_and_versioned_envelope ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_plugins
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

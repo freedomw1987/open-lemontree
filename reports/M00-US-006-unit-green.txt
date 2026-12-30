@@ -1,0 +1,11 @@
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-catalog)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running tests/csv_io.rs (target/debug/deps/csv_io-c8a1437815fe5193)
+
+running 3 tests
+test m06_unit_json_flattens_custom_fields_without_float_arithmetic ... ok
+test m06_unit_malformed_inputs_are_structured_errors_not_panics ... ok
+test m06_unit_csv_bom_quotes_crlf_embedded_newline_round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

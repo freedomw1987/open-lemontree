@@ -1,0 +1,2 @@
+wrote /tmp/fix-f02-openapi.json
+OPENAPI_IDENTICAL

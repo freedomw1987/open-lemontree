@@ -1,0 +1,227 @@
+2026-12-29T20:43:01.434Z PREFLIGHT_PASS mode=surface chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome postgres_container=open-lemontree-postgres-1 ports=18230,18231,18232
+2026-12-29T20:43:01.509Z DB_CREATE name=lemon_e2e_65546_994c970720d9 live_db_used=false
+2026-12-29T20:43:01.513Z PROCESS_START lt-server-owner-migration pid=65590 log=/tmp/open-lemontree-e2e-runtime-role-surface/lt-server-owner-migration-65546-994c970720d9.log
+2026-12-29T20:43:03.002Z PROCESS_READY owner migration server url=http://127.0.0.1:18230/health
+2026-12-29T20:43:03.045Z DB_ASSERT source=owner migrations {"foundation":1,"identity":1,"catalog":1,"inventory":7,"accounting":7,"pos":8,"purchasing":3,"plugins":1,"enterprise":5}
+2026-12-29T20:43:03.049Z PROCESS_STOP lt-server-owner-migration exit=0 signal=none
+2026-12-29T20:43:03.049Z MIGRATION_OWNER_PASS runtime_dsn_used_for_ddl=false
+2026-12-29T20:43:03.688Z PROVISION RUNTIME_ROLE_PROVISION=START mode=DIRECT host=127.0.0.1 port=5433 role=lt_e2e_app schema=public
+2026-12-29T20:43:03.689Z PROVISION RUNTIME_ROLE_BOOTSTRAP=DIRECT host=127.0.0.1 port=5433
+2026-12-29T20:43:03.689Z PROVISION CREATE ROLE
+2026-12-29T20:43:03.689Z PROVISION ALTER ROLE
+2026-12-29T20:43:03.689Z PROVISION DO
+2026-12-29T20:43:03.689Z PROVISION RUNTIME_ROLE_PROVISION=PASS role=lt_e2e_app schema=public (role + schema DML + M04/M05 EXECUTE grants applied; safe to rerun)
+2026-12-29T20:43:03.689Z PROVISION NEXT: docker compose -f docker-compose.yml -f docker-compose.runtime-role.yml up -d
+2026-12-29T20:43:03.738Z ROLE_ASSERT lt_e2e_app|f|f
+2026-12-29T20:43:03.782Z ROLE_ATTRIBUTES t|f|f|f
+2026-12-29T20:43:03.859Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_create(uuid,uuid,text,text,text[],text,text,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:43:03.940Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_update(uuid,text,text,text[],boolean,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:43:04.008Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_deactivate(uuid,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:43:04.080Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_create_token(uuid,text,text[],timestamptz,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:43:04.147Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_revoke_token(uuid,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:43:04.222Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_validate_token(text) runtime_execute=t public_execute=f
+2026-12-29T20:43:04.310Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_resend_delivery(uuid,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:43:04.383Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_insert_delivery(uuid,uuid,text,text,timestamptz) runtime_execute=f public_execute=f
+2026-12-29T20:43:04.459Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_claim_deliveries(integer) runtime_execute=f public_execute=f
+2026-12-29T20:43:04.535Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_complete_attempt(uuid,integer,text,integer,integer,integer) runtime_execute=f public_execute=f
+2026-12-29T20:43:04.607Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_mark_delivered(uuid,integer) runtime_execute=f public_execute=f
+2026-12-29T20:43:04.681Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_schedule_retry(uuid,timestamptz) runtime_execute=f public_execute=f
+2026-12-29T20:43:04.753Z PLUGIN_COLUMN_PRIVILEGE plugin_secrets_select=f api_key_hash_select=f
+2026-12-29T20:43:04.753Z AUTHORITATIVE_PROVISION_PASS role=lt_e2e_app sha256=7f4dd33003e9ab6cdf1b2969e3eb0731eaba2b46268908e8bb0fd5ce9703118e
+2026-12-29T20:43:04.757Z SURFACE_OPENAPI total=108 reviewer_baseline=108 source=/Users/apple/orca/workspaces/open-lemontree/fix-f02/openapi/openapi.json
+2026-12-29T20:43:04.827Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_create_supplier(jsonb) runtime_execute=true public_execute=false
+2026-12-29T20:43:04.898Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_update_supplier(uuid,uuid,jsonb) runtime_execute=true public_execute=false
+2026-12-29T20:43:04.972Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_delete_supplier(uuid,uuid) runtime_execute=true public_execute=false
+2026-12-29T20:43:05.066Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_insert_receipt(jsonb,jsonb) runtime_execute=true public_execute=false
+2026-12-29T20:43:05.139Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_complete_receipt(uuid,uuid) runtime_execute=true public_execute=false
+2026-12-29T20:43:05.213Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_insert_return(jsonb,jsonb) runtime_execute=true public_execute=false
+2026-12-29T20:43:05.285Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_set_return_allocations(uuid,uuid,jsonb) runtime_execute=true public_execute=false
+2026-12-29T20:43:05.357Z SURFACE_FUNCTION_PRIVILEGE signature=purchasing_complete_return(uuid,uuid) runtime_execute=true public_execute=false
+2026-12-29T20:43:05.451Z SURFACE_FUNCTION_PRIVILEGE signature=append_purchase_return(uuid,uuid,uuid,uuid,numeric,uuid,uuid,jsonb) runtime_execute=true public_execute=false
+2026-12-29T20:43:05.494Z SURFACE_COLUMN_PRIVILEGE table=plugins column=updated_at privilege=UPDATE runtime_allowed=true
+2026-12-29T20:43:05.532Z SURFACE_COLUMN_PRIVILEGE table=plugin_api_tokens column=created_at privilege=UPDATE runtime_allowed=true
+2026-12-29T20:43:05.566Z SURFACE_COLUMN_PRIVILEGE table=webhook_deliveries column=updated_at privilege=UPDATE runtime_allowed=true
+2026-12-29T20:43:05.601Z SURFACE_COLUMN_PRIVILEGE table=suppliers column=updated_at privilege=UPDATE runtime_allowed=true
+2026-12-29T20:43:05.636Z SURFACE_TABLE_PRIVILEGE table=identity_schema_migrations privilege=SELECT runtime_allowed=true
+2026-12-29T20:43:05.671Z SURFACE_TABLE_PRIVILEGE table=catalog_schema_migrations privilege=SELECT runtime_allowed=true
+2026-12-29T20:43:05.703Z SURFACE_TABLE_PRIVILEGE table=inventory_schema_migrations privilege=SELECT runtime_allowed=true
+2026-12-29T20:43:05.747Z SURFACE_TABLE_PRIVILEGE table=accounting_schema_migrations privilege=SELECT runtime_allowed=true
+2026-12-29T20:43:05.788Z SURFACE_TABLE_PRIVILEGE table=pos_schema_migrations privilege=SELECT runtime_allowed=true
+2026-12-29T20:43:05.836Z SURFACE_TABLE_PRIVILEGE table=enterprise_schema_migrations privilege=SELECT runtime_allowed=true
+2026-12-29T20:43:05.836Z RUNTIME_SERVER_ENV DATABASE_URL=postgres://lt_e2e_app:<redacted>@127.0.0.1:5433/lemon_e2e_65546_994c970720d9 LT_MIGRATE_DATABASE_URL=postgres://owner:<redacted>@127.0.0.1:5433/lemon_e2e_65546_994c970720d9 owner_fallback=false
+2026-12-29T20:43:05.837Z PROCESS_START lt-server-runtime-role pid=66230 log=/tmp/open-lemontree-e2e-runtime-role-surface/lt-server-runtime-role-65546-994c970720d9.log
+2026-12-29T20:43:06.073Z PROCESS_READY runtime-role lt-server (no owner fallback) url=http://127.0.0.1:18230/health
+2026-12-29T20:43:06.076Z HTTP_ASSERT GET /health status=200
+2026-12-29T20:43:06.327Z HTTP_ASSERT POST /api/v1/setup status=201
+2026-12-29T20:43:06.608Z HTTP_ASSERT POST /api/v1/auth/login status=200
+2026-12-29T20:43:06.620Z HTTP_ASSERT GET /api/v1/auth/me status=200
+2026-12-29T20:43:06.662Z DB_ASSERT source=runtime login_user {"id":"8f5472f4-a345-4a51-8b99-6c5eb86c9548","email":"runtime-admin@lemon.test","active":true}
+2026-12-29T20:43:06.662Z RUNTIME_STEP1_PASS setup=201 login=200 me=200 db_user=8f5472f4-a345-4a51-8b99-6c5eb86c9548
+2026-12-29T20:43:06.676Z HTTP_ASSERT POST /api/v1/catalog/products status=201
+2026-12-29T20:43:06.695Z HTTP_ASSERT POST /api/v1/catalog/products status=201
+2026-12-29T20:43:06.714Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T20:43:06.724Z HTTP_ASSERT GET /api/v1/accounting/accounts?page=1&per_page=100 status=200
+2026-12-29T20:43:06.735Z HTTP_ASSERT POST /api/v1/accounting/accounts status=201
+2026-12-29T20:43:06.745Z HTTP_ASSERT POST /api/v1/accounting/accounts status=201
+2026-12-29T20:43:06.763Z HTTP_ASSERT POST /api/v1/accounting/journals status=201
+2026-12-29T20:43:06.772Z HTTP_ASSERT POST /api/v1/catalog/clients status=201
+2026-12-29T20:43:06.781Z HTTP_ASSERT POST /api/v1/catalog/clients status=201
+2026-12-29T20:43:06.789Z HTTP_ASSERT POST /api/v1/catalog/custom-fields status=201
+2026-12-29T20:43:06.796Z HTTP_ASSERT POST /api/v1/catalog/custom-fields status=201
+2026-12-29T20:43:06.805Z HTTP_ASSERT POST /api/v1/identity/roles status=201
+2026-12-29T20:43:06.815Z HTTP_ASSERT POST /api/v1/identity/roles status=201
+2026-12-29T20:43:07.054Z HTTP_ASSERT POST /api/v1/identity/employees status=201
+2026-12-29T20:43:07.300Z HTTP_ASSERT POST /api/v1/identity/employees status=201
+2026-12-29T20:43:07.315Z HTTP_ASSERT POST /api/v1/identity/stores status=201
+2026-12-29T20:43:07.334Z HTTP_ASSERT POST /api/v1/identity/stores status=201
+2026-12-29T20:43:07.358Z HTTP_ASSERT POST /api/v1/identity/warehouses status=201
+2026-12-29T20:43:07.379Z HTTP_ASSERT POST /api/v1/identity/warehouses status=201
+2026-12-29T20:43:07.397Z HTTP_ASSERT POST /api/v1/identity/warehouses status=201
+2026-12-29T20:43:07.406Z HTTP_ASSERT POST /api/v1/purchasing/suppliers status=201
+2026-12-29T20:43:07.417Z HTTP_ASSERT POST /api/v1/purchasing/suppliers status=201
+2026-12-29T20:43:07.455Z HTTP_ASSERT POST /api/v1/purchasing/purchase-orders status=201
+2026-12-29T20:43:07.467Z HTTP_ASSERT POST /api/v1/plugins status=201
+2026-12-29T20:43:07.476Z HTTP_ASSERT POST /api/v1/plugins status=201
+2026-12-29T20:43:07.485Z HTTP_ASSERT POST /api/v1/plugins/4bf87fcb-1f67-4308-afab-572b29a7fe92/tokens status=201
+2026-12-29T20:43:07.494Z HTTP_ASSERT POST /api/v1/plugins/4bf87fcb-1f67-4308-afab-572b29a7fe92/tokens status=201
+2026-12-29T20:43:07.509Z HTTP_ASSERT POST /api/v1/pos/orders status=201
+2026-12-29T20:43:07.523Z HTTP_ASSERT POST /api/v1/pos/orders status=201
+2026-12-29T20:43:07.560Z HTTP_ASSERT POST /api/v1/pos/checkout status=201
+2026-12-29T20:43:07.594Z HTTP_ASSERT POST /api/v1/pos/checkout status=201
+2026-12-29T20:43:07.606Z HTTP_ASSERT POST /api/v1/inventory/transfers status=201
+2026-12-29T20:43:07.618Z HTTP_ASSERT POST /api/v1/inventory/transfers status=201
+2026-12-29T20:43:07.630Z HTTP_ASSERT POST /api/v1/inventory/stock-takes status=201
+2026-12-29T20:43:07.640Z HTTP_ASSERT POST /api/v1/inventory/stock-takes status=201
+2026-12-29T20:43:07.649Z HTTP_ASSERT POST /api/v1/inventory/stock-takes/44f6a3c0-cbfa-45f8-92ad-7bd79579650a/submit status=200
+2026-12-29T20:43:07.658Z HTTP_ASSERT POST /api/v1/inventory/stock-takes status=201
+2026-12-29T20:43:10.789Z SURFACE_FIXTURES_PASS product=86322e9a-bd92-4074-90c8-f00667f2df98 order=64eba4f0-c563-4682-9392-8d0febf8b83a plugin=4bf87fcb-1f67-4308-afab-572b29a7fe92 deliveries=2
+2026-12-29T20:43:10.807Z SURFACE_RESULT GET /api/v1/accounting/accounts status=200 verdict=work
+2026-12-29T20:43:10.822Z SURFACE_RESULT POST /api/v1/accounting/accounts status=201 verdict=work
+2026-12-29T20:43:10.835Z SURFACE_RESULT PUT /api/v1/accounting/accounts/{id} status=200 verdict=work
+2026-12-29T20:43:10.845Z SURFACE_RESULT DELETE /api/v1/accounting/accounts/{id} status=204 verdict=work
+2026-12-29T20:43:10.856Z SURFACE_RESULT GET /api/v1/accounting/accounts/{id}/ledger status=200 verdict=work
+2026-12-29T20:43:10.867Z SURFACE_RESULT GET /api/v1/accounting/journals status=200 verdict=work
+2026-12-29T20:43:10.878Z SURFACE_RESULT POST /api/v1/accounting/journals status=201 verdict=work
+2026-12-29T20:43:10.886Z SURFACE_RESULT GET /api/v1/accounting/journals/{id} status=200 verdict=work
+2026-12-29T20:43:10.895Z SURFACE_RESULT POST /api/v1/accounting/journals/{id}/reverse status=201 verdict=work
+2026-12-29T20:43:10.907Z SURFACE_RESULT GET /api/v1/accounting/trial-balance status=200 verdict=work
+2026-12-29T20:43:11.151Z SURFACE_RESULT POST /api/v1/auth/login status=200 verdict=work
+2026-12-29T20:43:11.156Z SURFACE_RESULT GET /api/v1/auth/me status=200 verdict=work
+2026-12-29T20:43:11.161Z SURFACE_RESULT POST /api/v1/auth/refresh status=200 verdict=work
+2026-12-29T20:43:11.168Z SURFACE_RESULT GET /api/v1/catalog/clients status=200 verdict=work
+2026-12-29T20:43:11.176Z SURFACE_RESULT POST /api/v1/catalog/clients status=201 verdict=work
+2026-12-29T20:43:11.181Z SURFACE_RESULT GET /api/v1/catalog/clients/{id} status=200 verdict=work
+2026-12-29T20:43:11.189Z SURFACE_RESULT PUT /api/v1/catalog/clients/{id} status=200 verdict=work
+2026-12-29T20:43:11.197Z SURFACE_RESULT DELETE /api/v1/catalog/clients/{id} status=204 verdict=work
+2026-12-29T20:43:11.206Z SURFACE_RESULT PATCH /api/v1/catalog/clients/{id}/custom-fields status=200 verdict=work
+2026-12-29T20:43:11.213Z SURFACE_RESULT GET /api/v1/catalog/custom-fields status=200 verdict=work
+2026-12-29T20:43:11.219Z SURFACE_RESULT POST /api/v1/catalog/custom-fields status=201 verdict=work
+2026-12-29T20:43:11.224Z SURFACE_RESULT GET /api/v1/catalog/custom-fields/{id} status=200 verdict=work
+2026-12-29T20:43:11.231Z SURFACE_RESULT PUT /api/v1/catalog/custom-fields/{id} status=200 verdict=work
+2026-12-29T20:43:11.238Z SURFACE_RESULT DELETE /api/v1/catalog/custom-fields/{id} status=204 verdict=work
+2026-12-29T20:43:11.245Z SURFACE_RESULT GET /api/v1/catalog/products status=200 verdict=work
+2026-12-29T20:43:11.252Z SURFACE_RESULT POST /api/v1/catalog/products status=201 verdict=work
+2026-12-29T20:43:11.259Z SURFACE_RESULT GET /api/v1/catalog/products/barcode/{barcode} status=200 verdict=work
+2026-12-29T20:43:11.267Z SURFACE_RESULT PATCH /api/v1/catalog/products/custom-fields/{id} status=200 verdict=work
+2026-12-29T20:43:11.273Z SURFACE_RESULT GET /api/v1/catalog/products/{id} status=200 verdict=work
+2026-12-29T20:43:11.281Z SURFACE_RESULT PUT /api/v1/catalog/products/{id} status=200 verdict=work
+2026-12-29T20:43:11.288Z SURFACE_RESULT DELETE /api/v1/catalog/products/{id} status=204 verdict=work
+2026-12-29T20:43:11.298Z SURFACE_RESULT GET /api/v1/enterprise/audit-logs status=200 verdict=work
+2026-12-29T20:43:11.306Z SURFACE_RESULT GET /api/v1/enterprise/audit-logs/export status=200 verdict=work
+2026-12-29T20:43:11.311Z SURFACE_RESULT GET /api/v1/enterprise/backup-guide status=200 verdict=work
+2026-12-29T20:43:11.325Z SURFACE_RESULT GET /api/v1/enterprise/diagnostics status=200 verdict=work
+2026-12-29T20:43:11.330Z SURFACE_RESULT GET /api/v1/enterprise/features status=200 verdict=work
+2026-12-29T20:43:11.337Z SURFACE_RESULT POST /api/v1/enterprise/license status=200 verdict=work
+2026-12-29T20:43:11.342Z SURFACE_RESULT GET /api/v1/enterprise/status status=200 verdict=work
+2026-12-29T20:43:11.351Z SURFACE_RESULT GET /api/v1/identity/employees status=200 verdict=work
+2026-12-29T20:43:11.590Z SURFACE_RESULT POST /api/v1/identity/employees status=201 verdict=work
+2026-12-29T20:43:11.612Z SURFACE_RESULT PUT /api/v1/identity/employees/{id} status=200 verdict=work
+2026-12-29T20:43:11.622Z SURFACE_RESULT DELETE /api/v1/identity/employees/{id} status=204 verdict=work
+2026-12-29T20:43:11.628Z SURFACE_RESULT GET /api/v1/identity/permissions status=200 verdict=work
+2026-12-29T20:43:11.637Z SURFACE_RESULT GET /api/v1/identity/roles status=200 verdict=work
+2026-12-29T20:43:11.645Z SURFACE_RESULT POST /api/v1/identity/roles status=201 verdict=work
+2026-12-29T20:43:11.655Z SURFACE_RESULT PUT /api/v1/identity/roles/{id} status=200 verdict=work
+2026-12-29T20:43:11.664Z SURFACE_RESULT DELETE /api/v1/identity/roles/{id} status=204 verdict=work
+2026-12-29T20:43:11.670Z SURFACE_RESULT GET /api/v1/identity/stores status=200 verdict=work
+2026-12-29T20:43:11.678Z SURFACE_RESULT POST /api/v1/identity/stores status=201 verdict=work
+2026-12-29T20:43:11.686Z SURFACE_RESULT PUT /api/v1/identity/stores/{id} status=200 verdict=work
+2026-12-29T20:43:11.695Z SURFACE_RESULT DELETE /api/v1/identity/stores/{id} status=204 verdict=work
+2026-12-29T20:43:11.707Z SURFACE_RESULT GET /api/v1/identity/warehouses status=200 verdict=work
+2026-12-29T20:43:11.715Z SURFACE_RESULT POST /api/v1/identity/warehouses status=201 verdict=work
+2026-12-29T20:43:11.725Z SURFACE_RESULT PUT /api/v1/identity/warehouses/{id} status=200 verdict=work
+2026-12-29T20:43:11.733Z SURFACE_RESULT DELETE /api/v1/identity/warehouses/{id} status=204 verdict=work
+2026-12-29T20:43:11.743Z SURFACE_RESULT POST /api/v1/import-export/{dataset}/commit status=200 verdict=work
+2026-12-29T20:43:11.750Z SURFACE_RESULT POST /api/v1/import-export/{dataset}/dry-run status=200 verdict=work
+2026-12-29T20:43:11.759Z SURFACE_RESULT GET /api/v1/import-export/{dataset}/export status=200 verdict=work
+2026-12-29T20:43:11.763Z SURFACE_RESULT GET /api/v1/import-export/{dataset}/template status=200 verdict=work
+2026-12-29T20:43:11.772Z SURFACE_RESULT POST /api/v1/inventory/issues status=201 verdict=work
+2026-12-29T20:43:11.778Z SURFACE_RESULT GET /api/v1/inventory/products/{product_id}/layers status=200 verdict=work
+2026-12-29T20:43:11.785Z SURFACE_RESULT GET /api/v1/inventory/products/{product_id}/ledger status=200 verdict=work
+2026-12-29T20:43:11.794Z SURFACE_RESULT POST /api/v1/inventory/receipts status=201 verdict=work
+2026-12-29T20:43:11.800Z SURFACE_RESULT GET /api/v1/inventory/stock status=200 verdict=work
+2026-12-29T20:43:11.809Z SURFACE_RESULT POST /api/v1/inventory/stock-takes status=201 verdict=work
+2026-12-29T20:43:11.819Z SURFACE_RESULT POST /api/v1/inventory/stock-takes/{id}/approve status=200 verdict=work
+2026-12-29T20:43:11.825Z SURFACE_RESULT POST /api/v1/inventory/stock-takes/{id}/cancel status=200 verdict=work
+2026-12-29T20:43:11.832Z SURFACE_RESULT POST /api/v1/inventory/stock-takes/{id}/submit status=200 verdict=work
+2026-12-29T20:43:11.840Z SURFACE_RESULT POST /api/v1/inventory/transfers status=201 verdict=work
+2026-12-29T20:43:11.850Z SURFACE_RESULT POST /api/v1/inventory/transfers/{id}/cancel status=200 verdict=work
+2026-12-29T20:43:11.860Z SURFACE_RESULT POST /api/v1/inventory/transfers/{id}/complete status=200 verdict=work
+2026-12-29T20:43:11.864Z SURFACE_RESULT GET /api/v1/meta status=200 verdict=work
+2026-12-29T20:43:11.871Z SURFACE_RESULT GET /api/v1/plugins status=200 verdict=work
+2026-12-29T20:43:11.879Z SURFACE_RESULT POST /api/v1/plugins status=201 verdict=work
+2026-12-29T20:43:11.884Z SURFACE_RESULT GET /api/v1/plugins/events status=200 verdict=work
+2026-12-29T20:43:11.889Z SURFACE_RESULT GET /api/v1/plugins/scopes status=200 verdict=work
+2026-12-29T20:43:11.898Z SURFACE_RESULT PUT /api/v1/plugins/{id} status=200 verdict=work
+2026-12-29T20:43:11.906Z SURFACE_RESULT DELETE /api/v1/plugins/{id} status=204 verdict=work
+2026-12-29T20:43:11.912Z SURFACE_RESULT GET /api/v1/plugins/{id}/tokens status=200 verdict=work
+2026-12-29T20:43:11.920Z SURFACE_RESULT POST /api/v1/plugins/{id}/tokens status=201 verdict=work
+2026-12-29T20:43:11.929Z SURFACE_RESULT DELETE /api/v1/plugins/{id}/tokens/{token_id} status=204 verdict=work
+2026-12-29T20:43:11.960Z SURFACE_RESULT POST /api/v1/pos/checkout status=201 verdict=work
+2026-12-29T20:43:11.969Z SURFACE_RESULT GET /api/v1/pos/day-close status=200 verdict=work
+2026-12-29T20:43:11.976Z SURFACE_RESULT GET /api/v1/pos/day-close/entries status=200 verdict=work
+2026-12-29T20:43:11.984Z SURFACE_RESULT GET /api/v1/pos/day-close/receipt status=200 verdict=work
+2026-12-29T20:43:11.993Z SURFACE_RESULT GET /api/v1/pos/orders status=200 verdict=work
+2026-12-29T20:43:12.005Z SURFACE_RESULT POST /api/v1/pos/orders status=201 verdict=work
+2026-12-29T20:43:12.012Z SURFACE_RESULT GET /api/v1/pos/orders/{id} status=200 verdict=work
+2026-12-29T20:43:12.024Z SURFACE_RESULT POST /api/v1/pos/orders/{id}/cancel status=200 verdict=work
+2026-12-29T20:43:12.050Z SURFACE_RESULT POST /api/v1/pos/orders/{id}/checkout status=201 verdict=work
+2026-12-29T20:43:12.057Z SURFACE_RESULT GET /api/v1/pos/orders/{id}/receipt status=200 verdict=work
+2026-12-29T20:43:12.083Z SURFACE_RESULT POST /api/v1/pos/orders/{id}/returns status=201 verdict=work
+2026-12-29T20:43:12.090Z SURFACE_RESULT GET /api/v1/pos/products status=200 verdict=work
+2026-12-29T20:43:12.099Z SURFACE_RESULT GET /api/v1/purchasing/purchase-orders status=200 verdict=work
+2026-12-29T20:43:12.121Z SURFACE_RESULT POST /api/v1/purchasing/purchase-orders status=201 verdict=work
+2026-12-29T20:43:12.129Z SURFACE_RESULT GET /api/v1/purchasing/purchase-orders/{id} status=200 verdict=work
+2026-12-29T20:43:12.160Z SURFACE_RESULT POST /api/v1/purchasing/purchase-orders/{id}/returns status=201 verdict=work
+2026-12-29T20:43:12.167Z SURFACE_RESULT GET /api/v1/purchasing/suppliers status=200 verdict=work
+2026-12-29T20:43:12.174Z SURFACE_RESULT POST /api/v1/purchasing/suppliers status=201 verdict=work
+2026-12-29T20:43:12.179Z SURFACE_RESULT GET /api/v1/purchasing/suppliers/{id} status=200 verdict=work
+2026-12-29T20:43:12.187Z SURFACE_RESULT PUT /api/v1/purchasing/suppliers/{id} status=200 verdict=work
+2026-12-29T20:43:12.194Z SURFACE_RESULT DELETE /api/v1/purchasing/suppliers/{id} status=204 verdict=work
+2026-12-29T20:43:12.421Z SURFACE_RESULT POST /api/v1/setup status=403 verdict=authz_normal
+2026-12-29T20:43:12.427Z SURFACE_RESULT GET /api/v1/setup/status status=200 verdict=work
+2026-12-29T20:43:12.443Z SURFACE_RESULT GET /api/v1/webhooks/deliveries status=200 verdict=work
+2026-12-29T20:43:12.455Z SURFACE_RESULT POST /api/v1/webhooks/deliveries/resend-batch status=200 verdict=work
+2026-12-29T20:43:12.464Z SURFACE_RESULT POST /api/v1/webhooks/deliveries/{id}/resend status=200 verdict=work
+2026-12-29T20:43:12.467Z SURFACE_RESULT GET /health status=200 verdict=work
+2026-12-29T20:43:12.468Z SURFACE_SCAN_COMPLETE total=108 executed=108 counts={"work":107,"authz_normal":1,"input_state":0,"BUG":0,"unexpected":0} report=/tmp/open-lemontree-e2e-runtime-role-surface/surface-results-65546-994c970720d9.md
+2026-12-29T20:43:12.530Z SURFACE_NEGATIVE_PASS plugin_secrets_select error=ERROR:  permission denied for table plugin_secrets
+2026-12-29T20:43:12.567Z SURFACE_NEGATIVE_PASS plugin_api_key_hash_select error=ERROR:  permission denied for table plugins
+2026-12-29T20:43:12.603Z SURFACE_NEGATIVE_PASS plugins_row_lock_is_not_direct_write error=ERROR:  permission denied for table plugins
+2026-12-29T20:43:12.638Z SURFACE_NEGATIVE_PASS plugin_tokens_row_lock_is_not_direct_write error=ERROR:  permission denied for table plugin_api_tokens
+2026-12-29T20:43:12.673Z SURFACE_NEGATIVE_PASS deliveries_row_lock_is_not_direct_write error=ERROR:  permission denied for table webhook_deliveries
+2026-12-29T20:43:12.709Z SURFACE_NEGATIVE_PASS suppliers_row_lock_is_not_direct_write error=ERROR:  permission denied for table suppliers
+2026-12-29T20:43:12.747Z SURFACE_NEGATIVE_PASS plugins_granted_column_direct_write error=ERROR:  direct plugin writes are forbidden; use SECURITY DEFINER plugin functions | CONTEXT:  PL/pgSQL function plugin_guard_plugin_write() line 4 at RAISE
+2026-12-29T20:43:12.783Z SURFACE_NEGATIVE_PASS plugin_tokens_granted_column_direct_write error=ERROR:  direct plugin token writes are forbidden; use SECURITY DEFINER plugin functions | CONTEXT:  PL/pgSQL function plugin_guard_token_write() line 4 at RAISE
+2026-12-29T20:43:12.818Z SURFACE_NEGATIVE_PASS deliveries_granted_column_direct_write error=ERROR:  direct webhook delivery writes are forbidden; use SECURITY DEFINER plugin functions | CONTEXT:  PL/pgSQL function plugin_guard_delivery_write() line 13 at RAISE
+2026-12-29T20:43:12.855Z SURFACE_NEGATIVE_PASS suppliers_granted_column_direct_write error=ERROR:  direct purchasing writes are forbidden; use SECURITY DEFINER purchasing functions | CONTEXT:  PL/pgSQL function purchasing_assert_controlled_write() line 4 at RAISE | SQL statement "SELECT purchasing_assert_controlled_write()" | PL/pgSQL function purchasing_guard_mutation() line 2 at PERFORM
+2026-12-29T20:43:12.890Z SURFACE_ROW_LOCK_PASS table=plugins granted_column=updated_at
+2026-12-29T20:43:12.924Z SURFACE_ROW_LOCK_PASS table=plugin_api_tokens granted_column=created_at
+2026-12-29T20:43:12.959Z SURFACE_ROW_LOCK_PASS table=webhook_deliveries granted_column=updated_at
+2026-12-29T20:43:12.993Z SURFACE_ROW_LOCK_PASS table=suppliers granted_column=updated_at
+2026-12-29T20:43:12.993Z E2E_RUNTIME_SURFACE_PASS total=108 bug=0
+2026-12-29T20:43:12.996Z PROCESS_STOP lt-server-runtime-role exit=0 signal=none
+2026-12-29T20:43:13.469Z DB_DROP name=lemon_e2e_65546_994c970720d9 verified=true
+2026-12-29T20:43:13.523Z ROLE_DROP name=lt_e2e_app verified=true
+2026-12-29T20:43:13.686Z ORPHAN_ASSERT orphans=0 killed=0 remaining=0 scope=current_run
+2026-12-29T20:43:13.686Z CLEANUP_ASSERT residual_processes=0 occupied_ports=0 unknown_ports=0 lemon_e2e_dbs=0 runtime_roles=0 idle_in_transaction=0 database_dropped=true role_dropped=true
+2026-12-29T20:43:13.687Z E2E_RUNTIME_ROLE_PASS mode=surface duration_ms=12436 evidence=/tmp/open-lemontree-e2e-runtime-role-surface/evidence-65546-994c970720d9.json

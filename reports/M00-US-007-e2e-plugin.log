@@ -1,0 +1,2 @@
+{"plugin":"jewelry-gia","listening":19100,"core_url":"http://127.0.0.1:18107","record_file":"/Users/apple/orca/workspaces/open-lemontree/us-007-fix3-dispatcher/reports/M00-US-007-e2e-plugin-records.jsonl"}
+{"recorded_at":"2026-12-28T19:16:38.998Z","event_id":"1ff2a7cf-a329-48fc-bce1-4e5ddb577cf6","product_id":"4ae03e05-df32-4227-b55b-02971f2ee7f4","certificate":"GIA-24891022","signature_verified":true,"action":"verified","result":"valid","reason":"format_ok"}

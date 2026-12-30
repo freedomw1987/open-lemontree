@@ -1,0 +1,209 @@
+
+added 48 packages, and audited 55 packages in 666ms
+
+11 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> open-lemontree-web-admin@0.1.0 typecheck
+> tsc --noEmit
+
+
+> open-lemontree-web-admin@0.1.0 lint
+> oxlint
+
+
+> open-lemontree-web-admin@0.1.0 test
+> node --test src/*.test.ts
+
+TAP version 13
+# Subtest: M05 amount fields never silently coerce blank, zero, negative or excess scale
+ok 1 - M05 amount fields never silently coerce blank, zero, negative or excess scale
+  ---
+  duration_ms: 1.028625
+  type: 'test'
+  ...
+# Subtest: M05 accounting query keeps exact date and party filters with bounded pagination inputs
+ok 2 - M05 accounting query keeps exact date and party filters with bounded pagination inputs
+  ---
+  duration_ms: 0.214625
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL sends status=all for products, clients and schemas
+ok 3 - M03 catalog list URL sends status=all for products, clients and schemas
+  ---
+  duration_ms: 0.518167
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL keeps active-by-default when status is omitted
+ok 4 - M03 catalog list URL keeps active-by-default when status is omitted
+  ---
+  duration_ms: 0.065958
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL sends status=all for every namespace
+ok 5 - M02 identity list URL sends status=all for every namespace
+  ---
+  duration_ms: 0.1455
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL omits status when it is not provided
+ok 6 - M02 identity list URL omits status when it is not provided
+  ---
+  duration_ms: 0.09325
+  type: 'test'
+  ...
+# Subtest: M08 AC-4 expired license renders renewal reminder without hiding CE
+ok 7 - M08 AC-4 expired license renders renewal reminder without hiding CE
+  ---
+  duration_ms: 0.438209
+  type: 'test'
+  ...
+# Subtest: M08 grace and invalid states have distinct honest reminders
+ok 8 - M08 grace and invalid states have distinct honest reminders
+  ---
+  duration_ms: 0.073416
+  type: 'test'
+  ...
+# Subtest: M08 audit query preserves actor/time filters and bounds pagination
+ok 9 - M08 audit query preserves actor/time filters and bounds pagination
+  ---
+  duration_ms: 14.401334
+  type: 'test'
+  ...
+# Subtest: M06 import/export page builds real endpoint paths and bounded export pagination
+ok 10 - M06 import/export page builds real endpoint paths and bounded export pagination
+  ---
+  duration_ms: 0.980833
+  type: 'test'
+  ...
+# Subtest: M06 dry-run table keeps exact row, field, code and 98/100 summary
+ok 11 - M06 dry-run table keeps exact row, field, code and 98/100 summary
+  ---
+  duration_ms: 0.166375
+  type: 'test'
+  ...
+# Subtest: M04 inventory overview query preserves filters and exact pagination
+ok 12 - M04 inventory overview query preserves filters and exact pagination
+  ---
+  duration_ms: 0.921583
+  type: 'test'
+  ...
+# Subtest: M04 product ledger and layers use their distinct paginated routes
+ok 13 - M04 product ledger and layers use their distinct paginated routes
+  ---
+  duration_ms: 0.162708
+  type: 'test'
+  ...
+# Subtest: M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+ok 14 - M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+  ---
+  duration_ms: 6.454625
+  type: 'test'
+  ...
+# Subtest: M04 M-09 explicit stock-take cost remains independent and precise
+ok 15 - M04 M-09 explicit stock-take cost remains independent and precise
+  ---
+  duration_ms: 0.091292
+  type: 'test'
+  ...
+# Subtest: M07 UI subscriptions accept only server-defined event schemas
+ok 16 - M07 UI subscriptions accept only server-defined event schemas
+  ---
+  duration_ms: 0.987292
+  type: 'test'
+  ...
+# Subtest: M07 API key and HMAC secret exist only in one-time credential state
+ok 17 - M07 API key and HMAC secret exist only in one-time credential state
+  ---
+  duration_ms: 0.117917
+  type: 'test'
+  ...
+# Subtest: M07 dead-letter URL preserves filters and bounded pagination
+ok 18 - M07 dead-letter URL preserves filters and bounded pagination
+  ---
+  duration_ms: 0.142292
+  type: 'test'
+  ...
+# Subtest: M07 batch resend selects dead letters only and destructive actions confirm
+ok 19 - M07 batch resend selects dead letters only and destructive actions confirm
+  ---
+  duration_ms: 0.06875
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# An update to Root inside a test was not wrapped in act(...).
+# When testing, code that causes React state updates should be wrapped into act(...):
+# act(() => {
+#   /* fire events that update state */
+# });
+# /* assert on the output */
+# This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: M07 page render restricts event choices and shows credentials exactly once
+ok 20 - M07 page render restricts event choices and shows credentials exactly once
+  ---
+  duration_ms: 14.523
+  type: 'test'
+  ...
+# An update to Root inside a test was not wrapped in act(...).
+# When testing, code that causes React state updates should be wrapped into act(...):
+# act(() => {
+#   /* fire events that update state */
+# });
+# /* assert on the output */
+# This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+# Subtest: M07 page dead-letter resend requires second confirmation before API mutation
+ok 21 - M07 page dead-letter resend requires second confirmation before API mutation
+  ---
+  duration_ms: 8.0885
+  type: 'test'
+  ...
+# Subtest: M09 filter and pagination query preserves supplier, keyword, status and bounds
+ok 22 - M09 filter and pagination query preserves supplier, keyword, status and bounds
+  ---
+  duration_ms: 0.909375
+  type: 'test'
+  ...
+# Subtest: M09 multi-line total uses decimal-string arithmetic without floating point
+ok 23 - M09 multi-line total uses decimal-string arithmetic without floating point
+  ---
+  duration_ms: 0.389833
+  type: 'test'
+  ...
+# Subtest: M09 return cap is based on cumulative returned quantity
+ok 24 - M09 return cap is based on cumulative returned quantity
+  ---
+  duration_ms: 0.101917
+  type: 'test'
+  ...
+# Subtest: M09 destructive receipt and return actions require second confirmation
+ok 25 - M09 destructive receipt and return actions require second confirmation
+  ---
+  duration_ms: 0.107208
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 303.366083
+
+> open-lemontree-web-admin@0.1.0 build
+> tsc --noEmit && vite build --outDir /tmp/us007-fix4-web-dist --emptyOutDir
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+../../../../../../../tmp/us007-fix4-web-dist/index.html                   0.42 kB │ gzip:   0.31 kB
+../../../../../../../tmp/us007-fix4-web-dist/assets/index-DpAvO1Ka.css   21.67 kB │ gzip:   4.98 kB
+../../../../../../../tmp/us007-fix4-web-dist/assets/index-Cs9AcBlR.js   374.01 kB │ gzip: 101.01 kB
+
+✓ built in 76ms

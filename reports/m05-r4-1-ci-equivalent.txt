@@ -1,0 +1,38 @@
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-core)
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-events)
+   Compiling lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-foundation)
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-inventory)
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-catalog)
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-accounting)
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-identity)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.46s
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-3e8fc1e516f0730d)
+
+running 1 test
+M05_SHELL_WRAPPER existing_nologin=false status=Some(0)
+stdout=RUNTIME_ROLE_PROVISION=START mode=DIRECT host=127.0.0.1 port=5433 role=lt_shell_probe_3560c2b858754904b47b5db5e7a0fc2c schema=lt_test_32f521df195a4172857e0f35d6d85f90
+RUNTIME_ROLE_BOOTSTRAP=DIRECT host=127.0.0.1 port=5433
+CREATE ROLE
+ALTER ROLE
+DO
+RUNTIME_ROLE_PROVISION=PASS role=lt_shell_probe_3560c2b858754904b47b5db5e7a0fc2c schema=lt_test_32f521df195a4172857e0f35d6d85f90 (role + schema DML + M04/M05 EXECUTE grants applied; safe to rerun)
+NEXT: docker compose -f docker-compose.yml -f docker-compose.runtime-role.yml up -d
+
+stderr=
+M05_SHELL_GRANTS existing_nologin=false rolcanlogin=true definer_execute=5/5 table_dml_grants=132 expected=132
+M05_SHELL_WRAPPER existing_nologin=true status=Some(0)
+stdout=RUNTIME_ROLE_PROVISION=START mode=DIRECT host=127.0.0.1 port=5433 role=lt_shell_probe_fe5c64521e0a47569dd82bd5c0b19d2a schema=lt_test_09360c7364de45e88e7a61d8e019d83f
+RUNTIME_ROLE_BOOTSTRAP=DIRECT host=127.0.0.1 port=5433
+ALTER ROLE
+DO
+RUNTIME_ROLE_PROVISION=PASS role=lt_shell_probe_fe5c64521e0a47569dd82bd5c0b19d2a schema=lt_test_09360c7364de45e88e7a61d8e019d83f (role + schema DML + M04/M05 EXECUTE grants applied; safe to rerun)
+NEXT: docker compose -f docker-compose.yml -f docker-compose.runtime-role.yml up -d
+
+stderr=
+M05_SHELL_GRANTS existing_nologin=true rolcanlogin=true definer_execute=5/5 table_dml_grants=132 expected=132
+M05_SHELL_ROLE_COUNT before=18 after=18
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.93s
+

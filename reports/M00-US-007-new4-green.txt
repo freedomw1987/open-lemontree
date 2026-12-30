@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+M07_NEW4 has_function_privilege_lt_app=false runtime_error=error returned from database: permission denied for function plugin_schedule_retry at line 2812 delivered=1
+test m07_fix_new4_schedule_retry_is_not_runtime_callable ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 1.23s
+

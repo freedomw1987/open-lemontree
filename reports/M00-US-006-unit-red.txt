@@ -1,0 +1,209 @@
+   Compiling serde_core v1.0.230
+   Compiling ring v0.17.14
+   Compiling getrandom v0.2.17
+   Compiling form_urlencoded v1.2.3
+   Compiling tokio v1.55.0
+   Compiling base64 v0.22.1
+   Compiling sha2 v0.11.3
+   Compiling rand v0.10.5
+   Compiling syn v2.0.119
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling uuid v1.30.0
+   Compiling indexmap v2.15.0
+   Compiling utoipa-gen v6.0.1
+   Compiling smallvec v1.16.7
+   Compiling either v1.19.0
+   Compiling chrono v0.4.46
+   Compiling rust_decimal v1.43.0
+   Compiling tracing-serde v0.2.1
+   Compiling icu_normalizer v2.4.0
+   Compiling parking_lot_core v0.9.12
+   Compiling parking_lot v0.12.5
+   Compiling tracing-subscriber v0.3.24
+   Compiling rustls v0.23.49
+   Compiling idna_adapter v1.2.2
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+   Compiling tokio-stream v0.1.19
+   Compiling url v2.5.9
+   Compiling rustls-webpki v0.103.17
+   Compiling utoipa v6.0.0
+   Compiling sqlx-core v0.9.1
+   Compiling sqlx-postgres v0.9.1
+   Compiling sqlx-macros-core v0.9.1
+   Compiling sqlx-macros v0.9.1
+   Compiling sqlx v0.9.1
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-core)
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-events)
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-catalog)
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:81
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                 ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '中', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"\xE4\xB8\xAD文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:82
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                   ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '文', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中\xE6\x96\x87，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:83
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                     ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '，', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文\xEF\xBC\x8C「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:84
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                       ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '「', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，\xE3\x80\x8C引號」\n第二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:85
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                         ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '引', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「\xE5\xBC\x95號」\n第二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:86
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                           ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '號', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引\xE8\x99\x9F」\n第二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:87
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                             ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '」', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號\xE3\x80\x8D\n第二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:90
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                                 ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '第', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n\xE7\xAC\xAC二行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:91
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                                   ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '二', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第\xE4\xBA\x8C行\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:92
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                                     ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '行', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二\xE8\xA1\x8C\",12.3400,HKD,件\r\n";
+  |
+
+error: non-ASCII character in byte string literal
+ --> crates/lt-catalog/tests/csv_io.rs:5:108
+  |
+5 |     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+  |                                                                                                                      ^^ must be ASCII
+  |
+help: if you meant to use the UTF-8 encoding of '件', use \xHH escapes
+  |
+5 -     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,件\r\n";
+5 +     let input = b"\xef\xbb\xbfsku,barcode,name,price,currency,unit\r\nQ-1,B-1,\"中文，「引號」\n第二行\",12.3400,HKD,\xE4\xBB\xB6\r\n";
+  |
+
+error: non-ASCII character in raw byte string literal
+  --> crates/lt-catalog/tests/csv_io.rs:18:57
+   |
+18 |     let input = br#"[{"sku":"J1","barcode":"B1","name":"中文","price":"1.2300","currency":"HKD","unit":"件","custom_fields":{"weight...
+   |                                                         ^^ must be ASCII
+
+error: non-ASCII character in raw byte string literal
+  --> crates/lt-catalog/tests/csv_io.rs:18:58
+   |
+18 |     let input = br#"[{"sku":"J1","barcode":"B1","name":"中文","price":"1.2300","currency":"HKD","unit":"件","custom_fields":{"weight...
+   |                                                           ^^ must be ASCII
+
+error: non-ASCII character in raw byte string literal
+  --> crates/lt-catalog/tests/csv_io.rs:18:103
+   |
+18 |     let input = br#"[{"sku":"J1","barcode":"B1","name":"中文","price":"1.2300","currency":"HKD","unit":"件","custom_fields":{"weight...
+   |                                                                                                         ^^ must be ASCII
+
+error: non-ASCII character in raw byte string literal
+  --> crates/lt-catalog/tests/csv_io.rs:18:149
+   |
+18 | ...,"unit":"件","custom_fields":{"weight":12.5,"material":"足金","active":true}}]"#;
+   |                                                            ^^ must be ASCII
+
+error: non-ASCII character in raw byte string literal
+  --> crates/lt-catalog/tests/csv_io.rs:18:150
+   |
+18 | ...unit":"件","custom_fields":{"weight":12.5,"material":"足金","active":true}}]"#;
+   |                                                            ^^ must be ASCII
+
+error[E0432]: unresolved import `lt_catalog::csv_io`
+ --> crates/lt-catalog/tests/csv_io.rs:1:17
+  |
+1 | use lt_catalog::csv_io::{parse, render_csv, ImportFormat};
+  |                 ^^^^^^ could not find `csv_io` in `lt_catalog`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `lt-catalog` (test "csv_io") due to 17 previous errors

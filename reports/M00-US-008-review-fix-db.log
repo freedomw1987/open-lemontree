@@ -1,0 +1,18 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-pos)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.63s
+     Running tests/m00_us_008_hardening.rs (target/debug/deps/m00_us_008_hardening-7ef6675b9e0bdc4f)
+
+running 3 tests
+test m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue ... M08_HIGH2 post_pos_sale_journal=ERROR:error returned from database: POS funding debit must use only payment account 1001 for total 200.0000 at line 3913; append_journal_low_level=ERROR:error returned from database: permission denied for function append_journal_low_level at line 2812; residue=0/0/0
+ok
+test m08_review_medium1_unattested_audit_event_is_rejected ... M08_MEDIUM1 unattested_runtime_audit=ERROR:error returned from database: audit attestation missing or invalid at line 3913; residue=0
+ok
+test m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available ... M08_MEDIUM3 invalid_allocation=ERROR:error returned from database: fifo_allocations requires layer_id, quantity, unit_cost, cost and received_at at line 3913; legacy_bad_row_list=200
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 3.31s
+

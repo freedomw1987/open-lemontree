@@ -1,0 +1,29 @@
+# SPIKE-501 驗證用 PostgreSQL（獨立 port 55432，避免撞到本機既有 Postgres）
+# 啟動：docker compose -f spikes/spike-501/docker-compose.yml up -d
+services:
+  spike-db:
+    image: postgres:16-alpine
+    container_name: spike501-pg
+    environment:
+      POSTGRES_USER: lemon
+      POSTGRES_PASSWORD: lemon
+      POSTGRES_DB: spike501
+    ports:
+      - "55432:5432"
+    command:
+      - postgres
+      - -c
+      - max_connections=300
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - track_io_timing=on
+      - -c
+      - log_lock_waits=on
+      - -c
+      - deadlock_timeout=200ms
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lemon -d spike501"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

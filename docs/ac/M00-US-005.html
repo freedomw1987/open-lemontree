@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — M00-US-005</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; color: #1f2937; max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; color: #111827; border-left: 4px solid #2563eb; padding-left: 10px; }
+    h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e40af; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .ac-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    .dod-list { list-style: none; padding-left: 4px; }
+    .dod-list li::before { content: "☐ "; font-weight: bold; }
+    @media print {
+      body { max-width: 100%; margin: 0; padding: 0; font-size: 11pt; color: #000; }
+      .ac-card { border: 1px solid #999; page-break-inside: avoid; }
+      code { background: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acceptance Criteria — M00-US-005</h1>
+
+  <h2>Given-When-Then</h2>
+  <div class="ac-card">
+    <h3>AC-1：POS 銷售開單、收款、原子性扣庫存（FIFO）與複式過帳</h3>
+    <ul>
+      <li><strong>Given</strong> 門店 S1 對應倉庫 W1（禁止負庫存）商品 P1 結餘為 5，店員已登入並帶入 <code>Idempotency-Key</code></li>
+      <li><strong>When</strong> 店員掃碼加入 P1 數量 2、套用有效折扣、選擇付款方式（對應現金 <code>1001</code>／銀行 <code>1002</code>／應收 <code>1101</code> 並標注客戶）並完成結帳</li>
+      <li><strong>Then</strong> 單一原子交易內完成建立銷售單（狀態 <code>completed</code>）、依 FIFO 批次寫入出庫流水（-2）並結轉銷貨成本、更新 W1 結餘為 3、寫入借貸平衡的複式分錄（收入：<code>Debit 1001/1002/1101</code> 含 AR 客戶往來對象 / <code>Credit 4001</code>；成本：<code>Debit 5101 COGS</code> / <code>Credit 1201 存貨資產</code>）並生成含 FIFO 成本拆解之可列印收據；若過程中任一步驟失敗則全部回滾</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-2：結帳請求冪等防重複扣庫存</h3>
+    <ul>
+      <li><strong>Given</strong> 店員於網路不穩時以同一個 <code>Idempotency-Key</code> 連續送出 2 次相同結帳請求</li>
+      <li><strong>When</strong> 後端處理兩次請求</li>
+      <li><strong>Then</strong> 系統僅建立 1 張銷售單與 1 筆出庫流水，第二次請求回傳原銷售單結果，絕不重複扣減庫存</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-3：銷售退貨、庫存回沖與會計反分錄過帳</h3>
+    <ul>
+      <li><strong>Given</strong> 銷售單 O1 已完成，含商品 P1 數量 2</li>
+      <li><strong>When</strong> 具退貨權限人員對 O1 執行全額或部分退貨（退回 1 件）</li>
+      <li><strong>Then</strong> 系統於單一原子交易內建立關聯退貨單、自動寫入入庫回沖流水（+1）並還原 FIFO 批次成本層、更新倉庫結餘，並自動產生對應金額的借貸平衡退貨分錄（收入沖回：<code>Debit 4002 銷售退貨與折讓</code> / <code>Credit 對應退款資金或 1101 應收（保留原客戶往來對象）</code>；成本沖回：<code>Debit 1201 存貨資產</code> / <code>Credit 5101 COGS</code>）；禁止累計退貨數量超過原訂單數量</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-4：金額計算精確性與收據產出</h3>
+    <ul>
+      <li><strong>Given</strong> 訂單含多項不同單價商品、百分比或定額折扣與稅／運費設定</li>
+      <li><strong>When</strong> 計算訂單小計、折扣與應付總額</li>
+      <li><strong>Then</strong> 全程使用定點十進位運算（Decimal／最小幣值整數，禁止浮點誤差），收據內容與訂單帳目 100% 吻合並支援列印格式輸出</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-5：當日結帳總結（當日銷售額、收入、FIFO COGS 與毛利彙總）</h3>
+    <ul>
+      <li><strong>Given</strong> 門店 S1 當日已完成多筆不同付款方式（現金、銀行／刷卡、應收帳款）的銷售單與退貨單</li>
+      <li><strong>When</strong> 店員或店長於 POS Terminal 開啟「當日結帳總結（日結單）」</li>
+      <li><strong>Then</strong> 系統即時以定點十進位展示當日銷售總額、折扣總額、退貨總額、淨收入、當日 FIFO 銷貨成本（COGS）、當日毛利、成交／退貨筆數，以及按付款方式（對應會計科目 1001／1002／1101）之實收拆分，數字與當日 Double-Entry Journal 收入／資金／成本分錄 100% 吻合並支援列印</li>
+    </ul>
+  </div>
+
+  <h2>Definition of Done (DoD)</h2>
+  <ul class="dod-list">
+    <li>金額欄位與運算全程採用精確十進位（如 <code>rust_decimal</code> + Postgres <code>NUMERIC</code>），零浮點精度誤差</li>
+    <li>結帳與退貨 API 強制要求並驗證 <code>Idempotency-Key</code>，附併發重放整合測試</li>
+    <li>POS 前端頁面支援條碼掃描輸入、Infinite-Scrolling Pagination（商品／歷史訂單／日結明細）、行動端底部懸浮購物車抽屜與加入回饋動效、可調高齡友善字級及列印收據</li>
+    <li>涵蓋完整狀態機測試（<code>pending</code> → <code>completed</code> / <code>cancelled</code> / <code>refunded</code> / <code>partially_refunded</code>）</li>
+    <li>結帳與退貨完成後觸發 <code>order.completed</code>、<code>order.refunded</code> 領域事件供插件訂閱</li>
+    <li>整合測試驗證 POS 結帳與退貨自動產生之 Double-Entry Journal（含收入、AR 客戶往來對象與 FIFO COGS）100% 借貸平衡且可反向追溯至原訂單／退貨單</li>
+  </ul>
+</body>
+</html>

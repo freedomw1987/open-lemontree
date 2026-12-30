@@ -1,0 +1,41 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 296B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 1.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400
+#4 resolve docker.io/library/node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 done
+#4 DONE 0.0s
+
+#5 [2/4] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 5.66kB done
+#6 DONE 0.0s
+
+#7 [3/4] COPY package.json lib.mjs server.mjs ./
+#7 DONE 0.0s
+
+#8 [4/4] RUN mkdir -p /data && chown -R node:node /app /data
+#8 DONE 0.2s
+
+#9 exporting to image
+#9 exporting layers 0.0s done
+#9 exporting manifest sha256:f11ac218f263cd9aca2ac0f0e123ee6e86e2cf753898b8365576da1a7fffad96 done
+#9 exporting config sha256:b282d3513b1aa1c50a99223e830ff78c67e222a6f6d86e9e2a1b6a2e29da0934 done
+#9 exporting attestation manifest sha256:f11aea4bc0941c8196550d8095b49cf07e667bd87f99ec13b21579b4f2a134fb done
+#9 exporting manifest list sha256:3e6cdc31bf8385ac08687d89a9ee712855b216d00e38eb683180427b5cba735f done
+#9 naming to docker.io/library/open-lemontree-jewelry-gia:m07 done
+#9 unpacking to docker.io/library/open-lemontree-jewelry-gia:m07 0.0s done
+#9 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/x3tdk3i10c3civdo4crrcvdgj

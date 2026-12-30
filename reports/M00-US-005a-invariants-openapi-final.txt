@@ -1,0 +1,6 @@
+wrote /tmp/m06a-invariants-openapi.json
+validating openapi/openapi.json...
+openapi/openapi.json: validated in 157ms
+
+Woohoo! Your API description is valid. 🎉
+

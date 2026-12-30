@@ -1,0 +1,17 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+warning: function `allow_update` is never used
+  --> crates/lt-api/src/routes/identity.rs:83:10
+   |
+83 | async fn allow_update<T>(
+   |          ^^^^^^^^^^^^
+   |
+   = note: `-W dead-code` implied by `-W unused`
+   = help: to override `-W unused` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+warning: `lt-api` (lib) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.91s

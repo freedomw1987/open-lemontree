@@ -1,0 +1,81 @@
+# Open LemonTree — 單組織多門店自託管（Docker Compose）
+#
+# 用法：
+#   cp .env.example .env      # 填入 POSTGRES_PASSWORD 與 LT_JWT_SECRET
+#   docker compose up -d      # 首次會建置映像（數分鐘），之後啟動僅需數十秒
+#   docker compose ps         # 三個服務都應為 healthy
+#
+# 服務：postgres（資料庫）→ api（Rust）→ web（React 前端 ＋ nginx 反向代理）
+# 資料持久化：postgres-data volume（`docker compose restart` 後資料保留）
+# Migration：api 啟動時自動套用（內嵌於二進位檔，重複啟動不會重跑）
+
+name: open-lemontree
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lemon}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?請於 .env 設定 POSTGRES_PASSWORD（可參考 .env.example）}
+      POSTGRES_DB: ${POSTGRES_DB:-lemon}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    # 只綁定本機迴環，資料庫不暴露公網
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lemon} -d ${POSTGRES_DB:-lemon}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: open-lemontree/api:local
+    restart: unless-stopped
+    environment:
+      # 預設完全沿用舊安裝 owner 行為；least-privilege runtime 需明確使用 override 檔。
+      DATABASE_URL: postgres://${POSTGRES_USER:-lemon}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-lemon}
+      LT_MIGRATE_DATABASE_URL: postgres://${POSTGRES_USER:-lemon}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-lemon}
+      LT_JWT_SECRET: ${LT_JWT_SECRET:?請於 .env 設定 LT_JWT_SECRET（≥ 32 字元，可用 openssl rand -hex 32 產生）}
+      LT_BIND_ADDR: 0.0.0.0:8080
+      LT_LOG_FORMAT: ${LT_LOG_FORMAT:-json}
+      RUST_LOG: ${RUST_LOG:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${API_HOST_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+
+  web:
+    build:
+      context: web-admin
+      dockerfile: Dockerfile
+    image: open-lemontree/web:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_HOST_PORT:-8081}:80"
+    healthcheck:
+      # 經 nginx 代理到 API /health，故亦驗證 API 與資料庫
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+volumes:
+  postgres-data:

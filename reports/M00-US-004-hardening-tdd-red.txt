@@ -1,0 +1,82 @@
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-inventory)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.67s
+  Executable tests/m00_us_004.rs (target/debug/deps/m00_us_004-fb27e2ccc4dd6013)
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-fb27e2ccc4dd6013)
+   Compiling serde_core v1.0.230
+   Compiling ring v0.17.14
+   Compiling getrandom v0.2.17
+   Compiling form_urlencoded v1.2.3
+   Compiling tokio v1.55.0
+   Compiling base64 v0.22.1
+   Compiling sha2 v0.11.3
+   Compiling rand v0.10.5
+   Compiling syn v2.0.119
+
+running 1 test
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling uuid v1.30.0
+   Compiling indexmap v2.15.0
+   Compiling utoipa-gen v6.0.1
+   Compiling smallvec v1.16.7
+   Compiling either v1.19.0
+   Compiling rust_decimal v1.43.0
+   Compiling chrono v0.4.46
+   Compiling tracing-serde v0.2.1
+   Compiling icu_normalizer v2.4.0
+   Compiling parking_lot_core v0.9.12
+   Compiling tokio-stream v0.1.19
+   Compiling parking_lot v0.12.5
+   Compiling tracing-subscriber v0.3.24
+   Compiling rustls v0.23.49
+   Compiling idna_adapter v1.2.2
+   Compiling futures-intrusive v0.5.0
+   Compiling idna v1.1.0
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... FAILED
+
+failures:
+
+---- m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate stdout ----
+
+thread 'm04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate' (8580251) panicked at crates/lt-api/tests/m00_us_004.rs:873:30:
+called `Result::unwrap_err()` on an `Ok` value: PgQueryResult { rows_affected: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 1.70s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_004`
+   Compiling url v2.5.9
+   Compiling rustls-webpki v0.103.17
+   Compiling utoipa v6.0.0
+   Compiling sqlx-core v0.9.1
+   Compiling sqlx-postgres v0.9.1
+   Compiling sqlx-macros-core v0.9.1
+   Compiling sqlx-macros v0.9.1
+   Compiling sqlx v0.9.1
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-core)
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-events)
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-inventory)
+error[E0432]: unresolved imports `super::page_offset`, `super::valid_transition`, `super::DocumentKind`
+   --> crates/lt-inventory/src/models.rs:212:17
+    |
+212 |     use super::{page_offset, valid_transition, DocumentKind};
+    |                 ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^ no `DocumentKind` in `models`
+    |                 |            |
+    |                 |            no `valid_transition` in `models`
+    |                 no `page_offset` in `models`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `lt-inventory` (lib test) due to 1 previous error

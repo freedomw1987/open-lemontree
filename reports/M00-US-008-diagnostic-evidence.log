@@ -1,0 +1,21 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.95s
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-2f42c850b483efe1)
+
+running 1 test
+[2m2026-12-28T15:49:37.956240Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T15:49:38.010687Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T15:49:38.356592Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mb58bfca1-2b7d-4258-85df-cfe3c75bd18b [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m694368e3-d805-4c99-8e9f-5d0068d52980 [3madmin_id[0m[2m=[0m4f10d169-aa63-4f68-b25d-4c0d87a7ebc6 [3mstore_id[0m[2m=[0mbbf4c2b3-9b8e-4ad9-af9a-0d191c331703 [3mwarehouse_id[0m[2m=[0m17841705-9d10-469f-b6af-0640c8a5c163
+[2m2026-12-28T15:49:38.601834Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m191f0d4c-6428-445a-8b39-3905f0892e8e [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m4f10d169-aa63-4f68-b25d-4c0d87a7ebc6 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+M08_DIAGNOSTIC={"database":{"connections":16,"migration_versions":{"accounting":3,"catalog":1,"enterprise":1,"foundation":1,"identity":1,"inventory":5,"pos":4},"status":"ok"},"license":{"expires_at":"2027-01-27T15:49:38.620072+00:00","features":["offline_license","audit_log","ops_diagnostics","sso","official_plugins"],"grace_period_ends_at":"2027-02-10T15:49:38.620072+00:00","license_id":"LIC-M08-dc870732-8552-4e2d-b0ae-1ad07a7b49ca","organization":"M08 Integration Retail","renewal_required":true,"state":"active","tier":"EE"},"outbox":{"failed":null,"failed_tracking":"M07 未落地；outbox 沒有 failed 狀態，絕不以假 0 表示","pending":3},"sensitive_fields":"DB 密碼、JWT Secret、API Key、HMAC Secret 與完整連線字串永不回傳","system_version":"0.1.0","webhook":{"failure_rate":null,"status":"未接入（M07 未落地）"}}
+M08_SENSITIVE_SCAN=ZERO_HITS
+[2m2026-12-28T15:49:39.167376Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m45fef750-2c06-4d66-986e-56d0a5027951 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0md53d91d4-2f04-4fe6-946b-f0b40184c847 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0mno-ops@lemon.test
+[2m2026-12-28T15:49:39.224256Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 82 other objects
+test m08_ac3_diagnostics_are_real_and_never_leak_config_secrets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.71s
+

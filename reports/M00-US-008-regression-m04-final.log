@@ -1,0 +1,26 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.26s
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-a3ccdac27c973ddf)
+
+running 18 tests
+test m04_l01_checked_in_openapi_matches_generated ... ok
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... ok
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... ok
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... ok
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... ok
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... ok
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... ok
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... ok
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... ok
+test m04_l03_idempotency_replay_with_different_payload_is_conflict ... ok
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... ok
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... ok
+test m04_l06_layer_remaining_value_exactly_matches_signed_ledger_at_4dp ... ok
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... ok
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... ok
+test m04_m04_stock_take_rejects_book_quantity_changed_after_submission ... ok
+test m04_m06_m07_m08_pagination_and_openapi_rejections_are_safe_and_exact ... ok
+test m04_m05_negative_deficit_layers_reconcile_quantity_and_value_to_zero ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.03s
+

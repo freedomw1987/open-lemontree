@@ -1,0 +1,31 @@
+   Compiling curve25519-dalek v4.1.4
+   Compiling ed25519-dalek v2.2.0
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+warning: field `organization_id` is never read
+  --> crates/lt-api/tests/m00_us_008.rs:25:5
+   |
+19 | struct Fixture {
+   |        ------- field in this struct
+...
+25 |     organization_id: Uuid,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `-W dead-code` implied by `-W unused`
+   = help: to override `-W unused` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+warning: methods `router` and `ee_router` are never used
+   --> crates/lt-api/tests/common/mod.rs:98:12
+    |
+ 20 | impl TestDb {
+    | ----------- methods in this implementation
+...
+ 98 |     pub fn router(&self) -> axum::Router {
+    |            ^^^^^^
+...
+121 |     pub fn ee_router(
+    |            ^^^^^^^^^
+
+warning: `lt-api` (test "m00_us_008") generated 2 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.69s
+  Executable tests/m00_us_008.rs (target/debug/deps/m00_us_008-2f42c850b483efe1)

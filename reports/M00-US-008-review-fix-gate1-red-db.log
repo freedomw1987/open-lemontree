@@ -1,0 +1,39 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.73s
+     Running tests/m00_us_008_hardening.rs (target/debug/deps/m00_us_008_hardening-7ef6675b9e0bdc4f)
+
+running 3 tests
+test m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available ... FAILED
+test m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue ... FAILED
+test m08_review_medium1_unattested_audit_event_is_rejected ... FAILED
+
+failures:
+
+---- m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available stdout ----
+
+thread 'm08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available' (11569471) panicked at crates/lt-api/tests/m00_us_008_hardening.rs:410:5:
+error returned from database: completed order line amounts are immutable at line 3913
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue stdout ----
+
+thread 'm08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue' (11569469) panicked at crates/lt-api/tests/m00_us_008_hardening.rs:364:5:
+error returned from database: function post_pos_sale_journal(uuid, uuid, date, unknown, unknown, text, unknown, unknown, unknown, text, text, jsonb, uuid) does not exist at line 629
+
+---- m08_review_medium1_unattested_audit_event_is_rejected stdout ----
+
+thread 'm08_review_medium1_unattested_audit_event_is_rejected' (11569470) panicked at crates/lt-api/tests/m00_us_008_hardening.rs:388:35:
+called `Result::unwrap_err()` on an `Ok` value: PgQueryResult { rows_affected: 1 }
+
+
+failures:
+    m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue
+    m08_review_medium1_unattested_audit_event_is_rejected
+    m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.25s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_008_hardening`

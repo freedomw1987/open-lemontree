@@ -1,0 +1,19 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.69s
+     Running tests/license_ee.rs (target/debug/deps/license_ee-15d04e15380e438c)
+
+running 3 tests
+M08_OFFLINE_NETWORK_CONNECTIONS=0
+test m08_offline_verification_makes_no_network_connection ... ok
+M08_TAMPER=ERROR:license signature verification failed; EXPIRED_STATE=Expired
+test m08_license_issue_verify_tamper_and_grace_boundaries ... ok
+M08_ISSUER_OUTPUT={"license":"eyJwYXlsb2FkIjoiZXlKMlpYSnphVzl1SWpveExDSjBhV1Z5SWpvaVJVVWlMQ0ptWldGMGRYSmxjeUk2V3lKdlptWnNhVzVsWDJ4cFkyVnVjMlVpTENKaGRXUnBkRjlzYjJjaUxDSnZjSE5mWkdsaFoyNXZjM1JwWTNNaUxDSnpjMjhpTENKdlptWnBZMmxoYkY5d2JIVm5hVzV6SWwwc0ltOXlaMkZ1YVhwaGRHbHZiaUk2SWtKcGJtRnllU0JUYVdkdVpXUWdUM0puSWl3aWFYTnpkV1ZrWDJGMElqb2lNakF5TmkweE1pMHlPRlF4TlRvME9Ub3pNaTR6TVRFNE56bGFJaXdpWlhod2FYSmxjMTloZENJNklqSXdNamN0TURFdE1qZFVNVFU2TkRrNk16SXVNekV4T0RjNVdpSXNJbXhwWTJWdWMyVmZhV1FpT2lKTVNVTXRNekkxTlRVd05ESXRNbU16WWkwMFlXWXhMVGxsWW1FdFltSmlZalUzWXpaallUWTJJbjA9Iiwic2lnbmF0dXJlIjoiMnRNRnA1aHp3cjc3TWszUk9vNXI5cVJIMGhvOG1KbVpubkJOUnVQZmZnQ1hjdk45UXFLWUlkeGUyQnZrOGVjWmFudS9aNlptUjh0SlgyRWYwZFRlQlE9PSJ9","payload":{"expires_at":"2027-01-27T15:49:32.311879Z","features":["offline_license","audit_log","ops_diagnostics","sso","official_plugins"],"issued_at":"2026-12-28T15:49:32.311879Z","license_id":"LIC-32555042-2c3b-4af1-9eba-bbbb57c6ca66","organization":"Binary Signed Org","tier":"EE","version":1},"public_key":"+onLbS9wtm4qKxj3D9KDtbUvZQ2mFPmQethj+yTvk9I=","usage":"將 license 設為 LT_EE_LICENSE、public_key 設為 LT_EE_LICENSE_PUBLIC_KEY；無須連外網。"}
+M08_VERIFY_STATUS=LicenseStatus { tier: Ee, expires_at: Some("2027-01-27T15:49:32.311879+00:00"), state: Active, license_id: Some("LIC-32555042-2c3b-4af1-9eba-bbbb57c6ca66"), organization: Some("Binary Signed Org"), grace_period_ends_at: Some("2027-02-10T15:49:32.311879+00:00"), renewal_required: true, features: ["offline_license", "audit_log", "ops_diagnostics", "sso", "official_plugins"] }
+test m08_issuer_binary_emits_a_real_license_accepted_by_the_offline_verifier ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+

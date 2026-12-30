@@ -1,0 +1,8 @@
+DO
+DO
+DROP ROLE
+ remaining_plugin_definer_roles 
+--------------------------------
+                              0
+(1 row)
+

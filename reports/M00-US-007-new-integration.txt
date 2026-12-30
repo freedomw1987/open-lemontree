@@ -1,0 +1,24 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 17 tests
+test m07_ac3_expired_and_cross_organization_tokens_cannot_validate ... ok
+test m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates ... ok
+test m07_fix_high1_runtime_cannot_forge_delivery_completion_without_http ... ok
+test m07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event ... ok
+test m07_contract_event_catalog_permissions_filters_and_pagination ... ok
+test m07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded ... ok
+test m07_ac3_scoped_custom_fields_orders_accounting_revocation_and_cross_plugin ... ok
+test m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass ... ok
+test m07_ac1_registration_hash_version_signature_and_only_subscribed_delivery ... ok
+test m07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint ... ok
+test m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope ... ok
+test m07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets ... ok
+test m07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path ... ok
+test m07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire ... ok
+test m07_fix_new2_fresh_database_and_other_schema_extension_are_supported ... ok
+test m07_fix_new4_schedule_retry_is_not_runtime_callable ... ok
+test m07_permission_plugin_read_is_read_only_and_manage_can_write ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.60s
+

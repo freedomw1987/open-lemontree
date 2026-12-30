@@ -1,0 +1,819 @@
+{
+  "run_id": "86533-026380582641",
+  "db_name": "lemon_e2e_86533_026380582641",
+  "transport": "concurrent real HTTP API requests; no browser, mock, retry, or live lemon business traffic",
+  "steps": {
+    "C1": {
+      "product_id": "ebce4254-05ab-4e9a-bdf7-8fafe507de3a",
+      "initial": 1,
+      "expected_successes": 1,
+      "responses": [
+        {
+          "request": 1,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "af55f861-be92-48e6-9851-b7e42857a2f8",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "request": 2,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "27795ac4-d055-45b5-b579-6093508b181a",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "request": 3,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "e8822033-1714-48ba-bdb6-8bd3500cf6bd",
+          "order_status": "completed",
+          "journal_entry_id": "da4a4b01-52ac-4578-a787-29107f33d19d",
+          "transport_error": null
+        },
+        {
+          "request": 4,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "2f795879-e6ae-44ee-8751-d69f14086da4",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "request": 5,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "e815d03c-ae6b-429e-b472-eb8a1685e417",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "request": 6,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "6acfa425-d695-4300-af80-4a83d5e177f2",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        }
+      ],
+      "sql": "with scoped_orders as (\n  select o.* from sales_orders o where exists(select 1 from sales_order_lines l where l.order_id=o.id and l.product_id='ebce4254-05ab-4e9a-bdf7-8fafe507de3a')\n), scoped_journals as (\n  select e.* from journal_entries e join scoped_orders o on e.source_type='pos_sale' and e.source_id=o.id::text\n) select json_build_object(\n  'balance',(select quantity::text from warehouse_stock_balances where product_id='ebce4254-05ab-4e9a-bdf7-8fafe507de3a'),\n  'orders',(select coalesce(json_agg(json_build_object('id',id,'status',status,'journal_entry_id',journal_entry_id,'total',total::text) order by id),'[]') from scoped_orders),\n  'fifo_layers',(select coalesce(json_agg(json_build_object('id',id,'layer_type',layer_type,'original_qty',original_qty::text,'remaining_qty',remaining_qty::text,'remaining_value',remaining_value::text,'unit_cost',unit_cost::text) order by received_at,sequence,id),'[]') from fifo_cost_layers where product_id='ebce4254-05ab-4e9a-bdf7-8fafe507de3a'),\n  'fifo_shape_violations',(select count(*) from fifo_cost_layers where product_id='ebce4254-05ab-4e9a-bdf7-8fafe507de3a' and ((layer_type='normal' and (remaining_qty<0 or remaining_qty>original_qty)) or layer_type not in('normal','deficit'))),\n  'deficit_layers',(select count(*) from fifo_cost_layers where product_id='ebce4254-05ab-4e9a-bdf7-8fafe507de3a' and layer_type='deficit'),\n  'fifo_remaining_qty',(select coalesce(sum(remaining_qty),0)::text from fifo_cost_layers where product_id='ebce4254-05ab-4e9a-bdf7-8fafe507de3a' and layer_type='normal'),\n  'stock_ledger',(select coalesce(json_agg(json_build_object('movement_type',movement_type,'quantity',quantity::text,'total_cost',total_cost::text,'reference_id',reference_id) order by sequence),'[]') from stock_ledger where product_id='ebce4254-05ab-4e9a-bdf7-8fafe507de3a'),\n  'journals',(select coalesce(json_agg(json_build_object('entry_id',id,'source_id',source_id,'debit',(select coalesce(sum(case when side='debit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'credit',(select coalesce(sum(case when side='credit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'lines',(select coalesce(json_agg(json_build_object('code',a.code,'side',l.side,'amount',l.amount::text) order by a.code,l.line_no),'[]') from journal_lines l join accounts a on a.id=l.account_id where l.entry_id=scoped_journals.id)) order by id),'[]') from scoped_journals),\n  'fifo_1201',(select json_build_object(\n    'fifo_total_value',(select coalesce(sum(remaining_value),0)::text from fifo_cost_layers),\n    'account_1201_balance',(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0)::text from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'),\n    'difference',(select (select coalesce(sum(remaining_value),0) from fifo_cost_layers)-(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0) from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'))::text)\n  )\n);",
+      "db": {
+        "balance": "0.0000",
+        "orders": [
+          {
+            "id": "e8822033-1714-48ba-bdb6-8bd3500cf6bd",
+            "status": "completed",
+            "journal_entry_id": "da4a4b01-52ac-4578-a787-29107f33d19d",
+            "total": "25.0000"
+          }
+        ],
+        "fifo_layers": [
+          {
+            "id": "9d39eb4a-a5a4-4262-9f03-94c63796ea93",
+            "layer_type": "normal",
+            "original_qty": "1.0000",
+            "remaining_qty": "0.0000",
+            "remaining_value": "0.0000",
+            "unit_cost": "10.0000"
+          }
+        ],
+        "fifo_shape_violations": 0,
+        "deficit_layers": 0,
+        "fifo_remaining_qty": "0.0000",
+        "stock_ledger": [
+          {
+            "movement_type": "purchase_receipt",
+            "quantity": "1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "60efe6d0-3180-42df-87ce-e15ba300d402"
+          },
+          {
+            "movement_type": "pos_sale",
+            "quantity": "-1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "e8822033-1714-48ba-bdb6-8bd3500cf6bd"
+          }
+        ],
+        "journals": [
+          {
+            "entry_id": "da4a4b01-52ac-4578-a787-29107f33d19d",
+            "source_id": "e8822033-1714-48ba-bdb6-8bd3500cf6bd",
+            "debit": "35.0000",
+            "credit": "35.0000",
+            "lines": [
+              {
+                "code": "1001",
+                "side": "debit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "1201",
+                "side": "credit",
+                "amount": "10.0000"
+              },
+              {
+                "code": "4001",
+                "side": "credit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "5101",
+                "side": "debit",
+                "amount": "10.0000"
+              }
+            ]
+          }
+        ],
+        "fifo_1201": {
+          "fifo_total_value": "0.0000",
+          "account_1201_balance": "0.0000",
+          "difference": "0.0000"
+        }
+      }
+    },
+    "C2": {
+      "product_id": "578d2944-1e2c-4720-9402-9e726fd46ab4",
+      "initial": 3,
+      "expected_successes": 3,
+      "responses": [
+        {
+          "request": 1,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "ee9697ce-c51c-404d-9024-a23ff7465665",
+          "order_status": "completed",
+          "journal_entry_id": "23b881fb-2afd-4cb9-89d1-9941ead3a221",
+          "transport_error": null
+        },
+        {
+          "request": 2,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "9bb94ea2-5295-4ffc-a80d-b384c8401144",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "request": 3,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "3e238c1a-6bc5-47c0-9890-e8c5b18d55d2",
+          "order_status": "completed",
+          "journal_entry_id": "087c16fb-7847-4ce1-942c-493eb69374a7",
+          "transport_error": null
+        },
+        {
+          "request": 4,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "2d32ce1c-8a39-4f6a-9013-a94588c3bba6",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "request": 5,
+          "status": 409,
+          "business_code": "INV_INSUFFICIENT_STOCK",
+          "request_id": "4d239765-378b-49a0-b8f1-c7d63b29d326",
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "request": 6,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "4ed463d8-61ec-4fce-a9b0-bde30cad72ea",
+          "order_status": "completed",
+          "journal_entry_id": "ae8e24e4-7ab2-46b2-81b7-c1097de931c6",
+          "transport_error": null
+        }
+      ],
+      "sql": "with scoped_orders as (\n  select o.* from sales_orders o where exists(select 1 from sales_order_lines l where l.order_id=o.id and l.product_id='578d2944-1e2c-4720-9402-9e726fd46ab4')\n), scoped_journals as (\n  select e.* from journal_entries e join scoped_orders o on e.source_type='pos_sale' and e.source_id=o.id::text\n) select json_build_object(\n  'balance',(select quantity::text from warehouse_stock_balances where product_id='578d2944-1e2c-4720-9402-9e726fd46ab4'),\n  'orders',(select coalesce(json_agg(json_build_object('id',id,'status',status,'journal_entry_id',journal_entry_id,'total',total::text) order by id),'[]') from scoped_orders),\n  'fifo_layers',(select coalesce(json_agg(json_build_object('id',id,'layer_type',layer_type,'original_qty',original_qty::text,'remaining_qty',remaining_qty::text,'remaining_value',remaining_value::text,'unit_cost',unit_cost::text) order by received_at,sequence,id),'[]') from fifo_cost_layers where product_id='578d2944-1e2c-4720-9402-9e726fd46ab4'),\n  'fifo_shape_violations',(select count(*) from fifo_cost_layers where product_id='578d2944-1e2c-4720-9402-9e726fd46ab4' and ((layer_type='normal' and (remaining_qty<0 or remaining_qty>original_qty)) or layer_type not in('normal','deficit'))),\n  'deficit_layers',(select count(*) from fifo_cost_layers where product_id='578d2944-1e2c-4720-9402-9e726fd46ab4' and layer_type='deficit'),\n  'fifo_remaining_qty',(select coalesce(sum(remaining_qty),0)::text from fifo_cost_layers where product_id='578d2944-1e2c-4720-9402-9e726fd46ab4' and layer_type='normal'),\n  'stock_ledger',(select coalesce(json_agg(json_build_object('movement_type',movement_type,'quantity',quantity::text,'total_cost',total_cost::text,'reference_id',reference_id) order by sequence),'[]') from stock_ledger where product_id='578d2944-1e2c-4720-9402-9e726fd46ab4'),\n  'journals',(select coalesce(json_agg(json_build_object('entry_id',id,'source_id',source_id,'debit',(select coalesce(sum(case when side='debit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'credit',(select coalesce(sum(case when side='credit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'lines',(select coalesce(json_agg(json_build_object('code',a.code,'side',l.side,'amount',l.amount::text) order by a.code,l.line_no),'[]') from journal_lines l join accounts a on a.id=l.account_id where l.entry_id=scoped_journals.id)) order by id),'[]') from scoped_journals),\n  'fifo_1201',(select json_build_object(\n    'fifo_total_value',(select coalesce(sum(remaining_value),0)::text from fifo_cost_layers),\n    'account_1201_balance',(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0)::text from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'),\n    'difference',(select (select coalesce(sum(remaining_value),0) from fifo_cost_layers)-(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0) from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'))::text)\n  )\n);",
+      "db": {
+        "balance": "0.0000",
+        "orders": [
+          {
+            "id": "3e238c1a-6bc5-47c0-9890-e8c5b18d55d2",
+            "status": "completed",
+            "journal_entry_id": "087c16fb-7847-4ce1-942c-493eb69374a7",
+            "total": "25.0000"
+          },
+          {
+            "id": "4ed463d8-61ec-4fce-a9b0-bde30cad72ea",
+            "status": "completed",
+            "journal_entry_id": "ae8e24e4-7ab2-46b2-81b7-c1097de931c6",
+            "total": "25.0000"
+          },
+          {
+            "id": "ee9697ce-c51c-404d-9024-a23ff7465665",
+            "status": "completed",
+            "journal_entry_id": "23b881fb-2afd-4cb9-89d1-9941ead3a221",
+            "total": "25.0000"
+          }
+        ],
+        "fifo_layers": [
+          {
+            "id": "0b9c199b-1c60-4d8f-87dc-d5e85b720b20",
+            "layer_type": "normal",
+            "original_qty": "3.0000",
+            "remaining_qty": "0.0000",
+            "remaining_value": "0.0000",
+            "unit_cost": "10.0000"
+          }
+        ],
+        "fifo_shape_violations": 0,
+        "deficit_layers": 0,
+        "fifo_remaining_qty": "0.0000",
+        "stock_ledger": [
+          {
+            "movement_type": "purchase_receipt",
+            "quantity": "3.0000",
+            "total_cost": "30.0000",
+            "reference_id": "ffbe9ac1-b963-453d-a49b-51a1f80ffdc9"
+          },
+          {
+            "movement_type": "pos_sale",
+            "quantity": "-1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "ee9697ce-c51c-404d-9024-a23ff7465665"
+          },
+          {
+            "movement_type": "pos_sale",
+            "quantity": "-1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "4ed463d8-61ec-4fce-a9b0-bde30cad72ea"
+          },
+          {
+            "movement_type": "pos_sale",
+            "quantity": "-1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "3e238c1a-6bc5-47c0-9890-e8c5b18d55d2"
+          }
+        ],
+        "journals": [
+          {
+            "entry_id": "087c16fb-7847-4ce1-942c-493eb69374a7",
+            "source_id": "3e238c1a-6bc5-47c0-9890-e8c5b18d55d2",
+            "debit": "35.0000",
+            "credit": "35.0000",
+            "lines": [
+              {
+                "code": "1001",
+                "side": "debit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "1201",
+                "side": "credit",
+                "amount": "10.0000"
+              },
+              {
+                "code": "4001",
+                "side": "credit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "5101",
+                "side": "debit",
+                "amount": "10.0000"
+              }
+            ]
+          },
+          {
+            "entry_id": "23b881fb-2afd-4cb9-89d1-9941ead3a221",
+            "source_id": "ee9697ce-c51c-404d-9024-a23ff7465665",
+            "debit": "35.0000",
+            "credit": "35.0000",
+            "lines": [
+              {
+                "code": "1001",
+                "side": "debit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "1201",
+                "side": "credit",
+                "amount": "10.0000"
+              },
+              {
+                "code": "4001",
+                "side": "credit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "5101",
+                "side": "debit",
+                "amount": "10.0000"
+              }
+            ]
+          },
+          {
+            "entry_id": "ae8e24e4-7ab2-46b2-81b7-c1097de931c6",
+            "source_id": "4ed463d8-61ec-4fce-a9b0-bde30cad72ea",
+            "debit": "35.0000",
+            "credit": "35.0000",
+            "lines": [
+              {
+                "code": "1001",
+                "side": "debit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "1201",
+                "side": "credit",
+                "amount": "10.0000"
+              },
+              {
+                "code": "4001",
+                "side": "credit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "5101",
+                "side": "debit",
+                "amount": "10.0000"
+              }
+            ]
+          }
+        ],
+        "fifo_1201": {
+          "fifo_total_value": "0.0000",
+          "account_1201_balance": "0.0000",
+          "difference": "0.0000"
+        }
+      }
+    },
+    "C3": {
+      "product_id": "45ce09ef-1881-4ea7-8354-76fc1feff848",
+      "order_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+      "initial": 1,
+      "expected_successes": 1,
+      "responses": [
+        {
+          "request": 1,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+          "order_status": "completed",
+          "journal_entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+          "transport_error": null
+        },
+        {
+          "request": 2,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+          "order_status": "completed",
+          "journal_entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+          "transport_error": null
+        },
+        {
+          "request": 3,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+          "order_status": "completed",
+          "journal_entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+          "transport_error": null
+        },
+        {
+          "request": 4,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+          "order_status": "completed",
+          "journal_entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+          "transport_error": null
+        },
+        {
+          "request": 5,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+          "order_status": "completed",
+          "journal_entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+          "transport_error": null
+        },
+        {
+          "request": 6,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+          "order_status": "completed",
+          "journal_entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+          "transport_error": null
+        }
+      ],
+      "sql": "with scoped_orders as (\n  select o.* from sales_orders o where exists(select 1 from sales_order_lines l where l.order_id=o.id and l.product_id='45ce09ef-1881-4ea7-8354-76fc1feff848')\n), scoped_journals as (\n  select e.* from journal_entries e join scoped_orders o on e.source_type='pos_sale' and e.source_id=o.id::text\n) select json_build_object(\n  'balance',(select quantity::text from warehouse_stock_balances where product_id='45ce09ef-1881-4ea7-8354-76fc1feff848'),\n  'orders',(select coalesce(json_agg(json_build_object('id',id,'status',status,'journal_entry_id',journal_entry_id,'total',total::text) order by id),'[]') from scoped_orders),\n  'fifo_layers',(select coalesce(json_agg(json_build_object('id',id,'layer_type',layer_type,'original_qty',original_qty::text,'remaining_qty',remaining_qty::text,'remaining_value',remaining_value::text,'unit_cost',unit_cost::text) order by received_at,sequence,id),'[]') from fifo_cost_layers where product_id='45ce09ef-1881-4ea7-8354-76fc1feff848'),\n  'fifo_shape_violations',(select count(*) from fifo_cost_layers where product_id='45ce09ef-1881-4ea7-8354-76fc1feff848' and ((layer_type='normal' and (remaining_qty<0 or remaining_qty>original_qty)) or layer_type not in('normal','deficit'))),\n  'deficit_layers',(select count(*) from fifo_cost_layers where product_id='45ce09ef-1881-4ea7-8354-76fc1feff848' and layer_type='deficit'),\n  'fifo_remaining_qty',(select coalesce(sum(remaining_qty),0)::text from fifo_cost_layers where product_id='45ce09ef-1881-4ea7-8354-76fc1feff848' and layer_type='normal'),\n  'stock_ledger',(select coalesce(json_agg(json_build_object('movement_type',movement_type,'quantity',quantity::text,'total_cost',total_cost::text,'reference_id',reference_id) order by sequence),'[]') from stock_ledger where product_id='45ce09ef-1881-4ea7-8354-76fc1feff848'),\n  'journals',(select coalesce(json_agg(json_build_object('entry_id',id,'source_id',source_id,'debit',(select coalesce(sum(case when side='debit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'credit',(select coalesce(sum(case when side='credit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'lines',(select coalesce(json_agg(json_build_object('code',a.code,'side',l.side,'amount',l.amount::text) order by a.code,l.line_no),'[]') from journal_lines l join accounts a on a.id=l.account_id where l.entry_id=scoped_journals.id)) order by id),'[]') from scoped_journals),\n  'fifo_1201',(select json_build_object(\n    'fifo_total_value',(select coalesce(sum(remaining_value),0)::text from fifo_cost_layers),\n    'account_1201_balance',(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0)::text from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'),\n    'difference',(select (select coalesce(sum(remaining_value),0) from fifo_cost_layers)-(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0) from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'))::text)\n  )\n);",
+      "db": {
+        "balance": "0.0000",
+        "orders": [
+          {
+            "id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+            "status": "completed",
+            "journal_entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+            "total": "25.0000"
+          }
+        ],
+        "fifo_layers": [
+          {
+            "id": "b77af4a0-ef10-4f3a-b55e-7e234a72d0ff",
+            "layer_type": "normal",
+            "original_qty": "1.0000",
+            "remaining_qty": "0.0000",
+            "remaining_value": "0.0000",
+            "unit_cost": "10.0000"
+          }
+        ],
+        "fifo_shape_violations": 0,
+        "deficit_layers": 0,
+        "fifo_remaining_qty": "0.0000",
+        "stock_ledger": [
+          {
+            "movement_type": "purchase_receipt",
+            "quantity": "1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "1ebe9d30-fa3e-4625-9e58-03206c21bba6"
+          },
+          {
+            "movement_type": "pos_sale",
+            "quantity": "-1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd"
+          }
+        ],
+        "journals": [
+          {
+            "entry_id": "dab25e63-1d5a-4231-acdb-5634c533cfa6",
+            "source_id": "9351131b-7f74-4b90-9e87-7dd952b05bbd",
+            "debit": "35.0000",
+            "credit": "35.0000",
+            "lines": [
+              {
+                "code": "1001",
+                "side": "debit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "1201",
+                "side": "credit",
+                "amount": "10.0000"
+              },
+              {
+                "code": "4001",
+                "side": "credit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "5101",
+                "side": "debit",
+                "amount": "10.0000"
+              }
+            ]
+          }
+        ],
+        "fifo_1201": {
+          "fifo_total_value": "0.0000",
+          "account_1201_balance": "0.0000",
+          "difference": "0.0000"
+        }
+      }
+    },
+    "C4": {
+      "product_id": "d832ea92-a9b2-4817-8cd1-dfefd9f14684",
+      "initial": 2,
+      "expected_successes": 1,
+      "responses": [
+        {
+          "kind": "day_close",
+          "request": 1,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "day_close",
+          "request": 2,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "day_close",
+          "request": 3,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "day_close",
+          "request": 4,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "day_close_entries",
+          "request": 5,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "day_close_entries",
+          "request": 6,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "day_close_entries",
+          "request": 7,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "day_close_entries",
+          "request": 8,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "trial_balance",
+          "request": 9,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "trial_balance",
+          "request": 10,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "trial_balance",
+          "request": 11,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "trial_balance",
+          "request": 12,
+          "status": 200,
+          "business_code": null,
+          "request_id": null,
+          "order_id": null,
+          "order_status": null,
+          "journal_entry_id": null,
+          "transport_error": null
+        },
+        {
+          "kind": "concurrent_write",
+          "request": 13,
+          "status": 201,
+          "business_code": null,
+          "request_id": null,
+          "order_id": "d7f6e88b-78c4-4f77-bca7-9fc5a385030a",
+          "order_status": "completed",
+          "journal_entry_id": "c611da3b-1556-4b4a-9a57-e12e60f11d4c",
+          "transport_error": null
+        }
+      ],
+      "sql": "with scoped_orders as (\n  select o.* from sales_orders o where exists(select 1 from sales_order_lines l where l.order_id=o.id and l.product_id='d832ea92-a9b2-4817-8cd1-dfefd9f14684')\n), scoped_journals as (\n  select e.* from journal_entries e join scoped_orders o on e.source_type='pos_sale' and e.source_id=o.id::text\n) select json_build_object(\n  'balance',(select quantity::text from warehouse_stock_balances where product_id='d832ea92-a9b2-4817-8cd1-dfefd9f14684'),\n  'orders',(select coalesce(json_agg(json_build_object('id',id,'status',status,'journal_entry_id',journal_entry_id,'total',total::text) order by id),'[]') from scoped_orders),\n  'fifo_layers',(select coalesce(json_agg(json_build_object('id',id,'layer_type',layer_type,'original_qty',original_qty::text,'remaining_qty',remaining_qty::text,'remaining_value',remaining_value::text,'unit_cost',unit_cost::text) order by received_at,sequence,id),'[]') from fifo_cost_layers where product_id='d832ea92-a9b2-4817-8cd1-dfefd9f14684'),\n  'fifo_shape_violations',(select count(*) from fifo_cost_layers where product_id='d832ea92-a9b2-4817-8cd1-dfefd9f14684' and ((layer_type='normal' and (remaining_qty<0 or remaining_qty>original_qty)) or layer_type not in('normal','deficit'))),\n  'deficit_layers',(select count(*) from fifo_cost_layers where product_id='d832ea92-a9b2-4817-8cd1-dfefd9f14684' and layer_type='deficit'),\n  'fifo_remaining_qty',(select coalesce(sum(remaining_qty),0)::text from fifo_cost_layers where product_id='d832ea92-a9b2-4817-8cd1-dfefd9f14684' and layer_type='normal'),\n  'stock_ledger',(select coalesce(json_agg(json_build_object('movement_type',movement_type,'quantity',quantity::text,'total_cost',total_cost::text,'reference_id',reference_id) order by sequence),'[]') from stock_ledger where product_id='d832ea92-a9b2-4817-8cd1-dfefd9f14684'),\n  'journals',(select coalesce(json_agg(json_build_object('entry_id',id,'source_id',source_id,'debit',(select coalesce(sum(case when side='debit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'credit',(select coalesce(sum(case when side='credit' then amount else 0 end),0)::text from journal_lines where entry_id=scoped_journals.id),'lines',(select coalesce(json_agg(json_build_object('code',a.code,'side',l.side,'amount',l.amount::text) order by a.code,l.line_no),'[]') from journal_lines l join accounts a on a.id=l.account_id where l.entry_id=scoped_journals.id)) order by id),'[]') from scoped_journals),\n  'fifo_1201',(select json_build_object(\n    'fifo_total_value',(select coalesce(sum(remaining_value),0)::text from fifo_cost_layers),\n    'account_1201_balance',(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0)::text from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'),\n    'difference',(select (select coalesce(sum(remaining_value),0) from fifo_cost_layers)-(select coalesce(sum(case when l.side='debit' then l.amount else -l.amount end),0) from journal_lines l join accounts a on a.id=l.account_id where a.code='1201'))::text)\n  )\n);",
+      "db": {
+        "balance": "1.0000",
+        "orders": [
+          {
+            "id": "d7f6e88b-78c4-4f77-bca7-9fc5a385030a",
+            "status": "completed",
+            "journal_entry_id": "c611da3b-1556-4b4a-9a57-e12e60f11d4c",
+            "total": "25.0000"
+          }
+        ],
+        "fifo_layers": [
+          {
+            "id": "2aed4aed-12b5-4691-b63f-003a1d18f7af",
+            "layer_type": "normal",
+            "original_qty": "2.0000",
+            "remaining_qty": "1.0000",
+            "remaining_value": "10.0000",
+            "unit_cost": "10.0000"
+          }
+        ],
+        "fifo_shape_violations": 0,
+        "deficit_layers": 0,
+        "fifo_remaining_qty": "1.0000",
+        "stock_ledger": [
+          {
+            "movement_type": "purchase_receipt",
+            "quantity": "2.0000",
+            "total_cost": "20.0000",
+            "reference_id": "a318236b-61cc-4d7b-9843-7f13f1c63f38"
+          },
+          {
+            "movement_type": "pos_sale",
+            "quantity": "-1.0000",
+            "total_cost": "10.0000",
+            "reference_id": "d7f6e88b-78c4-4f77-bca7-9fc5a385030a"
+          }
+        ],
+        "journals": [
+          {
+            "entry_id": "c611da3b-1556-4b4a-9a57-e12e60f11d4c",
+            "source_id": "d7f6e88b-78c4-4f77-bca7-9fc5a385030a",
+            "debit": "35.0000",
+            "credit": "35.0000",
+            "lines": [
+              {
+                "code": "1001",
+                "side": "debit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "1201",
+                "side": "credit",
+                "amount": "10.0000"
+              },
+              {
+                "code": "4001",
+                "side": "credit",
+                "amount": "25.0000"
+              },
+              {
+                "code": "5101",
+                "side": "debit",
+                "amount": "10.0000"
+              }
+            ]
+          }
+        ],
+        "fifo_1201": {
+          "fifo_total_value": "10.0000",
+          "account_1201_balance": "10.0000",
+          "difference": "0.0000"
+        }
+      },
+      "stable_day_close": {
+        "summary_http": 200,
+        "entries_http": 200,
+        "summary": {
+          "date": null,
+          "occurred_from": "2026-12-29T21:06:17.476Z",
+          "occurred_to": "2026-12-29T22:07:19.677Z",
+          "store_id": "48476c7c-5875-4263-a626-01a15e425bc9",
+          "gross_sales": "150.0000",
+          "discount_total": "0.0000",
+          "refund_total": "0.0000",
+          "net_income": "150.0000",
+          "cogs_total": "60.0000",
+          "gross_profit": "90.0000",
+          "sale_count": 6,
+          "return_count": 0,
+          "payments": [
+            {
+              "method": "cash",
+              "account_code": "1001",
+              "gross_received": "150.0000",
+              "refunded": "0.0000",
+              "net_received": "150.0000"
+            },
+            {
+              "method": "bank",
+              "account_code": "1002",
+              "gross_received": "0.0000",
+              "refunded": "0.0000",
+              "net_received": "0.0000"
+            },
+            {
+              "method": "credit",
+              "account_code": "1101",
+              "gross_received": "0.0000",
+              "refunded": "0.0000",
+              "net_received": "0.0000"
+            }
+          ]
+        },
+        "detail_sums": {
+          "gross_sales": 150,
+          "discount_total": 0,
+          "refund_total": 0,
+          "net_income": 150,
+          "sale_count": 6,
+          "return_count": 0
+        }
+      },
+      "stable_trial_balance": {
+        "http": 200,
+        "total_debit": "280.0000",
+        "total_credit": "280.0000",
+        "account_1201": {
+          "account_id": "59522002-2dc1-4454-a44b-c5219ed9a3d5",
+          "code": "1201",
+          "name": "存貨資產",
+          "account_type": "asset",
+          "period_debit": "70.0000",
+          "period_credit": "60.0000",
+          "period_net": "10.0000",
+          "closing_balance": "10.0000"
+        }
+      }
+    }
+  },
+  "server_binary": "/Users/apple/orca/workspaces/open-lemontree/e2e-concurrency/target/debug/lt-server",
+  "database_url": "postgres://<redacted>@127.0.0.1:5433/lemon_e2e_86533_026380582641",
+  "cleanup": {
+    "orphan_chrome": {
+      "orphans": 0,
+      "killed": 0,
+      "remaining": 0,
+      "remainingPids": [],
+      "killFailures": [],
+      "detectedPids": []
+    },
+    "residual_processes": 0,
+    "occupied_ports": 0,
+    "unknown_ports": 0,
+    "idle_in_transaction": "0",
+    "lemon_e2e_databases_observed": "0",
+    "residual_roles": "0",
+    "database_dropped": true
+  },
+  "duration_ms": 3158
+}

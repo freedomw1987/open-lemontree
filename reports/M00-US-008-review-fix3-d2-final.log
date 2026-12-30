@@ -1,0 +1,25 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.95s
+     Running tests/d2_least_privilege.rs (target/debug/deps/d2_least_privilege-18bc02d38bc13790)
+
+running 1 test
+test d2_provisioning_revokes_blanket_grants_and_preserves_six_module_paths ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.00s
+
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-1e02ebceab1b7451)
+
+running 1 test
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.20s
+
+     Running tests/server_startup.rs (target/debug/deps/server_startup-da976ccb12c47213)
+
+running 3 tests
+test m01_foundation_server_aborts_naming_every_missing_env_var ... ok
+test m01_foundation_server_aborts_on_malformed_values ... ok
+test m01_foundation_server_aborts_without_leaking_secrets_when_database_unreachable ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.64s
+

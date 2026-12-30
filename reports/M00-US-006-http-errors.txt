@@ -1,0 +1,16 @@
+=== 413 known Content-Length, body intentionally absent ===
+HTTP/1.1 413 Payload Too Large
+content-type: application/json
+x-request-id: 430b44a1-6c6d-40a7-9459-443821b69094
+content-length: 184
+date: Mon, 28 Dec 2026 04:49:32 GMT
+
+{"code":"PAYLOAD_TOO_LARGE","message":"匯入檔不可超過 10 MiB；Content-Length 預檢已拒絕，未讀取 body","details":[],"request_id":"430b44a1-6c6d-40a7-9459-443821b69094"}
+=== 400 illegal Content-Type ===
+HTTP/1.1 400 Bad Request
+content-type: application/json
+x-request-id: cd7ca26f-2d84-4b0e-9913-8bbe0b842435
+content-length: 185
+date: Mon, 28 Dec 2026 04:49:32 GMT
+
+{"code":"UNSUPPORTED_FORMAT","message":"Content-Type 必須是 text/csv 或 application/json（可附 charset=utf-8）","details":[],"request_id":"cd7ca26f-2d84-4b0e-9913-8bbe0b842435"}

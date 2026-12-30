@@ -1,0 +1,8 @@
+wrote openapi/openapi.json
+wrote /tmp/M00-US-007-fix3-openapi.json
+OPENAPI_TMP_DIFF=0
+validating openapi/openapi.json...
+openapi/openapi.json: validated in 65ms
+
+Woohoo! Your API description is valid. 🎉
+

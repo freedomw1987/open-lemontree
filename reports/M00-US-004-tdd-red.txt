@@ -1,0 +1,21 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-api)
+error[E0432]: unresolved import `rust_decimal`
+  --> crates/lt-api/tests/m00_us_004.rs:11:5
+   |
+11 | use rust_decimal::Decimal;
+   |     ^^^^^^^^^^^^ use of unresolved module or unlinked crate `rust_decimal`
+   |
+   = help: if you wanted to use a crate named `rust_decimal`, use `cargo add rust_decimal` to add it to your `Cargo.toml`
+
+warning: unused import: `BTreeMap`
+ --> crates/lt-api/tests/m00_us_004.rs:5:24
+  |
+5 | use std::collections::{BTreeMap, BTreeSet};
+  |                        ^^^^^^^^
+  |
+  = note: `-W unused-imports` implied by `-W unused`
+  = help: to override `-W unused` add `#[allow(unused_imports)]`
+
+For more information about this error, try `rustc --explain E0432`.
+warning: `lt-api` (test "m00_us_004") generated 1 warning
+error: could not compile `lt-api` (test "m00_us_004") due to 1 previous error; 1 warning emitted

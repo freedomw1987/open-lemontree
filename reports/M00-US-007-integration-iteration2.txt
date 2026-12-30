@@ -1,0 +1,40 @@
+   Compiling lt-plugins v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-plugins)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.30s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 9 tests
+
+thread 'tokio-rt-worker' (11046927) panicked at crates/lt-api/tests/m00_us_007.rs:728:221:
+called `Result::unwrap()` on an `Err` value: ApiError { code: InternalError, message: "Webhook 派送資料庫操作失敗", details: [] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'tokio-rt-worker' (11046928) panicked at crates/lt-api/tests/m00_us_007.rs:728:221:
+called `Result::unwrap()` on an `Err` value: ApiError { code: InternalError, message: "Webhook 派送資料庫操作失敗", details: [] }
+
+thread 'm07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates' (11046922) panicked at crates/lt-api/tests/m00_us_007.rs:733:22:
+called `Result::unwrap()` on an `Err` value: JoinError::Panic(Id(225), "called `Result::unwrap()` on an `Err` value: ApiError { code: InternalError, message: \"Webhook 派送資料庫操作失敗\", details: [] }", ...)
+test m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates ... FAILED
+
+thread 'm07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass' (11046924) panicked at crates/lt-api/tests/m00_us_007.rs:700:10:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "42704", message: "role \"PUBLIC\" does not exist", detail: None, hint: None, position: None, where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("acl.c"), line: Some(5298), routine: Some("get_role_oid") })
+test m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass ... FAILED
+M07_BACKOFF_ATTEMPTS=[Instant { tv_sec: 432753, tv_nsec: 931468583 }, Instant { tv_sec: 432753, tv_nsec: 945783666 }, Instant { tv_sec: 432753, tv_nsec: 954656458 }, Instant { tv_sec: 432753, tv_nsec: 966055083 }]; intervals_seconds=[0.99608, 1.997955, 3.996768]
+test m07_ac1_registration_hash_version_signature_and_only_subscribed_delivery ... ok
+M07_POS_LATENCY baseline_ms=104 hooked_ms=109 hanging_endpoint=http://127.0.0.1:58943/webhook
+test m07_contract_event_catalog_permissions_filters_and_pagination ... ok
+test m07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event ... ok
+test m07_ac3_expired_and_cross_organization_tokens_cannot_validate ... ok
+test m07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded ... ok
+test m07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint ... ok
+test m07_ac3_scoped_custom_fields_orders_accounting_revocation_and_cross_plugin ... ok
+
+failures:
+
+failures:
+    m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates
+    m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass
+
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.57s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

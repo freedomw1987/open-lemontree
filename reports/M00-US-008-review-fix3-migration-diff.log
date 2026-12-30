@@ -1,0 +1,2 @@
+Only in crates/lt-accounting/migrations: 0005_governed_posting_audit.sql
+Only in crates/lt-enterprise/migrations: 0002_posting_and_plugin_audit.sql

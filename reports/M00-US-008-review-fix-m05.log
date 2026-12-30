@@ -1,0 +1,39 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.64s
+     Running tests/m00_us_010.rs (target/debug/deps/m00_us_010-ac1ebe9ecbca236d)
+
+running 14 tests
+test m05_ac1_default_coa_custom_types_duplicate_deactivate_and_delete_guards ... ok
+test m05_ac1_legacy_organization_is_seeded_idempotently_on_first_use ... ok
+test m05_ac2_ar_ap_require_exact_party_type_and_zero_writes ... ok
+test m05_ac2_line_count_positive_amount_scale_and_overflow_guards ... ok
+test m05_ac2_post_is_exact_atomic_idempotent_and_emits_versioned_event ... ok
+test m05_ac2_unbalanced_is_422_with_zero_writes ... ok
+test m05_ac3_posted_is_http_immutable_reversal_is_auditable_single_and_balanced ... ok
+test m05_ac4_trial_balance_party_subledgers_and_exact_date_party_filters ... ok
+test m05_dod_50_concurrent_posts_zero_deadlock_and_full_reconciliation ... ok
+test m05_dod_database_append_only_acl_guc_truncate_and_non_owner_bypass_probes ... ok
+test m05_dod_pagination_rejections_and_path_errors_are_bounded_json ... ok
+test m05_dod_permission_negatives_are_403_and_real_post_scope_allows_plugin_style_credential ... ok
+test m05_dod_post_journal_in_tx_shares_caller_commit_and_rollback ... FAILED
+test m05_openapi_registry_permissions_statuses_and_optional_fields_are_exact ... ok
+
+failures:
+
+---- m05_dod_post_journal_in_tx_shares_caller_commit_and_rollback stdout ----
+
+thread 'm05_dod_post_journal_in_tx_shares_caller_commit_and_rollback' (11597478) panicked at crates/lt-api/tests/m00_us_010.rs:939:10:
+called `Result::unwrap()` on an `Err` value: ApiError { code: ValidationError, message: "invalid input syntax for type uuid: \"POS-1\"", details: [ErrorDetail { field: "payload", message: "invalid input syntax for type uuid: \"POS-1\"" }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    m05_dod_post_journal_in_tx_shares_caller_commit_and_rollback
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.78s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_010`

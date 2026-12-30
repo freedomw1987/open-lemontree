@@ -1,0 +1,662 @@
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-enterprise)
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-catalog)
+   Compiling lt-plugins v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-plugins)
+   Compiling lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-foundation)
+   Compiling lt-purchasing v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-purchasing)
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-accounting)
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-identity)
+   Compiling lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-pos)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api)
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-events)
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-inventory)
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.28s
+     Running unittests src/lib.rs (target/debug/deps/lt_accounting-a2c10ada8f498a61)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/domain.rs (target/debug/deps/domain-ce56601d5fd1c0ec)
+
+running 3 tests
+test m05_unit_reversal_swaps_every_side_without_changing_amount_or_party ... ok
+test m05_unit_pagination_is_bounded_and_overflow_safe ... ok
+test m05_unit_balance_direction_and_exact_4dp_normalization ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_api-722624ad06d662ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/gen_openapi.rs (target/debug/deps/gen_openapi-a54026821de730e1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/server.rs (target/debug/deps/lt_server-d1c4d34a3a243df2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/debug/deps/api-fb7e205b705f1724)
+
+running 5 tests
+test m01_openapi_31_spec_covers_routes_and_contract_schemas ... ok
+test m01_api_reuses_inbound_request_id ... ok
+test m01_api_health_returns_ok_and_version ... ok
+test m01_api_unknown_route_returns_unified_error_envelope ... ok
+test m01_openapi_spec_round_trips_through_json ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/audit_hardening.rs (target/debug/deps/audit_hardening-6807f735e74e64fe)
+
+running 1 test
+test td_a1_audit_failure_rolls_back_every_identity_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
+
+     Running tests/audit_rollout.rs (target/debug/deps/audit_rollout-9a1f2c69b8040f41)
+
+running 2 tests
+test f01_setup_audit_failure_rolls_back_initialization ... ok
+test f01_every_non_identity_module_rolls_back_when_audit_fails ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.80s
+
+     Running tests/d2_least_privilege.rs (target/debug/deps/d2_least_privilege-2775906601ff2914)
+
+running 1 test
+test d2_provisioning_revokes_blanket_grants_and_preserves_six_module_paths ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s
+
+     Running tests/error_envelope.rs (target/debug/deps/error_envelope-15b3ec5c77f1eb58)
+
+running 3 tests
+test m02_r7_identity_by_id_openapi_declares_405_error_envelope ... ok
+test m02_r7_identity_get_by_id_returns_401_or_405_envelope_without_extractor_panic ... ok
+test m02_r7_unregistered_methods_and_paths_never_return_500_or_text_plain ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.13s
+
+     Running tests/m00_us_001.rs (target/debug/deps/m00_us_001-de29c217a184397f)
+
+running 8 tests
+test m01_api_openapi_covers_setup_and_auth_contracts ... ok
+test m01_api_stateless_router_still_serves_health_for_skeleton_probes ... ok
+test m01_api_health_reports_503_when_database_unavailable ... ok
+test m01_api_setup_rejects_invalid_payload_with_field_details ... ok
+test m01_api_health_returns_200_with_database_connection_ok ... ok
+test m01_api_admin_can_login_and_read_own_profile ... ok
+test m01_api_setup_is_locked_after_first_initialization ... ok
+test m01_api_login_rejects_bad_credentials_and_missing_token ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.81s
+
+     Running tests/m00_us_002.rs (target/debug/deps/m00_us_002-442ac3536eff8ac5)
+
+running 9 tests
+test m02_openapi_marks_identity_permissions_and_refresh ... ok
+test m02_ac4_external_auth_provider_stub_maps_local_role ... ok
+test m02_f1_meta_requires_bearer ... ok
+test m02_ac3_store_and_warehouse_scope_isolation ... ok
+test m02_ac2_rbac_denies_stock_adjust_without_data_change ... ok
+test m02_f3_repeated_denied_requests_have_zero_baseline_writes ... ok
+test m02_f2_identity_scope_enforced_without_client_headers ... ok
+test m02_ac5_master_crud_filters_and_immediate_role_changes ... ok
+test m02_ac1_login_and_session_validation ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.68s
+
+     Running tests/m00_us_003.rs (target/debug/deps/m00_us_003-d047bd948622ecc8)
+
+running 12 tests
+test m03_dod_catalog_route_permissions_are_central_m03_subset ... ok
+test m03_dod_openapi_operations_have_security_and_matching_permissions ... ok
+test m03_dod_custom_field_schema_crud_indexes_and_outbox_events ... ok
+test m03_ac1_barcode_lookup_is_under_200ms_with_10000_products ... ok
+test m03_dod_database_unique_indexes_reject_concurrent_duplicates ... ok
+test m03_ac1_create_product_barcode_lookup_and_unique_conflicts ... ok
+test m03_ac3_missing_required_field_returns_422_with_named_detail ... ok
+test m03_ac4_client_soft_delete_preserves_historical_order_trace ... ok
+test m03_dod_product_soft_delete_list_filter_and_event ... ok
+test m03_ac2_dynamic_fields_labels_pos_display_and_exact_filtering ... ok
+test m03_ac3_rejects_wrong_number_boolean_date_enum_and_unknown_keys ... ok
+test m03_dod_permission_denial_returns_403_with_zero_data_change ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s
+
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-9ce9a29748db6e16)
+
+running 18 tests
+test m04_l01_checked_in_openapi_matches_generated ... ok
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... ok
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... ok
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... ok
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... ok
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... ok
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... ok
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... ok
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... ok
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... ok
+test m04_l03_idempotency_replay_with_different_payload_is_conflict ... ok
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... ok
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... ok
+test m04_l06_layer_remaining_value_exactly_matches_signed_ledger_at_4dp ... ok
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... ok
+test m04_m04_stock_take_rejects_book_quantity_changed_after_submission ... ok
+test m04_m06_m07_m08_pagination_and_openapi_rejections_are_safe_and_exact ... ok
+test m04_m05_negative_deficit_layers_reconcile_quantity_and_value_to_zero ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.77s
+
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-322451c473fdc274)
+
+running 25 tests
+test m06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts ... ok
+test m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal ... ok
+test m06a_ac4_refund_reverses_gross_discount_tax_and_shipping_consistently ... ok
+test m06a_low1_permission_catalog_removes_dead_pos_codes ... ok
+test m06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row ... ok
+test m06a_hardening_pos_definer_acl_and_runtime_channel_are_narrowed ... ok
+test m06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles ... ok
+test m06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches ... ok
+test m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly ... ok
+test m06a_low2_pos_oversized_body_is_413_and_login_limit_is_unchanged ... ok
+test m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation ... ok
+test m06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected ... ok
+test m06a_medium2_fake_completed_order_insert_is_rejected_without_residue ... ok
+test m06a_new_low2_insert_order_rejects_bad_totals_and_payment ... ok
+test m06a_new_medium1_runtime_cannot_forge_completed_order_and_leaves_zero_residue ... ok
+test m06a_new_medium1_plain_discount_tax_shipping_checkouts_still_pass ... ok
+test m06a_new_low1_completion_checks_every_journal_and_fifo_invariant ... ok
+test m06a_new_low3_body_prefilter_only_covers_three_body_routes ... ok
+test m06a_pos_d1_order_date_filters_match_db_boundaries_and_reject_bad_ranges ... ok
+test m06a_state_machine_pending_cancel_checkout_and_terminal_guards ... ok
+test m06a_pos_tz_hong_kong_local_day_differs_from_utc_and_matches_db ... ok
+test m06a_permission_scope_and_input_guards_never_panic_or_write ... ok
+test m06a_pos_d1_date_filter_scope_denial_has_zero_order_leakage ... ok
+test m06a_pos_day_close_entries_are_self_consistent_across_returns_and_posted_only ... ok
+test m06a_pos_tz_day_close_totals_equal_order_details_for_same_hkt_window ... ok
+
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.89s
+
+     Running tests/m00_us_005a_review.rs (target/debug/deps/m00_us_005a_review-c11c83cc9bfb881c)
+
+running 18 tests
+test rv_ac2_cross_organization_same_idempotency_key_is_isolated ... ok
+test rv_ac2_concurrent_same_key_single_order_and_payload_conflict_409 ... ok
+test rv_ac1_atomicity_journal_stage_failure_leaves_zero_residue ... ok
+test rv_ac1_ar_line_carries_client_party ... ok
+test rv_ac1_journal_lines_are_exact_balanced_and_traceable ... ok
+test rv_ac5_day_close_matches_independent_sql_aggregation ... ok
+test rv_ac1_atomicity_commit_stage_failure_rolls_back_outbox_event ... ok
+test rv_ac4_exact_decimal_and_json_number_rejected ... ok
+test rv_ac3_refund_restores_original_layer_and_db_blocks_over_refund ... ok
+test rv_concurrency_30_zero_oversell_and_full_ledger_recompute ... ok
+test rv_contract_oversized_body_is_json_not_plain_text ... ok
+test rv_contract_auth_scope_and_pagination_bounds ... ok
+test rv_db_guard_gap_fake_completed_order_insert_is_accepted ... ok
+test rv_db_guard_gap_ghost_return_can_inflate_refunded_total ... ok
+test rv_db_guards_block_owner_and_runtime_role ... ok
+test rv_db_privilege_append_stock_ledger_is_narrowed_and_runtime_path_works ... ok
+test rv_outbox_order_events_carry_actor_store_and_schema_version_1_0 ... ok
+test rv_permission_catalog_pos_legacy_codes_are_dead ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.16s
+
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-18f25b8f02c69d37)
+
+running 18 tests
+test m06_ac1_csv_dry_run_reports_exact_rows_and_writes_nothing ... ok
+test m06_ac3_opening_export_never_emits_nonpositive_unimportable_rows ... ok
+test m06_ac3_export_is_bounded_and_paginated ... ok
+test m06_ac1_json_dry_run_uses_one_based_array_positions ... ok
+test m06_ac4_chunked_oversize_bad_format_and_excess_rows_are_json_errors ... ok
+test m06_ac2_mid_batch_database_failure_rolls_back_every_row_and_event ... ok
+test m06_openapi_import_export_contract_is_reachable_and_bounded ... ok
+test m06_ac2_atomic_import_opening_balance_reconciles_without_legacy_audit_hook ... ok
+test m06_ac4_known_oversize_is_rejected_before_any_body_poll ... ok
+test m06_dod_export_emits_actor_timestamp_without_legacy_audit_hook ... ok
+test m06_ac3_opening_balance_export_can_be_imported_into_fresh_organization ... ok
+test m06_dod_all_six_templates_download_and_parse_with_their_own_importer ... ok
+test m06_dod_extreme_inputs_never_panic_and_return_explicit_json_errors ... ok
+test m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards ... ok
+test m06_ac3_bom_and_non_bom_csv_both_preserve_utf8 ... ok
+test m06_dod_missing_import_or_export_permission_is_403_with_zero_changes ... ok
+test m06_ac3_csv_json_round_trip_preserves_chinese_and_custom_field_types ... ok
+test m06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.96s
+
+     Running tests/m00_us_006_review_fixes.rs (target/debug/deps/m00_us_006_review_fixes-eb95ec9300bc658c)
+
+running 1 test
+test m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
+
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-d7c4f29db7d1d99b)
+
+running 18 tests
+test m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates ... ok
+test m07_ac1_registration_hash_version_signature_and_only_subscribed_delivery ... ok
+test m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass ... ok
+test m07_ac3_scoped_custom_fields_orders_accounting_revocation_and_cross_plugin ... ok
+test m07_fix_high1_runtime_cannot_forge_delivery_completion_without_http ... ok
+test m07_contract_event_catalog_permissions_filters_and_pagination ... ok
+test m07_ac3_expired_and_cross_organization_tokens_cannot_validate ... ok
+test m07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event ... ok
+test m07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint ... ok
+test m07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded ... ok
+test m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope ... ok
+test m07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets ... ok
+test m07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path ... ok
+test m07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire ... ok
+test m07_fix_new4_schedule_retry_is_not_runtime_callable ... ok
+test m07_h1_inactive_delivery_does_not_block_healthy_plugin ... ok
+test m07_fix_new2_fresh_database_and_other_schema_extension_are_supported ... ok
+test m07_permission_plugin_read_is_read_only_and_manage_can_write ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.62s
+
+     Running tests/m00_us_007_dispatcher_startup.rs (target/debug/deps/m00_us_007_dispatcher_startup-09abdad4e5fbd13b)
+
+running 1 test
+test m07_shipping_startup_builds_router_and_dispatches_outbox ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.64s
+
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-80e544eaea271af1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m00_us_008_ce.rs (target/debug/deps/m00_us_008_ce-5e01925979d97d2b)
+
+running 1 test
+test m08_ce_core_routes_stay_available_ee_is_402_and_audit_is_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s
+
+     Running tests/m00_us_008_hardening.rs (target/debug/deps/m00_us_008_hardening-be02b0112b9df3db)
+
+running 6 tests
+test m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue ... ok
+test m08_review_medium1_unattested_audit_event_is_rejected ... ok
+test m08_audit_owner_insert_update_delete_and_truncate_are_all_rejected ... ok
+test m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available ... ok
+test m08_2_provisioning_matches_every_migration_grant_and_runtime_stays_restricted ... ok
+test m08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
+
+     Running tests/m00_us_008_review_fix3.rs (target/debug/deps/m00_us_008_review_fix3-c17d62be5687d13c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m00_us_010.rs (target/debug/deps/m00_us_010-20d24385692a5bce)
+
+running 14 tests
+test m05_ac1_legacy_organization_is_seeded_idempotently_on_first_use ... ok
+test m05_ac2_ar_ap_require_exact_party_type_and_zero_writes ... ok
+test m05_ac2_unbalanced_is_422_with_zero_writes ... ok
+test m05_ac3_posted_is_http_immutable_reversal_is_auditable_single_and_balanced ... ok
+test m05_openapi_registry_permissions_statuses_and_optional_fields_are_exact ... ok
+test m05_dod_50_concurrent_posts_zero_deadlock_and_full_reconciliation ... ok
+test m05_ac2_line_count_positive_amount_scale_and_overflow_guards ... ok
+test m05_ac4_trial_balance_party_subledgers_and_exact_date_party_filters ... ok
+test m05_ac2_post_is_exact_atomic_idempotent_and_emits_versioned_event ... ok
+test m05_ac1_default_coa_custom_types_duplicate_deactivate_and_delete_guards ... ok
+test m05_dod_database_append_only_acl_guc_truncate_and_non_owner_bypass_probes ... ok
+test m05_dod_pagination_rejections_and_path_errors_are_bounded_json ... ok
+test m05_dod_post_journal_in_tx_shares_caller_commit_and_rollback ... ok
+test m05_dod_permission_negatives_are_403_and_real_post_scope_allows_plugin_style_credential ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.65s
+
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-41fdd38f7e1e1dae)
+
+running 2 tests
+test m05_role_guard_drops_temporary_role_and_schema_even_when_test_panics ... ok
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.29s
+
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-44ac25e09d0c3ed9)
+
+running 10 tests
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... ok
+test m05_review_c_migrate_url_is_optional_and_falls_back_to_runtime_url ... ok
+test m05_review_openapi_declares_pagination_party_period_and_string_amount_semantics ... ok
+test m05_review_m05_seeder_failure_rolls_back_organization_and_setup_lock ... ok
+test m05_runtime_role_provisioning_sql_is_idempotent_on_existing_schema ... ok
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... ok
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... ok
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... ok
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... ok
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.00s
+
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-e85854d1029382f8)
+
+running 1 test
+SKIPPED: no provisioning target (set LT_PROVISION_PG_TARGET or run with docker)
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m00_us_011.rs (target/debug/deps/m00_us_011-56686d5f0402f37a)
+
+running 8 tests
+test m09_openapi_permissions_are_live_not_dead_codes ... ok
+test m09_ac2_multi_item_receipt_fifo_journal_party_outbox_and_idempotency ... ok
+test m09_ac1_supplier_crud_unique_soft_delete_and_history ... ok
+test m09_dod_reconciliation_db_guards_acl_and_controlled_overreturn ... ok
+test m09_ac3_original_po_fifo_return_status_reversal_and_overreturn_guards ... ok
+test m09_ac4_filters_pagination_trace_links_and_bad_queries ... ok
+test m09_ac2_atomic_rollback_input_guards_and_concurrent_replay ... ok
+test m09_permissions_scope_and_concurrent_zero_overreturn ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.00s
+
+     Running tests/m00_us_011_review_fixes.rs (target/debug/deps/m00_us_011_review_fixes-3346a9e609c6410f)
+
+running 6 tests
+test m09_f03_runtime_supplier_organization_is_explicitly_checked ... ok
+test m09_f_med1_completed_allocations_and_cross_org_updates_are_rejected ... ok
+test m09_f_high1_runtime_fake_references_and_commit_bypass_leave_zero_residue ... ok
+test m09_f_high2_runtime_cannot_self_issue_movement_credentials ... ok
+test m09_f02_runtime_return_reference_is_pending_and_org_scoped ... ok
+test m09_dod3_fractional_valuation_and_midpoint_ties_stay_exact ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.53s
+
+     Running tests/pos_orders_performance.rs (target/debug/deps/pos_orders_performance-b4e9af399a68c679)
+
+running 2 tests
+test m06_pos_orders_batch_models_scope_posted_only_and_org_index_stay_compatible ... ok
+test m06_pos_orders_list_sql_count_is_independent_of_page_size ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.18s
+
+     Running tests/role_guard.rs (target/debug/deps/role_guard-d355a1695aaf32c7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/server_startup.rs (target/debug/deps/server_startup-45dbf1c1a4a2dfa0)
+
+running 3 tests
+test m01_foundation_server_aborts_naming_every_missing_env_var ... ok
+test m01_foundation_server_aborts_on_malformed_values ... ok
+test m01_foundation_server_aborts_without_leaking_secrets_when_database_unreachable ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.81s
+
+     Running tests/techdebt_authz.rs (target/debug/deps/techdebt_authz-e0fc484df153dae8)
+
+running 13 tests
+test m02_n3_unrestricted_helper_name_does_not_impersonate_a_guard ... ok
+test m02_low_r6_identity_unknown_status_is_explicit_422 ... ok
+test m04_r01_receipt_and_issue_have_distinct_exact_openapi_contracts ... ok
+test m03_low_r6_catalog_unknown_status_is_explicit_422 ... ok
+test m02_audit_failure_rolls_back_employee_and_role_updates ... ok
+test m02_n4_self_role_escalation_is_denied_and_receipt_stays_denied ... ok
+test m02_n5_system_empty_scope_and_protected_account_side_paths ... ok
+test m02_n2_role_grants_are_limited_to_caller_permissions_create_and_update ... ok
+test m02_f03_unknown_role_id_is_422_and_unassignable_role_is_403 ... ok
+test m02_n1_employee_scope_requires_subset_and_preserves_denied_target ... ok
+test m02_n5_super_admin_takeover_chain_is_blocked_without_self_lockout ... ok
+test m02_n4_every_employee_role_assignment_side_path_is_guarded ... ok
+test m04_r01_runtime_matches_receipt_and_issue_contracts ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.66s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_catalog-0794f184e6e7525d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/csv_io.rs (target/debug/deps/csv_io-76b3c91420dd0f7e)
+
+running 3 tests
+test m06_unit_json_flattens_custom_fields_without_float_arithmetic ... ok
+test m06_unit_malformed_inputs_are_structured_errors_not_panics ... ok
+test m06_unit_csv_bom_quotes_crlf_embedded_newline_round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_core-e158858d46d81270)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/core.rs (target/debug/deps/core-e705247ac6cf248a)
+
+running 6 tests
+test m01_core_error_code_maps_to_default_http_status ... ok
+test m01_core_sqlx_09_query_requires_static_str_or_audited_dynamic ... ok
+test m01_core_error_code_serializes_to_stable_screaming_snake ... ok
+test m01_core_log_format_parses_env_value ... ok
+test m01_core_error_envelope_matches_unified_contract ... ok
+test m01_core_structured_log_emits_json_with_fields ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_enterprise-aa56aa39a90ebb3d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/enterprise.rs (target/debug/deps/enterprise-8c17bdbfbff3d404)
+
+running 3 tests
+test m01_ee_ce_mode_degrades_gracefully_without_license ... ok
+test m01_ee_audit_hook_is_noop_in_ce_without_failing_core ... ok
+test m01_ee_traits_are_object_safe_extension_points ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/license_ee.rs (target/debug/deps/license_ee-bf67a287673f83b6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_events-6849deeeafcc59b6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/events.rs (target/debug/deps/events-940dfd546f18079b)
+
+running 4 tests
+test m01_events_signature_header_names_are_contract_constants ... ok
+test m01_events_envelope_matches_outbox_v1_contract ... ok
+test m01_events_webhook_signature_is_hmac_sha256_of_timestamp_dot_body ... ok
+test m01_events_envelope_round_trips ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_foundation-4b3ec2dd33a14f49)
+
+running 2 tests
+test db::tests::m01_foundation_db_url_parse_error_suggests_hex_or_url_encoding ... ok
+test db::tests::m01_foundation_db_hex_password_url_remains_valid ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/auth.rs (target/debug/deps/auth-d40134027dafb54a)
+
+running 4 tests
+test m01_foundation_token_round_trips_and_rejects_tampering ... ok
+test m01_foundation_login_rejects_wrong_password_and_unknown_email ... ok
+test m01_foundation_initial_admin_can_login_with_issued_credentials ... ok
+test m01_foundation_password_hash_is_argon2id_and_salted ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/config.rs (target/debug/deps/config-5522b14cffdcaed2)
+
+running 8 tests
+test m01_foundation_config_exit_code_is_distinct_from_panic ... ok
+test m01_foundation_config_applies_database_retry_default ... ok
+test m01_foundation_config_rejects_wrong_database_url_scheme ... ok
+test m01_foundation_config_accepts_valid_env_and_applies_defaults ... ok
+test m01_foundation_config_missing_required_keys_are_named ... ok
+test m01_foundation_config_blank_value_counts_as_missing ... ok
+test m01_foundation_config_rejects_malformed_optional_values ... ok
+test m01_foundation_config_rejects_short_or_placeholder_jwt_secret ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/setup.rs (target/debug/deps/setup-50ff98e76b05276a)
+
+running 8 tests
+test m01_foundation_setup_validation_is_pure_and_field_level ... ok
+test m01_foundation_setup_defaults_store_and_warehouse_codes ... ok
+test m01_foundation_setup_rejects_invalid_payload_without_writing ... ok
+test m01_foundation_fresh_database_reports_not_initialized ... ok
+test m01_foundation_setup_creates_org_admin_store_and_default_warehouse ... ok
+test m01_foundation_second_setup_call_is_locked_and_writes_nothing ... ok
+test m01_foundation_data_survives_restart_and_migration_is_idempotent ... ok
+test m01_foundation_concurrent_setup_only_one_wins ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_identity-8c0e7f8ef7b4dcc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_inventory-b0633931a525e96f)
+
+running 2 tests
+test models::tests::m04_l08_document_state_machines_reject_skips_and_terminal_mutation ... ok
+test models::tests::m04_l08_page_offset_is_bounded_and_overflow_safe ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_plugins-4511e28f5c5625eb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/m07_unit.rs (target/debug/deps/m07_unit-1ddc43fee74a2045)
+
+running 4 tests
+test m07_ac2_retry_backoff_is_bounded_exponential_and_never_infinite ... ok
+test m07_ac3_scope_mapping_does_not_turn_custom_field_write_into_full_catalog_admin ... ok
+test m07_dod1_signature_sha256_prefix_and_replay_window_are_real ... ok
+test m07_dod1_every_registered_event_has_v1_schema_and_versioned_envelope ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_pos-25ffdbd1e7f8ac0d)
+
+running 3 tests
+test models::tests::m06_unit_state_machine_rejects_terminal_and_skipped_transitions ... ok
+test models::tests::m06_unit_gross_profit_and_cumulative_refund_are_exact ... ok
+test models::tests::m06_unit_percent_fixed_tax_shipping_are_exact ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_purchasing-8e3b2b88d27cd9bd)
+
+running 2 tests
+test models::tests::m09_unit_return_allocation_state_machine_and_pagination_are_bounded ... ok
+test models::tests::m09_unit_total_is_exact_and_rejects_bad_inputs ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_accounting
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_catalog
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_enterprise
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_events
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_foundation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_identity
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_inventory
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_plugins
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_pos
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_purchasing
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

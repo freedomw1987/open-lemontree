@@ -1,0 +1,14 @@
+
+> open-lemontree-web-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 35 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:   0.31 kB
+dist/assets/index-DpAvO1Ka.css   21.67 kB │ gzip:   4.98 kB
+dist/assets/index-gQrycHjU.js   374.02 kB │ gzip: 101.02 kB
+
+✓ built in 168ms

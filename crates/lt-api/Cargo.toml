@@ -1,0 +1,64 @@
+[package]
+name = "lt-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Open LemonTree API 層：Axum 路由、中介軟體、OpenAPI 3.1 自動生成。"
+
+[[bin]]
+name = "gen-openapi"
+path = "src/bin/gen_openapi.rs"
+
+[[bin]]
+name = "lt-server"
+path = "src/bin/server.rs"
+
+[features]
+default = []
+ee = ["lt-enterprise/ee"]
+
+[dependencies]
+axum = { workspace = true }
+chrono = { workspace = true }
+lt-core = { path = "../lt-core" }
+lt-catalog = { path = "../lt-catalog" }
+lt-events = { path = "../lt-events" }
+lt-enterprise = { path = "../lt-enterprise", default-features = false }
+lt-foundation = { path = "../lt-foundation" }
+lt-identity = { path = "../lt-identity" }
+lt-inventory = { path = "../lt-inventory" }
+lt-accounting = { path = "../lt-accounting" }
+lt-pos = { path = "../lt-pos" }
+lt-purchasing = { path = "../lt-purchasing" }
+lt-plugins = { path = "../lt-plugins" }
+rust_decimal = { workspace = true }
+sqlx = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+utoipa-axum = { workspace = true }
+utoipa-swagger-ui = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+async-trait = { workspace = true }
+bytes = "1"
+http-body = "1"
+# M04/M05 測試以 Decimal 精確斷言 FIFO 成本、結餘與借貸
+rust_decimal = { workspace = true }
+# 整合測試需要非同步 runtime 與版本化 JSON 斷言
+serde_json = { workspace = true }
+# M00-US-001 整合測試需要真 PostgreSQL（TEST_DATABASE_URL）與 uuid
+uuid = { workspace = true }
+sqlx = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+
+[lints]
+workspace = true

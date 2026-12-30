@@ -1,0 +1,11 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.85s
+     Running tests/error_envelope.rs (target/debug/deps/error_envelope-5f2713c4f04eb306)
+
+running 3 tests
+test m02_r7_identity_by_id_openapi_declares_405_error_envelope ... ok
+test m02_r7_identity_get_by_id_returns_401_or_405_envelope_without_extractor_panic ... ok
+test m02_r7_unregistered_methods_and_paths_never_return_500_or_text_plain ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+

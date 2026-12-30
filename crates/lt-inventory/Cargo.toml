@@ -1,0 +1,23 @@
+[package]
+name = "lt-inventory"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Open LemonTree M04-inventory：不可變 Stock Ledger、FIFO 成本層、調貨與盤點。"
+
+[dependencies]
+chrono = { workspace = true }
+lt-core = { path = "../lt-core" }
+lt-events = { path = "../lt-events" }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+uuid = { workspace = true }
+
+[lints]
+workspace = true

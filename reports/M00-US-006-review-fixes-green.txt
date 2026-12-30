@@ -1,0 +1,64 @@
+=== MEDIUM 1/2 green ===
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.17s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 1 test
+test m06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 1.93s
+
+MEDIUM_GREEN_EXIT=0
+=== LOW 1/2 green ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 1 test
+
+thread 'm06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards' (9524779) panicked at crates/lt-api/tests/m00_us_006.rs:853:5:
+assertion `left == right` failed
+  left: 401
+ right: 422
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards ... FAILED
+
+failures:
+
+failures:
+    m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.78s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_006`
+LOW12_GREEN_EXIT=101
+=== LOW 3/6 OpenAPI green ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 1 test
+test m06_openapi_import_export_contract_is_reachable_and_bounded ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s
+
+OPENAPI_GREEN_EXIT=0
+=== LOW 7 green ===
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s
+     Running tests/m00_us_006_review_fixes.rs (target/debug/deps/m00_us_006_review_fixes-88f3c6b0cb39c842)
+
+running 1 test
+
+thread 'm06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write' (9525050) panicked at crates/lt-api/tests/m00_us_006_review_fixes.rs:84:6:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "42601", message: "cannot insert multiple commands into a prepared statement", detail: None, hint: None, position: None, where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("postgres.c"), line: Some(1478), routine: Some("exec_parse_message") })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write ... FAILED
+
+failures:
+
+failures:
+    m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_006_review_fixes`
+LOW7_GREEN_EXIT=101

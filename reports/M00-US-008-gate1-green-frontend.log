@@ -1,0 +1,104 @@
+
+> open-lemontree-web-admin@0.1.0 test
+> node --test src/*.test.ts
+
+TAP version 13
+# Subtest: M05 amount fields never silently coerce blank, zero, negative or excess scale
+ok 1 - M05 amount fields never silently coerce blank, zero, negative or excess scale
+  ---
+  duration_ms: 0.484791
+  type: 'test'
+  ...
+# Subtest: M05 accounting query keeps exact date and party filters with bounded pagination inputs
+ok 2 - M05 accounting query keeps exact date and party filters with bounded pagination inputs
+  ---
+  duration_ms: 0.196542
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL sends status=all for products, clients and schemas
+ok 3 - M03 catalog list URL sends status=all for products, clients and schemas
+  ---
+  duration_ms: 1.059167
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL keeps active-by-default when status is omitted
+ok 4 - M03 catalog list URL keeps active-by-default when status is omitted
+  ---
+  duration_ms: 0.09425
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL sends status=all for every namespace
+ok 5 - M02 identity list URL sends status=all for every namespace
+  ---
+  duration_ms: 0.161791
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL omits status when it is not provided
+ok 6 - M02 identity list URL omits status when it is not provided
+  ---
+  duration_ms: 0.089917
+  type: 'test'
+  ...
+# Subtest: M08 AC-4 expired license renders renewal reminder without hiding CE
+ok 7 - M08 AC-4 expired license renders renewal reminder without hiding CE
+  ---
+  duration_ms: 0.409333
+  type: 'test'
+  ...
+# Subtest: M08 grace and invalid states have distinct honest reminders
+ok 8 - M08 grace and invalid states have distinct honest reminders
+  ---
+  duration_ms: 0.07175
+  type: 'test'
+  ...
+# Subtest: M08 audit query preserves actor/time filters and bounds pagination
+ok 9 - M08 audit query preserves actor/time filters and bounds pagination
+  ---
+  duration_ms: 3.564583
+  type: 'test'
+  ...
+# Subtest: M06 import/export page builds real endpoint paths and bounded export pagination
+ok 10 - M06 import/export page builds real endpoint paths and bounded export pagination
+  ---
+  duration_ms: 0.914917
+  type: 'test'
+  ...
+# Subtest: M06 dry-run table keeps exact row, field, code and 98/100 summary
+ok 11 - M06 dry-run table keeps exact row, field, code and 98/100 summary
+  ---
+  duration_ms: 0.171167
+  type: 'test'
+  ...
+# Subtest: M04 inventory overview query preserves filters and exact pagination
+ok 12 - M04 inventory overview query preserves filters and exact pagination
+  ---
+  duration_ms: 0.408667
+  type: 'test'
+  ...
+# Subtest: M04 product ledger and layers use their distinct paginated routes
+ok 13 - M04 product ledger and layers use their distinct paginated routes
+  ---
+  duration_ms: 0.066583
+  type: 'test'
+  ...
+# Subtest: M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+ok 14 - M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+  ---
+  duration_ms: 1.670584
+  type: 'test'
+  ...
+# Subtest: M04 M-09 explicit stock-take cost remains independent and precise
+ok 15 - M04 M-09 explicit stock-take cost remains independent and precise
+  ---
+  duration_ms: 0.122542
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 106.268875

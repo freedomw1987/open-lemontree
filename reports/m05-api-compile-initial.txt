@@ -1,0 +1,193 @@
+   Compiling serde_core v1.0.230
+   Compiling libc v0.2.192
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling tokio-macros v2.7.2
+   Compiling getrandom v0.2.17
+   Compiling ring v0.17.14
+   Compiling form_urlencoded v1.2.3
+   Compiling signal-hook-registry v1.4.9
+   Compiling base64 v0.22.1
+   Compiling http v1.6.0
+   Compiling rustversion v1.0.23
+   Compiling tokio v1.55.0
+   Compiling tower-service v0.3.3
+   Compiling cfg_aliases v0.2.2
+   Compiling httparse v1.10.1
+   Compiling crc32fast v1.5.6
+   Compiling http-body v1.1.0
+   Compiling getrandom v0.4.4
+   Compiling serde v1.0.230
+   Compiling uuid v1.30.0
+   Compiling mio v1.2.6
+   Compiling socket2 v0.6.7
+   Compiling cpufeatures v0.3.2
+   Compiling sha2 v0.11.3
+   Compiling smallvec v1.16.7
+   Compiling either v1.19.0
+   Compiling serde_json v1.0.157
+   Compiling rand v0.10.5
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling parking_lot_core v0.9.12
+   Compiling idna v1.1.0
+   Compiling url v2.5.9
+   Compiling parking_lot v0.12.5
+   Compiling rustls v0.23.49
+   Compiling indexmap v2.15.0
+   Compiling futures-intrusive v0.5.0
+   Compiling whoami v2.1.3
+   Compiling zeroize_derive v1.5.0
+   Compiling chrono v0.4.46
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-stream v0.1.19
+   Compiling zeroize v1.9.2
+   Compiling rust_decimal v1.43.0
+   Compiling utoipa-gen v6.0.1
+   Compiling tracing-serde v0.2.1
+   Compiling rustls-pki-types v1.16.0
+   Compiling constant_time_eq v0.6.2
+   Compiling tracing-subscriber v0.3.24
+   Compiling nix v0.32.0
+   Compiling webpki-roots v1.0.12
+   Compiling tower-layer v0.3.3
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling time-macros v0.2.32
+   Compiling num-integer v0.1.47
+   Compiling deranged v0.5.9
+   Compiling simd-adler32 v0.3.10
+   Compiling zlib-rs v0.6.10
+   Compiling sync_wrapper v1.0.3
+   Compiling httpdate v1.0.4
+   Compiling powerfmt v0.2.1
+   Compiling bumpalo v3.20.4
+   Compiling mime v0.3.18
+   Compiling atomic-waker v1.1.2
+   Compiling num-bigint v0.4.8
+   Compiling hyper v1.13.1
+   Compiling time v0.3.55
+   Compiling zopfli v0.8.4
+   Compiling sqlx-core v0.9.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.6.4
+   Compiling typed-path v0.13.0
+   Compiling base64ct v1.8.3
+   Compiling ryu v1.0.23
+   Compiling unicase v2.10.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling password-hash v0.5.0
+   Compiling mime_guess v2.0.5
+   Compiling axum-core v0.5.6
+   Compiling hyper-util v0.1.22
+   Compiling tower v0.5.3
+   Compiling serde_path_to_error v0.1.20
+   Compiling pem v3.0.6
+   Compiling blake2 v0.10.6
+   Compiling matchit v0.8.4
+   Compiling sqlx-postgres v0.9.1
+   Compiling simple_asn1 v0.6.4
+   Compiling axum v0.8.9
+   Compiling utoipa v6.0.0
+   Compiling argon2 v0.5.3
+   Compiling jsonwebtoken v9.3.1
+   Compiling async-trait v0.1.95
+   Compiling flate2 v1.1.11
+   Compiling pastey v0.2.4
+   Compiling zip v9.10.1
+   Compiling tower-http v0.7.1
+   Compiling utoipa-swagger-ui v10.0.2
+   Compiling utoipa-axum v0.3.0
+   Compiling sqlx-macros-core v0.9.1
+   Compiling sqlx-macros v0.9.1
+   Compiling sqlx v0.9.1
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-core)
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-events)
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-accounting)
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-catalog)
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-inventory)
+   Compiling lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-foundation)
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-identity)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+error[E0277]: dynamic SQL strings should be audited for possible injections
+   --> crates/lt-api/tests/m00_us_010.rs:319:33
+    |
+319 |         let error = sqlx::query(&format!("truncate {table} cascade")).execute(&db.pool).await.unwrap_err();
+    |                     ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ dynamic SQL string
+    |                     |
+    |                     required by a bound introduced by this call
+    |
+    = help: the trait `SqlSafeStr` is not implemented for `&std::string::String`
+    = note: prefer literal SQL strings with bind parameters or `QueryBuilder` to add dynamic data to a query.
+            
+            To bypass this error, manually audit for potential injection vulnerabilities and wrap with `AssertSqlSafe()`.
+            For details, see the docs for `SqlSafeStr`.
+            
+    = note: this trait is only implemented for `&'static str`, not all `&str` like the compiler error may suggest
+help: the trait `SqlSafeStr` is implemented for `&str`
+   --> /Users/apple/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sqlx-core-0.9.1/src/sql_str.rs:52:1
+    |
+ 52 | impl SqlSafeStr for &'static str {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: required by a bound in `sqlx::query`
+   --> /Users/apple/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sqlx-core-0.9.1/src/query.rs:653:32
+    |
+653 | pub fn query<'a, DB>(sql: impl SqlSafeStr) -> Query<'a, DB, <DB as Database>::Arguments>
+    |                                ^^^^^^^^^^ required by this bound in `query`
+
+error[E0277]: the trait bound `for<'r> Uuid: FromRow<'r, PgRow>` is not satisfied
+   --> crates/lt-api/tests/m00_us_010.rs:418:10
+    |
+418 |         .fetch_all(&db.pool).await.unwrap();
+    |          ^^^^^^^^^ the trait `for<'r> FromRow<'r, PgRow>` is not implemented for `Uuid`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1,)` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+            and 19 others
+note: required by a bound in `QueryAs::<'q, DB, O, A>::fetch_all`
+   --> /Users/apple/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sqlx-core-0.9.1/src/query_as.rs:87:23
+    |
+ 87 |     O: Send + Unpin + for<'r> FromRow<'r, DB::Row>,
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `QueryAs::<'q, DB, O, A>::fetch_all`
+...
+136 |     pub async fn fetch_all<'e, 'c: 'e, E>(self, executor: E) -> Result<Vec<O>, Error>
+    |                  --------- required by a bound in this associated function
+help: use a unary tuple instead
+    |
+417 |     let mismatch: Vec<Uuid> = (sqlx::query_as("select coalesce(b.account_id, j.account_id) from account_balances b full join (select account_id, sum(case when side='debit' then amount else 0 end) debit_total, sum(case when side='credit' then amount else 0 end) credit_total, sum(case when side='debit' then amount else -amount end) balance from journal_lines group by account_id) j on j.account_id = b.account_id where b.debit_total is distinct from j.debit_total or b.credit_total is distinct from j.credit_total or b.balance is distinct from j.balance"),)
+    |                               +                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ++
+
+error[E0277]: the trait bound `for<'r> Uuid: FromRow<'r, PgRow>` is not satisfied
+   --> crates/lt-api/tests/m00_us_010.rs:417:31
+    |
+417 |       let mismatch: Vec<Uuid> = sqlx::query_as("select coalesce(b.account_id, j.account_id) from account_balances b full join (sele...
+    |  _______________________________^
+418 | |         .fetch_all(&db.pool).await.unwrap();
+    | |____________________________^ the trait `for<'r> FromRow<'r, PgRow>` is not implemented for `Uuid`
+    |
+    = help: the following other types implement trait `FromRow<'r, R>`:
+              `()` implements `FromRow<'r, R>`
+              `(T1,)` implements `FromRow<'r, R>`
+              `(T1, T2)` implements `FromRow<'r, R>`
+              `(T1, T2, T3)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6)` implements `FromRow<'r, R>`
+              `(T1, T2, T3, T4, T5, T6, T7)` implements `FromRow<'r, R>`
+            and 19 others
+note: required by a bound in `QueryAs<'q, DB, O, A>`
+   --> /Users/apple/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sqlx-core-0.9.1/src/query_as.rs:87:23
+    |
+ 87 |     O: Send + Unpin + for<'r> FromRow<'r, DB::Row>,
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `QueryAs<'q, DB, O, A>`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `lt-api` (test "m00_us_010") due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...

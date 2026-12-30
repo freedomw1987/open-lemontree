@@ -1,0 +1,421 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.30s
+     Running unittests src/lib.rs (target/debug/deps/lt_api-9da5dcf618f7c9f5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/gen_openapi.rs (target/debug/deps/gen_openapi-bfe4f489fcfd4199)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/server.rs (target/debug/deps/lt_server-72b345660e34fdb3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/debug/deps/api-e1d8ba6f41d336d7)
+
+running 5 tests
+test m01_openapi_31_spec_covers_routes_and_contract_schemas ... ok
+test m01_api_health_returns_ok_and_version ... ok
+test m01_api_unknown_route_returns_unified_error_envelope ... ok
+test m01_api_reuses_inbound_request_id ... ok
+test m01_openapi_spec_round_trips_through_json ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/d2_least_privilege.rs (target/debug/deps/d2_least_privilege-18bc02d38bc13790)
+
+running 1 test
+test d2_provisioning_revokes_blanket_grants_and_preserves_six_module_paths ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.47s
+
+     Running tests/error_envelope.rs (target/debug/deps/error_envelope-e178629625b151c3)
+
+running 3 tests
+test m02_r7_identity_by_id_openapi_declares_405_error_envelope ... ok
+test m02_r7_identity_get_by_id_returns_401_or_405_envelope_without_extractor_panic ... ok
+test m02_r7_unregistered_methods_and_paths_never_return_500_or_text_plain ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.28s
+
+     Running tests/m00_us_001.rs (target/debug/deps/m00_us_001-f6d50ecc4c8a670b)
+
+running 8 tests
+test m01_api_openapi_covers_setup_and_auth_contracts ... ok
+test m01_api_stateless_router_still_serves_health_for_skeleton_probes ... ok
+test m01_api_health_reports_503_when_database_unavailable ... ok
+test m01_api_health_returns_200_with_database_connection_ok ... ok
+test m01_api_setup_rejects_invalid_payload_with_field_details ... ok
+test m01_api_login_rejects_bad_credentials_and_missing_token ... ok
+test m01_api_admin_can_login_and_read_own_profile ... ok
+test m01_api_setup_is_locked_after_first_initialization ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.29s
+
+     Running tests/m00_us_002.rs (target/debug/deps/m00_us_002-bba0b7ef59ff4ed0)
+
+running 9 tests
+test m02_openapi_marks_identity_permissions_and_refresh ... ok
+test m02_ac4_external_auth_provider_stub_maps_local_role ... ok
+test m02_f1_meta_requires_bearer ... ok
+test m02_ac3_store_and_warehouse_scope_isolation ... ok
+test m02_f3_repeated_denied_requests_have_zero_baseline_writes ... ok
+test m02_ac2_rbac_denies_stock_adjust_without_data_change ... ok
+test m02_ac1_login_and_session_validation ... ok
+test m02_f2_identity_scope_enforced_without_client_headers ... ok
+test m02_ac5_master_crud_filters_and_immediate_role_changes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.25s
+
+     Running tests/m00_us_003.rs (target/debug/deps/m00_us_003-525b7d6b65275da5)
+
+running 12 tests
+test m03_dod_catalog_route_permissions_are_central_m03_subset ... ok
+test m03_dod_openapi_operations_have_security_and_matching_permissions ... ok
+test m03_ac1_barcode_lookup_is_under_200ms_with_10000_products ... ok
+test m03_dod_database_unique_indexes_reject_concurrent_duplicates ... ok
+test m03_ac3_rejects_wrong_number_boolean_date_enum_and_unknown_keys ... ok
+test m03_ac2_dynamic_fields_labels_pos_display_and_exact_filtering ... ok
+test m03_ac3_missing_required_field_returns_422_with_named_detail ... ok
+test m03_ac4_client_soft_delete_preserves_historical_order_trace ... ok
+test m03_ac1_create_product_barcode_lookup_and_unique_conflicts ... ok
+test m03_dod_product_soft_delete_list_filter_and_event ... ok
+test m03_dod_permission_denial_returns_403_with_zero_data_change ... ok
+test m03_dod_custom_field_schema_crud_indexes_and_outbox_events ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.93s
+
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-573cf78802c7b6ae)
+
+running 18 tests
+test m04_l01_checked_in_openapi_matches_generated ... ok
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... ok
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... ok
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... ok
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... ok
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... ok
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... ok
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... ok
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... ok
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... ok
+test m04_l03_idempotency_replay_with_different_payload_is_conflict ... ok
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... ok
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... ok
+test m04_l06_layer_remaining_value_exactly_matches_signed_ledger_at_4dp ... ok
+test m04_m04_stock_take_rejects_book_quantity_changed_after_submission ... ok
+test m04_m06_m07_m08_pagination_and_openapi_rejections_are_safe_and_exact ... ok
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... ok
+test m04_m05_negative_deficit_layers_reconcile_quantity_and_value_to_zero ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.26s
+
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-0e2a835e41d7b527)
+
+running 20 tests
+test m06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts ... ok
+test m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal ... ok
+test m06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row ... ok
+test m06a_low1_permission_catalog_removes_dead_pos_codes ... ok
+test m06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles ... ok
+test m06a_hardening_pos_definer_acl_and_runtime_channel_are_narrowed ... ok
+test m06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches ... ok
+test m06a_ac4_refund_reverses_gross_discount_tax_and_shipping_consistently ... ok
+test m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly ... ok
+test m06a_low2_pos_oversized_body_is_413_and_login_limit_is_unchanged ... ok
+test m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation ... ok
+test m06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected ... ok
+test m06a_medium2_fake_completed_order_insert_is_rejected_without_residue ... ok
+test m06a_new_low2_insert_order_rejects_bad_totals_and_payment ... ok
+test m06a_new_medium1_runtime_cannot_forge_completed_order_and_leaves_zero_residue ... ok
+test m06a_new_medium1_plain_discount_tax_shipping_checkouts_still_pass ... ok
+test m06a_new_low3_body_prefilter_only_covers_three_body_routes ... ok
+test m06a_new_low1_completion_checks_every_journal_and_fifo_invariant ... ok
+test m06a_state_machine_pending_cancel_checkout_and_terminal_guards ... ok
+test m06a_permission_scope_and_input_guards_never_panic_or_write ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.12s
+
+     Running tests/m00_us_005a_review.rs (target/debug/deps/m00_us_005a_review-1cb6a00c2f07267a)
+
+running 18 tests
+test rv_ac2_concurrent_same_key_single_order_and_payload_conflict_409 ... ok
+test rv_ac4_exact_decimal_and_json_number_rejected ... ok
+test rv_ac1_journal_lines_are_exact_balanced_and_traceable ... ok
+test rv_ac1_atomicity_journal_stage_failure_leaves_zero_residue ... ok
+test rv_ac1_ar_line_carries_client_party ... ok
+test rv_ac5_day_close_matches_independent_sql_aggregation ... ok
+test rv_ac1_atomicity_commit_stage_failure_rolls_back_outbox_event ... ok
+test rv_ac2_cross_organization_same_idempotency_key_is_isolated ... ok
+test rv_concurrency_30_zero_oversell_and_full_ledger_recompute ... ok
+test rv_ac3_refund_restores_original_layer_and_db_blocks_over_refund ... ok
+test rv_contract_auth_scope_and_pagination_bounds ... ok
+test rv_contract_oversized_body_is_json_not_plain_text ... ok
+test rv_db_guard_gap_fake_completed_order_insert_is_accepted ... ok
+test rv_db_guard_gap_ghost_return_can_inflate_refunded_total ... ok
+test rv_db_guards_block_owner_and_runtime_role ... ok
+test rv_db_privilege_append_stock_ledger_is_narrowed_and_runtime_path_works ... ok
+test rv_outbox_order_events_carry_actor_store_and_schema_version_1_0 ... ok
+test rv_permission_catalog_pos_legacy_codes_are_dead ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.54s
+
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-50a5f29201c1bc22)
+
+running 18 tests
+test m06_ac1_csv_dry_run_reports_exact_rows_and_writes_nothing ... ok
+test m06_ac2_atomic_import_opening_balance_reconciles_and_emits_real_audit_events ... ok
+test m06_ac1_json_dry_run_uses_one_based_array_positions ... ok
+test m06_ac3_export_is_bounded_and_paginated ... ok
+test m06_ac2_mid_batch_database_failure_rolls_back_every_row_and_event ... ok
+test m06_ac4_chunked_oversize_bad_format_and_excess_rows_are_json_errors ... ok
+test m06_openapi_import_export_contract_is_reachable_and_bounded ... ok
+test m06_ac3_opening_export_never_emits_nonpositive_unimportable_rows ... ok
+test m06_ac4_known_oversize_is_rejected_before_any_body_poll ... ok
+test m06_ac3_bom_and_non_bom_csv_both_preserve_utf8 ... ok
+test m06_dod_export_emits_actor_timestamp_and_calls_audit_hook ... ok
+test m06_dod_extreme_inputs_never_panic_and_return_explicit_json_errors ... ok
+test m06_dod_all_six_templates_download_and_parse_with_their_own_importer ... ok
+test m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards ... ok
+test m06_ac3_opening_balance_export_can_be_imported_into_fresh_organization ... ok
+test m06_dod_missing_import_or_export_permission_is_403_with_zero_changes ... ok
+test m06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields ... ok
+test m06_ac3_csv_json_round_trip_preserves_chinese_and_custom_field_types ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.56s
+
+     Running tests/m00_us_006_review_fixes.rs (target/debug/deps/m00_us_006_review_fixes-fa102143d8ba24fa)
+
+running 1 test
+test m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.82s
+
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-d5b099899a482a09)
+
+running 18 tests
+test m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates ... ok
+test m07_ac3_expired_and_cross_organization_tokens_cannot_validate ... ok
+test m07_ac1_registration_hash_version_signature_and_only_subscribed_delivery ... ok
+test m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass ... ok
+test m07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded ... ok
+test m07_fix_high1_runtime_cannot_forge_delivery_completion_without_http ... ok
+test m07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event ... ok
+test m07_contract_event_catalog_permissions_filters_and_pagination ... ok
+test m07_ac3_scoped_custom_fields_orders_accounting_revocation_and_cross_plugin ... ok
+test m07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint ... ok
+test m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope ... ok
+test m07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets ... ok
+test m07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path ... ok
+test m07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire ... ok
+test m07_fix_new4_schedule_retry_is_not_runtime_callable ... ok
+test m07_h1_inactive_delivery_does_not_block_healthy_plugin ... ok
+test m07_fix_new2_fresh_database_and_other_schema_extension_are_supported ... ok
+test m07_permission_plugin_read_is_read_only_and_manage_can_write ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.28s
+
+     Running tests/m00_us_007_dispatcher_startup.rs (target/debug/deps/m00_us_007_dispatcher_startup-f3a9d721e1718516)
+
+running 1 test
+test m07_shipping_startup_builds_router_and_dispatches_outbox ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.46s
+
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-1fda7d157ee52cc4)
+
+running 7 tests
+test m08_openapi_has_security_permissions_and_no_audit_mutation_contract ... ok
+[2m2026-12-28T21:08:58.039546Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T21:08:58.276850Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T21:08:58.287692Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T21:08:58.500850Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T21:08:58.532175Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T21:08:58.756144Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T21:08:58.757987Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T21:08:58.780855Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-28T21:08:58.974951Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T21:08:58.996036Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T21:08:59.001550Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-28T21:08:59.034550Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T21:08:59.291547Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T21:08:59.304421Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T21:08:59.307692Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T21:08:59.319929Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-28T21:08:59.590621Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T21:08:59.599828Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T21:08:59.612555Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-28T21:08:59.695462Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mde4b9c56-4e43-450a-a851-4984c3465d83 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0mc3481b68-8a9c-4400-8459-a87e548fb601 [3madmin_id[0m[2m=[0mdee20c4b-ba74-498a-8217-65ceaa2a8c00 [3mstore_id[0m[2m=[0m54e1a831-3235-4bb0-8ca6-797d7b400b79 [3mwarehouse_id[0m[2m=[0m68e6aed2-10fa-4e22-9f32-8927bc08564b
+[2m2026-12-28T21:08:59.840342Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-28T21:08:59.853943Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mf1dfde8d-9fda-4946-bc29-766f96621e3f [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0md6aa261f-21b8-4148-bc14-b20c77f8e0b0 [3madmin_id[0m[2m=[0mb960e6ac-b326-4ac2-8e8b-24edaa9a9884 [3mstore_id[0m[2m=[0m73f51d6f-3078-434e-a476-abc5a534b348 [3mwarehouse_id[0m[2m=[0m77d9648e-a7c5-4ce6-9a1e-9b5814cb25e6
+[2m2026-12-28T21:08:59.875531Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T21:09:00.226128Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T21:09:00.234963Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m19df7c41-1b25-47cc-82b9-9af63c4f7655 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mdee20c4b-ba74-498a-8217-65ceaa2a8c00 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:00.251508Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m30e3ec47-e77c-48e3-a975-c3eb61636f46 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m23cb5287-4c0e-4b54-888d-06791eea32f5 [3madmin_id[0m[2m=[0m4a078080-a7a5-452d-afb8-5909ca14b9e1 [3mstore_id[0m[2m=[0m42c194f0-d385-4089-9cea-d2620e99ad40 [3mwarehouse_id[0m[2m=[0m977f605b-44f2-4bfc-9140-bba80296b22a
+[2m2026-12-28T21:09:00.397002Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mb8056ee7-119c-4be2-9f8f-e760601fce2e [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mb960e6ac-b326-4ac2-8e8b-24edaa9a9884 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:00.420553Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-28T21:09:00.568695Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m43340e3b-9575-4f13-bb47-70569fef9b75 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m1be351de-5164-4122-8fb3-92e0c5de8c9c [3madmin_id[0m[2m=[0meba3ccda-107f-48ec-be0a-bd201b8053c0 [3mstore_id[0m[2m=[0m0d277611-a26b-4017-9d7b-55501376db53 [3mwarehouse_id[0m[2m=[0m00b8e9c9-8ec9-4296-93e7-770ec63008e8
+[2m2026-12-28T21:09:00.795836Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m8b6c3163-5608-454c-ac9a-9c0c169e82c6 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m4a078080-a7a5-452d-afb8-5909ca14b9e1 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:00.815760Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T21:09:00.841676Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m76c1c242-6712-4ca7-9af5-e1dabbad295d [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m36f6a471-bbe4-43cc-b2af-408b18b49539 [3madmin_id[0m[2m=[0ma1079253-27b5-4aaf-84a7-bc696746080f [3mstore_id[0m[2m=[0m9929d19b-3e53-48f1-84a4-794eefb56f96 [3mwarehouse_id[0m[2m=[0m3a04928a-0492-4bd4-8026-a1e9ababd98e
+[2m2026-12-28T21:09:01.040908Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mad36e5ab-2a12-4a44-8869-93cad16bfa95 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0meba3ccda-107f-48ec-be0a-bd201b8053c0 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:01.167393Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m6430dc26-0ede-4546-9b65-5b86f7d6abda [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mdee20c4b-ba74-498a-8217-65ceaa2a8c00 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:01.341866Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m1b4420df-c831-48df-873e-efa8e7c5f182 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0ma1079253-27b5-4aaf-84a7-bc696746080f [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:01.358134Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m949c449f-dd17-45c1-9ea7-c0ecb9ab0868 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m4a078080-a7a5-452d-afb8-5909ca14b9e1 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:01.489979Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m9924e5de-6777-4b99-9b70-880a72b57c14 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m9f5f4ac3-7dd4-4207-98b2-9709626549b3 [3madmin_id[0m[2m=[0m1b8716b2-ef40-4c86-a7ef-d7c38d137d25 [3mstore_id[0m[2m=[0md6e4a0b5-37be-4d87-9101-822962d3ad25 [3mwarehouse_id[0m[2m=[0m167bfd37-ad5f-4941-b8c4-6030095d2f64
+[2m2026-12-28T21:09:02.170489Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m5f25828f-8af5-461c-beb7-b83dfe4ddf23 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0ma1079253-27b5-4aaf-84a7-bc696746080f [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:02.226656Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m15c8d32d-87a6-4bfe-8cae-e85a82c73716 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m1b8716b2-ef40-4c86-a7ef-d7c38d137d25 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:02.306190Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m1066aee9-ff4f-4b7c-8ee3-6b88497805ec [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0ma403c60a-d33b-4dae-b6ac-f425424c8977 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0mno-ops@lemon.test
+[2m2026-12-28T21:09:02.531506Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T21:09:02.544813Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 155 other objects
+[2m2026-12-28T21:09:02.719446Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 155 other objects
+test m08_ac3_diagnostics_are_real_and_never_leak_config_secrets ... ok
+[2m2026-12-28T21:09:02.738682Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 155 other objects
+[2m2026-12-28T21:09:02.788934Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T21:09:02.819009Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m57fe0889-9a96-44ca-b071-f1910dd08c7c [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0ma1079253-27b5-4aaf-84a7-bc696746080f [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+test m08_review_medium2_connect_info_is_authoritative_and_low1_official_plugins_not_enabled ... ok
+test m08_ac4_expired_license_degrades_to_ce_without_blocking_pos_refund_or_history ... ok
+[2m2026-12-28T21:09:03.028611Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 155 other objects
+test m08_review_high1_same_process_rechecks_clock_and_stops_audit ... ok
+[2m2026-12-28T21:09:03.232566Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 155 other objects
+[2m2026-12-28T21:09:03.258296Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+test m08_ac2_five_sensitive_events_are_complete_filterable_exportable_and_immutable ... ok
+[2m2026-12-28T21:09:03.463143Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T21:09:03.523250Z[0m [33m WARN[0m [2mlt_enterprise::ee::runtime[0m[2m:[0m EE License 無效，按 CE 模式繼續啟動
+[2m2026-12-28T21:09:03.842942Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m6776ca08-9f40-45e0-9894-ec6710b16e75 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m7cf30f78-0287-443a-9cd8-9af7f08811c0 [3madmin_id[0m[2m=[0me5a52a25-e00e-4c8e-9f0c-da840ae37020 [3mstore_id[0m[2m=[0m947c6707-9a4f-4528-ab26-48386fd956af [3mwarehouse_id[0m[2m=[0m1eec02ed-e720-418a-adcd-6a087a675fac
+[2m2026-12-28T21:09:04.152524Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m40f5de37-7042-4427-a219-1913c117eea6 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0me5a52a25-e00e-4c8e-9f0c-da840ae37020 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T21:09:04.304827Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 155 other objects
+[2m2026-12-28T21:09:04.534315Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 155 other objects
+test m08_ac1_valid_license_enables_ee_immediately_and_tamper_fails_closed ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.74s
+
+     Running tests/m00_us_008_ce.rs (target/debug/deps/m00_us_008_ce-de595d99098e309e)
+
+running 1 test
+test m08_ce_core_routes_stay_available_ee_is_402_and_audit_is_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s
+
+     Running tests/m00_us_008_hardening.rs (target/debug/deps/m00_us_008_hardening-fdf3185b87f5ccfe)
+
+running 6 tests
+test m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue ... ok
+test m08_2_provisioning_matches_every_migration_grant_and_runtime_stays_restricted ... ok
+test m08_audit_owner_insert_update_delete_and_truncate_are_all_rejected ... ok
+test m08_review_medium1_unattested_audit_event_is_rejected ... ok
+test m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available ... ok
+test m08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.67s
+
+     Running tests/m00_us_008_review_fix3.rs (target/debug/deps/m00_us_008_review_fix3-5281f8c16945f3ec)
+
+running 2 tests
+test m08_fix3_plugin_lifecycle_audit_and_real_webhook_failure_rate ... ok
+test m08_fix3_journal_governance_scoped_plugin_and_atomic_audit ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.65s
+
+     Running tests/m00_us_010.rs (target/debug/deps/m00_us_010-a32ec6f0977f1846)
+
+running 14 tests
+test m05_ac1_legacy_organization_is_seeded_idempotently_on_first_use ... ok
+test m05_ac2_post_is_exact_atomic_idempotent_and_emits_versioned_event ... ok
+test m05_ac3_posted_is_http_immutable_reversal_is_auditable_single_and_balanced ... ok
+test m05_ac2_ar_ap_require_exact_party_type_and_zero_writes ... ok
+test m05_openapi_registry_permissions_statuses_and_optional_fields_are_exact ... ok
+test m05_dod_50_concurrent_posts_zero_deadlock_and_full_reconciliation ... ok
+test m05_ac2_unbalanced_is_422_with_zero_writes ... ok
+test m05_ac1_default_coa_custom_types_duplicate_deactivate_and_delete_guards ... ok
+test m05_ac2_line_count_positive_amount_scale_and_overflow_guards ... ok
+test m05_dod_database_append_only_acl_guc_truncate_and_non_owner_bypass_probes ... ok
+test m05_ac4_trial_balance_party_subledgers_and_exact_date_party_filters ... ok
+test m05_dod_pagination_rejections_and_path_errors_are_bounded_json ... ok
+test m05_dod_post_journal_in_tx_shares_caller_commit_and_rollback ... ok
+test m05_dod_permission_negatives_are_403_and_real_post_scope_allows_plugin_style_credential ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.13s
+
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-a097ed4c21fc1b25)
+
+running 2 tests
+test m05_role_guard_drops_temporary_role_and_schema_even_when_test_panics ... ok
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s
+
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-2ab3d77d202ea3d5)
+
+running 10 tests
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... ok
+test m05_review_c_migrate_url_is_optional_and_falls_back_to_runtime_url ... ok
+test m05_review_openapi_declares_pagination_party_period_and_string_amount_semantics ... ok
+test m05_runtime_role_provisioning_sql_is_idempotent_on_existing_schema ... ok
+test m05_review_m05_seeder_failure_rolls_back_organization_and_setup_lock ... ok
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... ok
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... ok
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... ok
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... ok
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.50s
+
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-1e02ebceab1b7451)
+
+running 1 test
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.95s
+
+     Running tests/m00_us_011.rs (target/debug/deps/m00_us_011-c8a8d0bc54bd4d4d)
+
+running 8 tests
+test m09_openapi_permissions_are_live_not_dead_codes ... ok
+test m09_ac2_multi_item_receipt_fifo_journal_party_outbox_and_idempotency ... ok
+test m09_ac4_filters_pagination_trace_links_and_bad_queries ... ok
+test m09_ac3_original_po_fifo_return_status_reversal_and_overreturn_guards ... ok
+test m09_ac1_supplier_crud_unique_soft_delete_and_history ... ok
+test m09_dod_reconciliation_db_guards_acl_and_controlled_overreturn ... ok
+test m09_ac2_atomic_rollback_input_guards_and_concurrent_replay ... ok
+test m09_permissions_scope_and_concurrent_zero_overreturn ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.55s
+
+     Running tests/m00_us_011_review_fixes.rs (target/debug/deps/m00_us_011_review_fixes-f395b56a9f756c39)
+
+running 4 tests
+test m09_f_high2_runtime_cannot_self_issue_movement_credentials ... ok
+test m09_dod3_fractional_valuation_and_midpoint_ties_stay_exact ... ok
+test m09_f_high1_runtime_fake_references_and_commit_bypass_leave_zero_residue ... ok
+test m09_f_med1_completed_allocations_and_cross_org_updates_are_rejected ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.45s
+
+     Running tests/role_guard.rs (target/debug/deps/role_guard-9f6e93878059ad23)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/server_startup.rs (target/debug/deps/server_startup-da976ccb12c47213)
+
+running 3 tests
+test m01_foundation_server_aborts_naming_every_missing_env_var ... ok
+test m01_foundation_server_aborts_on_malformed_values ... ok
+test m01_foundation_server_aborts_without_leaking_secrets_when_database_unreachable ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.91s
+
+   Doc-tests lt_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

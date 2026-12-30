@@ -1,0 +1,45 @@
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-inventory)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.87s
+     Running tests/error_envelope.rs (target/debug/deps/error_envelope-245c8e02d443ada4)
+
+running 3 tests
+test m02_r7_identity_by_id_openapi_declares_405_error_envelope ... ok
+test m02_r7_identity_get_by_id_returns_401_or_405_envelope_without_extractor_panic ... ok
+test m02_r7_unregistered_methods_and_paths_never_return_500_or_text_plain ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
+
+     Running tests/m00_us_002.rs (target/debug/deps/m00_us_002-ead3a8ecaaa259c7)
+
+running 9 tests
+test m02_openapi_marks_identity_permissions_and_refresh ... ok
+test m02_f1_meta_requires_bearer ... ok
+test m02_ac4_external_auth_provider_stub_maps_local_role ... ok
+test m02_ac2_rbac_denies_stock_adjust_without_data_change ... ok
+test m02_ac3_store_and_warehouse_scope_isolation ... ok
+test m02_f3_repeated_denied_requests_have_zero_baseline_writes ... ok
+test m02_ac1_login_and_session_validation ... ok
+test m02_f2_identity_scope_enforced_without_client_headers ... ok
+test m02_ac5_master_crud_filters_and_immediate_role_changes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.72s
+
+     Running tests/m00_us_003.rs (target/debug/deps/m00_us_003-4d84c95632ba5233)
+
+running 12 tests
+test m03_dod_catalog_route_permissions_are_central_m03_subset ... ok
+test m03_dod_openapi_operations_have_security_and_matching_permissions ... ok
+test m03_ac2_dynamic_fields_labels_pos_display_and_exact_filtering ... ok
+test m03_dod_custom_field_schema_crud_indexes_and_outbox_events ... ok
+test m03_ac3_missing_required_field_returns_422_with_named_detail ... ok
+test m03_ac1_barcode_lookup_is_under_200ms_with_10000_products ... ok
+test m03_dod_database_unique_indexes_reject_concurrent_duplicates ... ok
+test m03_ac4_client_soft_delete_preserves_historical_order_trace ... ok
+test m03_dod_product_soft_delete_list_filter_and_event ... ok
+test m03_dod_permission_denial_returns_403_with_zero_data_change ... ok
+test m03_ac1_create_product_barcode_lookup_and_unique_conflicts ... ok
+test m03_ac3_rejects_wrong_number_boolean_date_enum_and_unknown_keys ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.17s
+

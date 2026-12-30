@@ -1,0 +1,85 @@
+   Compiling subtle v2.6.1
+   Compiling futures-channel v0.3.34
+   Compiling rustls v0.23.49
+   Compiling sync_wrapper v1.0.3
+   Compiling try-lock v0.2.5
+   Compiling ipnet v2.12.3
+   Compiling tower v0.5.3
+   Compiling axum-core v0.5.6
+   Compiling want v0.3.2
+   Compiling digest v0.10.7
+   Compiling password-hash v0.5.0
+   Compiling hyper v1.13.1
+   Compiling sha2 v0.10.9
+   Compiling hmac v0.12.1
+   Compiling blake2 v0.10.6
+   Compiling curve25519-dalek v4.1.4
+   Compiling argon2 v0.5.3
+   Compiling tower-http v0.6.11
+   Compiling ed25519-dalek v2.2.0
+   Compiling hyper-util v0.1.22
+   Compiling axum v0.8.9
+   Compiling sqlx-core v0.9.1
+   Compiling tokio-rustls v0.26.6
+   Compiling hyper-rustls v0.27.11
+   Compiling reqwest v0.12.28
+   Compiling sqlx-postgres v0.9.1
+   Compiling utoipa-axum v0.3.0
+   Compiling utoipa-swagger-ui v10.0.2
+   Compiling sqlx-macros-core v0.9.1
+   Compiling sqlx-macros v0.9.1
+   Compiling sqlx v0.9.1
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-core)
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-events)
+   Compiling lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-foundation)
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-inventory)
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-accounting)
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-catalog)
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-identity)
+   Compiling lt-purchasing v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-purchasing)
+   Compiling lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-pos)
+   Compiling lt-plugins v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-plugins)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+warning: methods `app_state` and `router` are never used
+   --> crates/lt-api/tests/common/mod.rs:100:12
+    |
+ 20 | impl TestDb {
+    | ----------- methods in this implementation
+...
+100 |     pub fn app_state(&self) -> lt_api::AppState {
+    |            ^^^^^^^^^
+...
+109 |     pub fn router(&self) -> axum::Router {
+    |            ^^^^^^
+    |
+    = note: `-W dead-code` implied by `-W unused`
+    = help: to override `-W unused` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+warning: `lt-api` (test "m00_us_008_review_fix3") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.88s
+     Running tests/m00_us_008_review_fix3.rs (target/debug/deps/m00_us_008_review_fix3-5281f8c16945f3ec)
+
+running 2 tests
+M08_FIX3_BLANK_MEMO source=manual HTTP=422 body={"code":"VALIDATION_ERROR","details":[{"field":"payload","message":"manual/plugin journal requires an operator reason in memo"}],"message":"manual/plugin journal requires an operator reason in memo","request_id":"8a318045-e1a2-4739-8afe-d2fc38e76e6d"}
+
+thread 'm08_fix3_plugin_lifecycle_audit_and_real_webhook_failure_rate' (12192720) panicked at crates/lt-api/tests/m00_us_008_review_fix3.rs:286:9:
+missing plugins.plugin.registered: []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m08_fix3_plugin_lifecycle_audit_and_real_webhook_failure_rate ... FAILED
+
+thread 'm08_fix3_journal_governance_scoped_plugin_and_atomic_audit' (12192719) panicked at crates/lt-api/tests/m00_us_008_review_fix3.rs:169:9:
+assertion `left == right` failed: opening: {"actor_id":"e19b8a47-3bef-4ad8-a180-7b2e9f5f0ed8","base_currency":"HKD","entry_date":"2026-01-15","entry_no":"JE-1001","exchange_rate":null,"id":"781e3a0c-6ff2-476e-a890-1f9bbd848b53","idempotency_key":"fix3-blank-opening","lines":[{"account_code":"1001","account_id":"061bf058-c119-4fe0-bfef-97b3f4270c35","amount":"25.0000","entry_id":"781e3a0c-6ff2-476e-a890-1f9bbd848b53","id":"14ab5885-bc3e-4b75-9eaa-2b54ed7541e8","line_no":1,"party_id":null,"party_name":null,"party_type":null,"side":"debit"},{"account_code":"4001","account_id":"bc8d168d-b42f-496f-8bce-6a00e333fc88","amount":"25.0000","entry_id":"781e3a0c-6ff2-476e-a890-1f9bbd848b53","id":"3c46c2f5-72b1-453a-95b7-0b109cef68bd","line_no":2,"party_id":null,"party_name":null,"party_type":null,"side":"credit"}],"memo":"  ","organization_id":"fad4435b-5dca-4eb4-b7bb-17eddf9f4363","orig_currency":null,"posted_at":"2026-12-28T20:46:05.844971Z","reversal_of_entry_id":null,"source_id":"f8aec22d-a8bb-4067-833c-3453eff272b8","source_type":"opening","status":"posted"}
+  left: 201
+ right: 422
+test m08_fix3_journal_governance_scoped_plugin_and_atomic_audit ... FAILED
+
+failures:
+
+failures:
+    m08_fix3_journal_governance_scoped_plugin_and_atomic_audit
+    m08_fix3_plugin_lifecycle_audit_and_real_webhook_failure_rate
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.26s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_008_review_fix3`

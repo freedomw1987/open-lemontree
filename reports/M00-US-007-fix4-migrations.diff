@@ -1,0 +1,11 @@
+--- /tmp/us007-fix4-baseline/migrations.sha256	2026-12-29 04:13:03
++++ /tmp/us007-fix4-current-migrations.sha256	2026-12-29 04:26:51
+@@ -12,7 +12,7 @@
+ 4a2dc9bd14184e51e58a69609d88f97694514a2c7269a763285f7a56297e284c  crates/lt-inventory/migrations/0004_runtime_function_grants_completion.sql
+ bd150ebba8bd8758ddfaeed75e222616ddc9a4fc1100f989525931ee2c65e334  crates/lt-inventory/migrations/0005_pos_fifo.sql
+ 7bc1793be8555407f7159fa68ac254ef045130507e77e0b116816bf56b4e5cb9  crates/lt-inventory/migrations/0006_purchase_fifo.sql
+-418bed8f403fcbae3eca792724fce17bb83edb0ec2e6d0379388f59a431cf936  crates/lt-plugins/migrations/0001_plugins_init.sql
++0932748be5c303a1d47bf4327c17cb8655a8c892e00f8b14876ea503c876df26  crates/lt-plugins/migrations/0001_plugins_init.sql
+ 9f273a84a7a357ffcfff7fdaaf4154f178fd3539fae8caa0ee4657845fb2b6fb  crates/lt-pos/migrations/0001_pos_init.sql
+ 57f917ae4b309462c3d4b88482cb2095f819676f716ac9dde5281b8e1c28b895  crates/lt-pos/migrations/0002_pos_hardening.sql
+ 9e24f31f1ca2f05940d6a038d7efc303af5734feee82c73bd0983f183049ec77  crates/lt-pos/migrations/0003_pos_write_invariants.sql

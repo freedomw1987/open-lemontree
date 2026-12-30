@@ -1,0 +1,7 @@
+    Checking signature v2.2.0
+    Checking curve25519-dalek v4.1.4
+    Checking ed25519 v2.2.3
+    Checking ed25519-dalek v2.2.0
+    Checking lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-enterprise)
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.91s

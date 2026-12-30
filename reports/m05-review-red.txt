@@ -1,0 +1,70 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+warning: unused import: `rust_decimal::Decimal`
+  --> crates/lt-api/tests/m00_us_010_review_fixes.rs:11:5
+   |
+11 | use rust_decimal::Decimal;
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `-W unused-imports` implied by `-W unused`
+   = help: to override `-W unused` add `#[allow(unused_imports)]`
+
+warning: unused import: `tower::ServiceExt`
+  --> crates/lt-api/tests/m00_us_010_review_fixes.rs:14:5
+   |
+14 | use tower::ServiceExt;
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: `lt-api` (test "m00_us_010_review_fixes") generated 2 warnings (run `cargo fix --test "m00_us_010_review_fixes" -p lt-api` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.90s
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-37d7756982bb0662)
+
+running 6 tests
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... 
+thread 'm05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards' (8856540) panicked at crates/lt-api/tests/m00_us_010_review_fixes.rs:276:5:
+assertion `left == right` failed: runtime role 必須可正常過帳：{"code":"UNAUTHORIZED","details":[],"message":"帳號已停用或 Token 無效","request_id":"5c4d3af8-0dc9-4031-91cf-0e7359e60b85"}
+  left: 401
+ right: 201
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... 
+thread 'm05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant' (8856577) panicked at crates/lt-api/tests/m00_us_010_review_fixes.rs:318:5:
+assertion `left == right` failed: M04/M05 definer 函式全部不可 PUBLIC EXECUTE
+  left: 27
+ right: 0
+FAILED
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... 
+thread 'm05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries' (8856578) panicked at crates/lt-api/tests/m00_us_010_review_fixes.rs:134:5:
+assertion `left == right` failed
+  left: Null
+ right: "20.0000"
+FAILED
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... 
+thread 'm05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05' (8856600) panicked at crates/lt-api/tests/m00_us_010_review_fixes.rs:223:5:
+foundation 不可依賴業務層 M05
+FAILED
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... 
+thread 'm05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict' (8856601) panicked at crates/lt-api/tests/m00_us_010_review_fixes.rs:164:5:
+assertion `left == right` failed: JSON number 不得穿過 string Decimal 契約：{"actor_id":"12e6fac7-cb09-49e9-9d03-0d04a86cb7b8","base_currency":"HKD","entry_date":"2026-01-01","entry_no":"JE-1001","exchange_rate":null,"id":"1e554040-4e25-4ca2-8e53-20bf1fbfbcdd","idempotency_key":"json-number","lines":[{"account_code":"1001","account_id":"3874806b-8e5c-4e5f-9e44-83753f141261","amount":"10.2500","entry_id":"1e554040-4e25-4ca2-8e53-20bf1fbfbcdd","id":"a73f867c-46fc-4ae6-9861-69826d1c7919","line_no":1,"party_id":null,"party_name":null,"party_type":null,"side":"debit"},{"account_code":"4001","account_id":"5d058d04-d352-4af0-923a-68e6ee0caf61","amount":"10.2500","entry_id":"1e554040-4e25-4ca2-8e53-20bf1fbfbcdd","id":"5dd7cb75-6430-45e7-9e39-068206f3dd99","line_no":2,"party_id":null,"party_name":null,"party_type":null,"side":"credit"}],"memo":"json-number","organization_id":"a2057635-3462-4ca8-895d-7724f17648a1","orig_currency":null,"posted_at":"2026-12-28T00:21:27.972855Z","reversal_of_entry_id":null,"source_id":null,"source_type":"manual","status":"posted"}
+  left: 201
+ right: 422
+FAILED
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... 
+thread 'm05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere' (8856618) panicked at crates/lt-api/tests/m00_us_010_review_fixes.rs:200:5:
+assertion `left == right` failed
+  left: Null
+ right: "client"
+FAILED
+
+failures:
+
+failures:
+    m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards
+    m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant
+    m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries
+    m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05
+    m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict
+    m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere
+
+test result: FAILED. 0 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.53s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_010_review_fixes`

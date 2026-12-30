@@ -1,0 +1,119 @@
+$ cargo test -p lt-api --test m00_us_005a --test m00_us_004 --test m00_us_010 --test m00_us_010_review_fixes --test api
+
+running 5 tests
+test m01_openapi_31_spec_covers_routes_and_contract_schemas ... ok
+test m01_api_reuses_inbound_request_id ... ok
+test m01_api_health_returns_ok_and_version ... ok
+test m01_api_unknown_route_returns_unified_error_envelope ... ok
+test m01_openapi_spec_round_trips_through_json ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 18 tests
+test m04_l01_checked_in_openapi_matches_generated ... ok
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... ok
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... ok
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... ok
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... ok
+M04_CONCURRENCY concurrent=60 requests=60 succeeded=33 rejected=27 final_balance=1.0000 elapsed_ms=1011 deadlocks=0
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... ok
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... ok
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... ok
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... ok
+M04_IDEMPOTENCY_PAYLOAD transfer_same_key_different_qty=409 stock_take_same_key_different_actual=409
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... ok
+test m04_l03_idempotency_replay_with_different_payload_is_conflict ... ok
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... ok
+M04_VALUATION_PRECISION layer_remaining_value=2.2220 signed_ledger_value=2.2220 scale=4 exact=true
+M04_DB_HARDENING raw_ledger_insert=DENIED fifo_insert_update_delete=DENIED fake_status=DENIED fake_status_function=DENIED guc_bypass=DENIED truncate=DENIED balance=10.0000 events=1
+test m04_l06_layer_remaining_value_exactly_matches_signed_ledger_at_4dp ... ok
+M04_BOOK_GUARD http=409 count_adjustments=0 balance=15.0000 message="提交後帳面結餘已變動，請取消並重新盤點"
+M04_DEFICIT_RECONCILE before_qty=-3.0000 before_value=-30.0000 after_qty=0 after_value=0 mismatches=0
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... ok
+M04_HTTP_CONTRACT huge_page=200 query_bad_type=400_JSON malformed_json=422 optional_unit_cost=true
+test m04_m04_stock_take_rejects_book_quantity_changed_after_submission ... ok
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... ok
+test m04_m05_negative_deficit_layers_reconcile_quantity_and_value_to_zero ... ok
+test m04_m06_m07_m08_pagination_and_openapi_rejections_are_safe_and_exact ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.80s
+
+
+running 9 tests
+test m06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts ... ok
+test m06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches ... ok
+test m06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row ... ok
+test m06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles ... ok
+test m06a_state_machine_pending_cancel_checkout_and_terminal_guards ... ok
+test m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal ... ok
+test m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly ... ok
+test m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation ... ok
+test m06a_permission_scope_and_input_guards_never_panic_or_write ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.96s
+
+
+running 14 tests
+test m05_ac2_unbalanced_is_422_with_zero_writes ... ok
+test m05_ac1_legacy_organization_is_seeded_idempotently_on_first_use ... ok
+test m05_ac2_line_count_positive_amount_scale_and_overflow_guards ... ok
+M05_CONCURRENCY concurrent=50 requests=50 succeeded=50 rejected=0 lines=100 debit=5012.5000 credit=5012.5000 elapsed_ms=1031 deadlocks=0 server_5xx=0
+test m05_ac2_post_is_exact_atomic_idempotent_and_emits_versioned_event ... ok
+test m05_openapi_registry_permissions_statuses_and_optional_fields_are_exact ... ok
+M05_DB_HARDENING update_delete=DENIED balances=DENIED guc=DENIED truncate=DENIED public_execute=0 non_owner_disable_trigger=DENIED
+test m05_ac1_default_coa_custom_types_duplicate_deactivate_and_delete_guards ... ok
+test m05_dod_50_concurrent_posts_zero_deadlock_and_full_reconciliation ... ok
+test m05_ac3_posted_is_http_immutable_reversal_is_auditable_single_and_balanced ... ok
+test m05_ac2_ar_ap_require_exact_party_type_and_zero_writes ... ok
+M05_TEST_ROLE_CLEANUP role=lt_accounting_probe_dfff274012174864b68d3a446ca97aad dropped=true
+test m05_dod_database_append_only_acl_guc_truncate_and_non_owner_bypass_probes ... ok
+test m05_ac4_trial_balance_party_subledgers_and_exact_date_party_filters ... ok
+test m05_dod_pagination_rejections_and_path_errors_are_bounded_json ... ok
+test m05_dod_post_journal_in_tx_shares_caller_commit_and_rollback ... ok
+test m05_dod_permission_negatives_are_403_and_real_post_scope_allows_plugin_style_credential ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.29s
+
+
+running 10 tests
+M05_REVIEW_M05 foundation_dependencies=CORE_ONLY foundation_harness=M01_ONLY
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... ok
+M05_REVIEW_C_CONFIG fallback=true separated_runtime_and_migrate=true
+test m05_review_c_migrate_url_is_optional_and_falls_back_to_runtime_url ... ok
+M05_REVIEW_OPENAPI page_bounds=1..1000000 per_page_bounds=1..100 party_descriptions=完整分錄 amount=string accounts=Page_Account
+test m05_review_openapi_declares_pagination_party_period_and_string_amount_semantics ... ok
+M05_REVIEW_L06 public_execute=0 runtime_execute=5/5
+M05_REVIEW_M05_ATOMIC seeder_error=500 organizations=0 initialized_at=NULL
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... ok
+test m05_review_m05_seeder_failure_rolls_back_organization_and_setup_lock ... ok
+M05_REVIEW_M07 custom_ar_missing=422 custom_ar_valid=201 subledger_1102=client
+M05_REVIEW_M02_M03 cash_period=20.0000 cash_closing=120.0000 party_items=1101,4001 party_totals=30.0000/30.0000 party_closing=35.0000
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... ok
+M05_EXISTING_VOLUME_PROVISION round=1 result=PASS rolcanlogin=true runtime_execute=5/5
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... ok
+M05_EXISTING_VOLUME_PROVISION round=2 result=PASS rolcanlogin=true runtime_execute=5/5
+M05_REVIEW_M06_L01_L02_L03 json_number=422 invalid_pagination=400x8 accounts_page=2/per_page=1/code=1002
+test m05_runtime_role_provisioning_sql_is_idempotent_on_existing_schema ... ok
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... ok
+M05_RUNTIME_PROBE sql=update journal_entries set memo='runtime-tamper' result=DENIED error=error returned from database: journal entries and journal lines are append-only; UPDATE and DELETE are forbidden at line 3913
+M05_RUNTIME_PROBE sql=delete from journal_entries result=DENIED error=error returned from database: journal entries and journal lines are append-only; UPDATE and DELETE are forbidden at line 3913
+M05_RUNTIME_PROBE sql=update account_balances set balance=999 result=DENIED error=error returned from database: account and party balances may only be changed by the SECURITY DEFINER posting function at line 3913
+M05_RUNTIME_PROBE sql=truncate journal_entries cascade result=DENIED error=error returned from database: permission denied for table journal_entries at line 2812
+M05_RUNTIME_PROBE sql=set session_replication_role='replica' result=DENIED error=error returned from database: permission denied to set parameter "session_replication_role" at line 3514
+M05_RUNTIME_PROBE sql=alter table journal_entries disable trigger journal_entries_immutable result=DENIED error=error returned from database: must be owner of table journal_entries at line 2950
+M05_REVIEW_C runtime_post=201 runtime_reverse=201 direct_unbalanced=DENIED direct_missing_client=DENIED privilege_bypasses=6/6_DENIED
+M05_ROLE_COUNT before=18 after=18 temporary_role_dropped=true
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.55s
+
+$ cargo test -p lt-pos --lib
+
+running 3 tests
+test models::tests::m06_unit_state_machine_rejects_terminal_and_skipped_transitions ... ok
+test models::tests::m06_unit_gross_profit_and_cumulative_refund_are_exact ... ok
+test models::tests::m06_unit_percent_fixed_tax_shipping_are_exact ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,39 @@
+CHANGED_PREEXISTING
+./crates/lt-api/tests/m00_us_007.rs
+./crates/lt-plugins/migrations/0001_plugins_init.sql
+./guides/README.md
+./guides/enterprise-support.md
+./guides/plugin-quickstart.md
+CHANGED_COUNT=5
+DELETED_PREEXISTING
+DELETED_COUNT=0
+NEW_FILES
+./reports/M00-US-007-fix4-clippy.txt
+./reports/M00-US-007-fix4-ee-summary.txt
+./reports/M00-US-007-fix4-ee-tests.txt
+./reports/M00-US-007-fix4-fmt.txt
+./reports/M00-US-007-fix4-guides.diff
+./reports/M00-US-007-fix4-h1-green.txt
+./reports/M00-US-007-fix4-h1-red.txt
+./reports/M00-US-007-fix4-link-check.txt
+./reports/M00-US-007-fix4-migrations.diff
+./reports/M00-US-007-fix4-openapi.txt
+./reports/M00-US-007-fix4-scope-check.txt
+./reports/M00-US-007-fix4-web-admin.txt
+./reports/M00-US-007-fix4-workspace-summary.txt
+./reports/M00-US-007-fix4-workspace-tests.txt
+./reports/M00-US-007-fix4.md
+NEW_COUNT=15
+UNEXPECTED_CHANGED=0
+UNEXPECTED_NEW=0
+FORBIDDEN_SCOPE ./docs/ differences=0
+FORBIDDEN_SCOPE ./prototype/ differences=0
+FORBIDDEN_SCOPE ./pos-terminal/ differences=0
+FORBIDDEN_SCOPE ./infra/ differences=0
+FORBIDDEN_SCOPE ./.github/ differences=0
+FORBIDDEN_FILE ./README.md different=false
+FORBIDDEN_FILE ./ENGINEERING.md different=false
+FORBIDDEN_FILE ./docker-compose.yml different=false
+FORBIDDEN_FILE ./docker-compose.runtime-role.yml different=false
+FORBIDDEN_FILE ./openapi/openapi.json different=false
+FORBIDDEN_ENV differences=0

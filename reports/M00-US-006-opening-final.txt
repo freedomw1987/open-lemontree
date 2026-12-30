@@ -1,0 +1,10 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.65s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 2 tests
+test m06_ac3_opening_balance_export_can_be_imported_into_fresh_organization ... ok
+test m06_ac3_opening_export_never_emits_nonpositive_unimportable_rows ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 2.82s
+

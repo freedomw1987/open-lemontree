@@ -1,0 +1,12 @@
+[2m2026-12-28T19:16:36.415432Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mtrue
+[2m2026-12-28T19:16:36.541883Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T19:16:36.598962Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T19:16:36.727803Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-28T19:16:36.783014Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T19:16:36.836164Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mfalse
+[2m2026-12-28T19:16:36.862156Z[0m [32m INFO[0m [2mlt_api::dispatcher[0m[2m:[0m webhook dispatcher started with migration pool [3mpoll_interval_ms[0m[2m=[0m1000
+[2m2026-12-28T19:16:36.862228Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m Open LemonTree API 已就緒（/health） [3maddr[0m[2m=[0m127.0.0.1:18107 [3mjwt_ttl_seconds[0m[2m=[0m86400
+[2m2026-12-28T19:16:37.239210Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m6347b9e3-1776-4164-82d9-527b5c6b2359 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m0a4bee5d-7213-4bee-991d-355c5971f1a9 [3madmin_id[0m[2m=[0m25dc83e0-462d-45e0-ad9c-1ed72ae31c05 [3mstore_id[0m[2m=[0mb55ffbd4-3d3c-4cd0-89d9-4912e047ce5b [3mwarehouse_id[0m[2m=[0mae00b143-2888-4a78-b157-94c4b7120c59
+[2m2026-12-28T19:16:37.513934Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m16949485-1898-49b4-875f-b93d98d703c1 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m25dc83e0-462d-45e0-ad9c-1ed72ae31c05 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T19:16:39.374475Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 收到關閉訊號，優雅關閉中
+[2m2026-12-28T19:16:39.374547Z[0m [32m INFO[0m [2mlt_plugins::dispatcher[0m[2m:[0m webhook dispatcher stopped

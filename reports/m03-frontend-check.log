@@ -1,0 +1,29 @@
+
+added 45 packages, and audited 52 packages in 754ms
+
+11 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> open-lemontree-web-admin@0.1.0 typecheck
+> tsc --noEmit
+
+
+> open-lemontree-web-admin@0.1.0 lint
+> oxlint
+
+
+> open-lemontree-web-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 23 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.31 kB
+dist/assets/index-DpGDF_hF.css   16.41 kB │ gzip:  4.14 kB
+dist/assets/index-BYfBYRhb.js   285.36 kB │ gzip: 81.30 kB
+
+✓ built in 67ms

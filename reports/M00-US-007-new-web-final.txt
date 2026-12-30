@@ -1,0 +1,160 @@
+
+> open-lemontree-web-admin@0.1.0 typecheck
+> tsc --noEmit
+
+
+> open-lemontree-web-admin@0.1.0 lint
+> oxlint
+
+
+> open-lemontree-web-admin@0.1.0 test
+> node --test src/*.test.ts
+
+TAP version 13
+# Subtest: M05 amount fields never silently coerce blank, zero, negative or excess scale
+ok 1 - M05 amount fields never silently coerce blank, zero, negative or excess scale
+  ---
+  duration_ms: 0.972542
+  type: 'test'
+  ...
+# Subtest: M05 accounting query keeps exact date and party filters with bounded pagination inputs
+ok 2 - M05 accounting query keeps exact date and party filters with bounded pagination inputs
+  ---
+  duration_ms: 0.401709
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL sends status=all for products, clients and schemas
+ok 3 - M03 catalog list URL sends status=all for products, clients and schemas
+  ---
+  duration_ms: 1.64525
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL keeps active-by-default when status is omitted
+ok 4 - M03 catalog list URL keeps active-by-default when status is omitted
+  ---
+  duration_ms: 0.202625
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL sends status=all for every namespace
+ok 5 - M02 identity list URL sends status=all for every namespace
+  ---
+  duration_ms: 0.344334
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL omits status when it is not provided
+ok 6 - M02 identity list URL omits status when it is not provided
+  ---
+  duration_ms: 0.197834
+  type: 'test'
+  ...
+# Subtest: M06 import/export page builds real endpoint paths and bounded export pagination
+ok 7 - M06 import/export page builds real endpoint paths and bounded export pagination
+  ---
+  duration_ms: 0.530208
+  type: 'test'
+  ...
+# Subtest: M06 dry-run table keeps exact row, field, code and 98/100 summary
+ok 8 - M06 dry-run table keeps exact row, field, code and 98/100 summary
+  ---
+  duration_ms: 0.09625
+  type: 'test'
+  ...
+# Subtest: M04 inventory overview query preserves filters and exact pagination
+ok 9 - M04 inventory overview query preserves filters and exact pagination
+  ---
+  duration_ms: 0.939959
+  type: 'test'
+  ...
+# Subtest: M04 product ledger and layers use their distinct paginated routes
+ok 10 - M04 product ledger and layers use their distinct paginated routes
+  ---
+  duration_ms: 0.175
+  type: 'test'
+  ...
+# Subtest: M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+ok 11 - M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+  ---
+  duration_ms: 4.128458
+  type: 'test'
+  ...
+# Subtest: M04 M-09 explicit stock-take cost remains independent and precise
+ok 12 - M04 M-09 explicit stock-take cost remains independent and precise
+  ---
+  duration_ms: 0.158625
+  type: 'test'
+  ...
+# Subtest: M07 UI subscriptions accept only server-defined event schemas
+ok 13 - M07 UI subscriptions accept only server-defined event schemas
+  ---
+  duration_ms: 0.9195
+  type: 'test'
+  ...
+# Subtest: M07 API key and HMAC secret exist only in one-time credential state
+ok 14 - M07 API key and HMAC secret exist only in one-time credential state
+  ---
+  duration_ms: 0.2935
+  type: 'test'
+  ...
+# Subtest: M07 dead-letter URL preserves filters and bounded pagination
+ok 15 - M07 dead-letter URL preserves filters and bounded pagination
+  ---
+  duration_ms: 0.306875
+  type: 'test'
+  ...
+# Subtest: M07 batch resend selects dead letters only and destructive actions confirm
+ok 16 - M07 batch resend selects dead letters only and destructive actions confirm
+  ---
+  duration_ms: 0.156542
+  type: 'test'
+  ...
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# An update to Root inside a test was not wrapped in act(...).
+# When testing, code that causes React state updates should be wrapped into act(...):
+# act(() => {
+#   /* fire events that update state */
+# });
+# /* assert on the output */
+# This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+# react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+# Subtest: M07 page render restricts event choices and shows credentials exactly once
+ok 17 - M07 page render restricts event choices and shows credentials exactly once
+  ---
+  duration_ms: 17.356167
+  type: 'test'
+  ...
+# An update to Root inside a test was not wrapped in act(...).
+# When testing, code that causes React state updates should be wrapped into act(...):
+# act(() => {
+#   /* fire events that update state */
+# });
+# /* assert on the output */
+# This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+# Subtest: M07 page dead-letter resend requires second confirmation before API mutation
+ok 18 - M07 page dead-letter resend requires second confirmation before API mutation
+  ---
+  duration_ms: 8.754833
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 192.211042
+
+> open-lemontree-web-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.31 kB
+dist/assets/index-CQZ4VeqK.css   20.35 kB │ gzip:  4.76 kB
+dist/assets/index-BeuGTT-c.js   340.91 kB │ gzip: 93.46 kB
+
+✓ built in 118ms

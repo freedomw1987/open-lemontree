@@ -1,0 +1,78 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.65s
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-7f8bb80fa1e79e99)
+
+running 7 tests
+test m08_ac1_valid_license_enables_ee_immediately_and_tamper_fails_closed ... ok
+test m08_ac2_five_sensitive_events_are_complete_filterable_exportable_and_immutable ... ok
+test m08_ac3_diagnostics_are_real_and_never_leak_config_secrets ... [2m2026-12-28T18:12:38.550518Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T18:12:38.614300Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T18:12:38.706549Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T18:12:38.982376Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m92bd0bee-d051-4401-a908-f9cca601e0c9 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0ma810ba18-bb9f-4e14-b54c-f51f48acddf7 [3madmin_id[0m[2m=[0m9f1b6f42-3f44-4d58-b61a-2cc645f4472d [3mstore_id[0m[2m=[0m0c29b647-cc3a-4b7f-a90f-2dae22b6c08b [3mwarehouse_id[0m[2m=[0m9f0e5777-11d1-4f43-8424-48be5db0a7b4
+[2m2026-12-28T18:12:39.238393Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0me455ee31-9885-4c25-86c6-b7fd0a100cec [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m9f1b6f42-3f44-4d58-b61a-2cc645f4472d [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T18:12:39.832791Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mbff58886-7714-4bc7-aa22-b09c22455fa7 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mfcd329d9-a877-4fb7-b81b-a19c0a4cd8b7 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0mno-ops@lemon.test
+[2m2026-12-28T18:12:39.900924Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 87 other objects
+ok
+test m08_ac4_expired_license_degrades_to_ce_without_blocking_pos_refund_or_history ... [2m2026-12-28T18:12:40.236201Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T18:12:40.296044Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T18:12:40.366318Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T18:12:40.642655Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mc654bede-cc01-4319-b52a-2e4ffd028fb7 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0md22a71eb-7c0a-4286-b9d2-9ac7924e77dc [3madmin_id[0m[2m=[0m54adb228-4bea-4f9a-9d8b-00b70f8a532f [3mstore_id[0m[2m=[0mf577c32d-a1d0-4af6-9c49-ed406ae51472 [3mwarehouse_id[0m[2m=[0mf4ad9100-e50c-4bcc-95ab-c458d9730b4d
+[2m2026-12-28T18:12:40.891925Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0madaba86f-1d32-4bcd-b5a6-5ea198f1863b [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m54adb228-4bea-4f9a-9d8b-00b70f8a532f [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T18:12:41.124821Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 87 other objects
+ok
+test m08_openapi_has_security_permissions_and_no_audit_mutation_contract ... ok
+test m08_review_high1_same_process_rechecks_clock_and_stops_audit ... [2m2026-12-28T18:12:41.455123Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T18:12:41.508618Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T18:12:41.583612Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T18:12:41.856527Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m99de6c7b-e86e-4f20-ab52-7f4b47b377d3 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m4fa51bb7-1dcd-46c2-aa26-dfd8df20d75f [3madmin_id[0m[2m=[0mb913fec3-ec11-4a7d-8714-e9ac9f6fad59 [3mstore_id[0m[2m=[0m99bb7b96-6971-4492-b311-af5347157417 [3mwarehouse_id[0m[2m=[0m3d9d663e-5ee4-45b9-b720-a680ce639af9
+[2m2026-12-28T18:12:42.110642Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m244d40a7-ccd5-4ea7-bfef-6a81ced5e749 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mb913fec3-ec11-4a7d-8714-e9ac9f6fad59 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T18:12:42.380876Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m9f6628ce-6a61-4443-b263-eea0ce397cf1 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mb913fec3-ec11-4a7d-8714-e9ac9f6fad59 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T18:12:42.639898Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0me5f00873-f383-4523-8f63-20bde5174c93 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mb913fec3-ec11-4a7d-8714-e9ac9f6fad59 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T18:12:42.721741Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 87 other objects
+ok
+test m08_review_medium2_connect_info_is_authoritative_and_low1_official_plugins_not_enabled ... [2m2026-12-28T18:12:43.020631Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T18:12:43.072729Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T18:12:43.354337Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-28T18:12:43.637011Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m58939e69-e75e-4da1-bfd4-cd13973ccd65 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m9dff5d7c-cbdb-4be1-a6b5-d3ef557e0ed5 [3madmin_id[0m[2m=[0mc11a8e54-dabd-48da-b218-0e994bbd68bf [3mstore_id[0m[2m=[0m5d87350a-e52c-47b1-b943-bc5f4e9f8895 [3mwarehouse_id[0m[2m=[0m2da1ee8c-49c2-4260-b458-a7094ff2dfa4
+[2m2026-12-28T18:12:43.892605Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m3f75b359-823b-4ef6-be6e-45630b59e3ac [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mc11a8e54-dabd-48da-b218-0e994bbd68bf [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T18:12:44.018023Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 87 other objects
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.02s
+
+     Running tests/m00_us_008_ce.rs (target/debug/deps/m00_us_008_ce-5698175dcfa3254f)
+
+running 1 test
+test m08_ce_core_routes_stay_available_ee_is_402_and_audit_is_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.34s
+
+     Running tests/m00_us_008_hardening.rs (target/debug/deps/m00_us_008_hardening-29fc98580155b6b0)
+
+running 6 tests
+test m08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass ... FAILED
+test m08_2_provisioning_matches_every_migration_grant_and_runtime_stays_restricted ... ok
+test m08_audit_owner_insert_update_delete_and_truncate_are_all_rejected ... ok
+test m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue ... ok
+test m08_review_medium1_unattested_audit_event_is_rejected ... ok
+test m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available ... ok
+
+failures:
+
+---- m08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass stdout ----
+
+thread 'm08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass' (11597290) panicked at crates/lt-api/tests/m00_us_008_hardening.rs:205:38:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "P0001", message: "POS funding debit must use only payment account 1001 for total 200.0000", detail: None, hint: None, position: None, where: Some("PL/pgSQL function post_pos_sale_journal(uuid,uuid,date,text,text,text,text,text,numeric,text,text,jsonb,uuid) line 38 at RAISE\nPL/pgSQL function append_journal(uuid,uuid,date,text,text,text,text,text,numeric,text,text,jsonb,uuid) line 7 at RETURN"), schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("pl_exec.c"), line: Some(3913), routine: Some("exec_stmt_raise") })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    m08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.05s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_008_hardening`

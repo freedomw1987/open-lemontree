@@ -1,0 +1,41 @@
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-core)
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-events)
+   Compiling lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-foundation)
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-inventory)
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-catalog)
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-accounting)
+error: unexpected attribute: description, expected any of: value_type, rename, style, allow_reserved, example, explode, schema_with, required, inline, format, default, write_only, read_only, nullable, xml, multiple_of, maximum, minimum, exclusive_maximum, exclusive_minimum, max_length, min_length, pattern, max_items, min_items, additional_properties, ignore
+   --> crates/lt-accounting/src/models.rs:379:13
+    |
+379 |     #[param(description = "區間發生額開始日期（包含）；不影響截至期末餘額")]
+    |             ^^^^^^^^^^^
+
+error[E0277]: dynamic SQL strings should be audited for possible injections
+   --> crates/lt-accounting/src/lib.rs:40:27
+    |
+ 40 |             sqlx::raw_sql(migration).execute(&mut *tx).await?;
+    |             ------------- ^^^^^^^^^ dynamic SQL string
+    |             |
+    |             required by a bound introduced by this call
+    |
+    = help: the trait `SqlSafeStr` is not implemented for `&&str`
+    = note: prefer literal SQL strings with bind parameters or `QueryBuilder` to add dynamic data to a query.
+            
+            To bypass this error, manually audit for potential injection vulnerabilities and wrap with `AssertSqlSafe()`.
+            For details, see the docs for `SqlSafeStr`.
+            
+    = note: this trait is only implemented for `&'static str`, not all `&str` like the compiler error may suggest
+note: required by a bound in `raw_sql`
+   --> /Users/apple/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/sqlx-core-0.9.1/src/raw_sql.rs:119:26
+    |
+119 | pub fn raw_sql(sql: impl SqlSafeStr) -> RawSql {
+    |                          ^^^^^^^^^^ required by this bound in `raw_sql`
+help: consider dereferencing here
+    |
+ 40 |             sqlx::raw_sql(*migration).execute(&mut *tx).await?;
+    |                           +
+
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-identity)
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `lt-accounting` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

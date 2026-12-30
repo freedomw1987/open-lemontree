@@ -1,0 +1,7 @@
+[2m2026-12-28T18:21:56.809143Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mtrue
+[2m2026-12-28T18:21:56.942504Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T18:21:56.987514Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T18:21:57.077816Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mfalse
+[2m2026-12-28T18:21:57.077941Z[0m [33m WARN[0m [2mlt_enterprise::ee::runtime[0m[2m:[0m EE License 無效，按 CE 模式繼續啟動
+[2m2026-12-28T18:21:57.096960Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m Open LemonTree API 已就緒（/health） [3maddr[0m[2m=[0m127.0.0.1:18089 [3mjwt_ttl_seconds[0m[2m=[0m86400
+[2m2026-12-28T18:21:58.122320Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 收到關閉訊號，優雅關閉中

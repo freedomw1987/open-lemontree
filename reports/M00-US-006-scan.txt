@@ -1,0 +1,23 @@
+=== fake-green scan ===
+=== float scan ===
+=== opening controlled path ===
+crates/lt-inventory/src/repository.rs:270:async fn append_ledger(tx: &mut Tx<'_>, input: LedgerInput<'_>) -> Result<AppendResult, ApiError> {
+crates/lt-inventory/src/repository.rs:337:    let result = append_ledger(
+crates/lt-inventory/src/repository.rs:358:pub async fn opening_balance_in_tx(
+crates/lt-inventory/src/repository.rs:384:    let result = append_ledger(
+crates/lt-inventory/src/repository.rs:390:            movement_type: "opening_balance",
+crates/lt-inventory/src/repository.rs:417:    let result = append_ledger(
+crates/lt-inventory/src/repository.rs:650:        let outbound = append_ledger(
+crates/lt-inventory/src/repository.rs:675:        append_ledger(
+crates/lt-inventory/src/repository.rs:965:        append_ledger(
+crates/lt-api/src/routes/import_export.rs:4://! 期初庫存只呼叫 lt-inventory 的 `opening_balance_in_tx`，共用本 handler 的交易。
+crates/lt-api/src/routes/import_export.rs:797:            ValidatedRow::Opening(input) => lt_inventory::repository::opening_balance_in_tx(&mut tx, &OpeningBalanceInput {
+crates/lt-api/src/routes/import_export.rs:881:    description = "交易模式一律 atomic：任一列寫入失敗即全部回滾（含 Outbox），成功才回 imported_rows。上限 10 MiB、50,000 行；期初庫存經 M04 opening_balance_in_tx 寫不可變 Stock Ledger＋FIFO，成功與匯出均寫操作人／時間事件並呼叫 M08 Audit Hook。",
+=== changed files ===
+crates/lt-api/src/routes/import_export.rs
+crates/lt-api/tests/m00_us_006.rs
+crates/lt-catalog/src/csv_io.rs
+crates/lt-catalog/tests/csv_io.rs
+web-admin/src/importExport.ts
+web-admin/src/importExport.test.ts
+web-admin/src/pages/ImportExportPage.tsx

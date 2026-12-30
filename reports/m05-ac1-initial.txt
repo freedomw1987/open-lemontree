@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/m00_us_010.rs (target/debug/deps/m00_us_010-9b3cb6d90ad72045)
+
+running 1 test
+test m05_ac1_default_coa_custom_types_duplicate_deactivate_and_delete_guards ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.05s
+

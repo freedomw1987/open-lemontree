@@ -1,0 +1,10 @@
+    Checking lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-core)
+    Checking lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-events)
+    Checking lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-foundation)
+    Checking lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-enterprise)
+    Checking lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-accounting)
+    Checking lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-inventory)
+    Checking lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-catalog)
+    Checking lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-identity)
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.02s

@@ -1,0 +1,24 @@
+[package]
+name = "lt-catalog"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Open LemonTree M03-catalog：商品、客戶、Custom Fields JSONB 驗證與領域事件。"
+
+[dependencies]
+chrono = { workspace = true }
+csv = "1"
+lt-core = { path = "../lt-core" }
+lt-events = { path = "../lt-events" }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+uuid = { workspace = true }
+
+[lints]
+workspace = true

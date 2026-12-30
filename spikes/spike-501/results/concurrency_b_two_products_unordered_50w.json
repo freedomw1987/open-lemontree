@@ -1,0 +1,36 @@
+{
+  "scenario": "b_two_products_unordered",
+  "workers": 50,
+  "ops_per_worker": 20,
+  "attempts": 1000,
+  "accepted": 25,
+  "rejected": 0,
+  "deadlocks": 975,
+  "other_errors": 0,
+  "error_samples": [
+    "[40P01] error returned from database: deadlock detected at line 1130"
+  ],
+  "wall_ms": 91336.30016700001,
+  "throughput_ops_per_sec": 10.948549461403541,
+  "p50_ms": 2916.944,
+  "p95_ms": 10546.23,
+  "p99_ms": 15884.74,
+  "max_ms": 20830.944,
+  "invariants": {
+    "stock_balance_qty": "550.0000",
+    "ledger_sum_qty": "550.0000",
+    "ledger_min_balance_after": "275.0000",
+    "ledger_rows": 52,
+    "negative_balance_rows": 0,
+    "global_debit_credit_diff": "0",
+    "unbalanced_entries": 0,
+    "account_balance_mismatches": 0,
+    "fifo_remaining_value": "96000.00000000",
+    "acc_1201_balance": "96000.0000",
+    "fifo_vs_1201_diff": "0.00000000"
+  },
+  "zero_oversell": true,
+  "journal_balanced": true,
+  "no_deadlock": false,
+  "fifo_matches_1201": true
+}

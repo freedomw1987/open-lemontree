@@ -1,0 +1,27 @@
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-inventory)
+   Compiling lt-purchasing v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-purchasing)
+   Compiling lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-pos)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.47s
+     Running tests/m00_us_011_review_fixes.rs (target/debug/deps/m00_us_011_review_fixes-3cf9f4d687ae819c)
+
+running 2 tests
+F03_MISSING_ORG ERROR: error returned from database: supplier organization not found at line 3913
+F02_MISSING_REFERENCE ERROR: error returned from database: purchase return reference document not found or inconsistent at line 3913
+
+thread 'm09_f02_runtime_return_reference_is_pending_and_org_scoped' (16891318) panicked at crates/lt-api/tests/m00_us_011_review_fixes.rs:499:9:
+error returned from database: purchase return reference document not found or inconsistent at line 3913
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m09_f02_runtime_return_reference_is_pending_and_org_scoped ... FAILED
+test m09_f03_runtime_supplier_organization_is_explicitly_checked ... ok
+
+failures:
+
+failures:
+    m09_f02_runtime_return_reference_is_pending_and_org_scoped
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.48s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_011_review_fixes`
+error: 1 target failed:
+    `-p lt-api --test m00_us_011_review_fixes`

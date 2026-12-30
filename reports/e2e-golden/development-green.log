@@ -1,0 +1,55 @@
+2026-12-29T15:04:39.576Z PREFLIGHT_PASS chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome postgres_container=open-lemontree-postgres-1 api_port=18130 web_port=18131
+2026-12-29T15:04:39.692Z DB_CREATE name=lemon_e2e_49736_26e08f8b9c09 live_db_used=false
+2026-12-29T15:04:39.695Z PROCESS_START lt-server pid=49767 log=/tmp/open-lemontree-e2e-golden/lt-server-49736-26e08f8b9c09.log
+2026-12-29T15:04:40.340Z PROCESS_READY lt-server url=http://127.0.0.1:18130/health
+2026-12-29T15:04:40.377Z DB_ASSERT migrations {"foundation":1,"identity":1,"catalog":1,"inventory":6,"accounting":7,"pos":8,"purchasing":2,"plugins":1,"enterprise":5}
+2026-12-29T15:04:40.378Z PROCESS_START pos-vite pid=49781 log=/tmp/open-lemontree-e2e-golden/pos-vite-49736-26e08f8b9c09.log
+2026-12-29T15:04:40.797Z PROCESS_READY pos-vite url=http://127.0.0.1:18131
+2026-12-29T15:04:40.800Z MOCK_WEBHOOK_READY http://127.0.0.1:18132/events
+2026-12-29T15:04:41.064Z HTTP_ASSERT POST /api/v1/setup status=201
+2026-12-29T15:04:41.352Z HTTP_ASSERT POST /api/v1/auth/login status=200
+2026-12-29T15:04:41.361Z HTTP_ASSERT GET /api/v1/auth/me status=200
+2026-12-29T15:04:41.361Z STEP1_PASS login user=e2e-admin@lemon.test role=Super Admin
+2026-12-29T15:04:41.373Z HTTP_ASSERT POST /api/v1/catalog/products status=201
+2026-12-29T15:04:41.414Z DB_ASSERT catalog_product {"id":"b6ba21ff-9e2f-4478-898c-3942ac7e3010","sku":"E2E-SKU-49736-26e08f8b9c09","barcode":"4898556681361","name":"E2E 金路商品","price":"25.0000"}
+2026-12-29T15:04:41.451Z DB_ASSERT catalog_audit {"action":"catalog.product.created","entity_id":"b6ba21ff-9e2f-4478-898c-3942ac7e3010"}
+2026-12-29T15:04:41.451Z STEP2_PASS product_id=b6ba21ff-9e2f-4478-898c-3942ac7e3010 audit=catalog.product.created
+2026-12-29T15:04:41.474Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T15:04:41.492Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T15:04:41.529Z E2E_FAIL Error: E2E_FATAL: psql failed (database=lemon_e2e_49736_26e08f8b9c09, exit=3): ERROR:  column "quantity" does not exist
+LINE 4: ...ct coalesce(json_agg(json_build_object('quantity',quantity::...
+                                                             ^
+    at fail (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:51:32)
+    at psql (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:92:5)
+    at dbJson (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:97:15)
+    at dbEvidence (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:101:17)
+    at main (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:401:23)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:601:3
+2026-12-29T15:04:41.530Z PROCESS_DIAGNOSTIC lt-server
+[2m2026-12-29T15:04:39.767839Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mtrue
+[2m2026-12-29T15:04:39.868952Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-29T15:04:39.909725Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-29T15:04:39.916449Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "journal_lines_entry" already exists, skipping
+[2m2026-12-29T15:04:39.916795Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "journal_lines_entry" already exists, skipping
+[2m2026-12-29T15:04:39.959906Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "sales_returns_day_close" already exists, skipping
+[2m2026-12-29T15:04:40.006943Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-29T15:04:40.054426Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-29T15:04:40.090804Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mfalse
+[2m2026-12-29T15:04:40.145663Z[0m [32m INFO[0m [2mlt_api::dispatcher[0m[2m:[0m webhook dispatcher started with migration pool [3mpoll_interval_ms[0m[2m=[0m50
+[2m2026-12-29T15:04:40.145721Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m Open LemonTree API 已就緒（/health） [3maddr[0m[2m=[0m127.0.0.1:18130 [3mjwt_ttl_seconds[0m[2m=[0m86400
+[2m2026-12-29T15:04:41.062992Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m14253913-7e75-4d27-8123-01162968acdd [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m4d3feb20-5cb8-4292-8584-f50e51f99a1b [3madmin_id[0m[2m=[0mac02043c-a12d-4856-93cc-af714bdec703 [3mstore_id[0m[2m=[0m32e54888-8480-42c9-827e-b120d17b5d34 [3mwarehouse_id[0m[2m=[0mc7a54840-f3a2-4bdc-a03f-6c52dc83181c
+[2m2026-12-29T15:04:41.340451Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m4f007c93-efa7-4c22-9678-b2d4c754cf49 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0mac02043c-a12d-4856-93cc-af714bdec703 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0me2e-admin@lemon.test
+
+2026-12-29T15:04:41.530Z PROCESS_DIAGNOSTIC pos-vite
+
+  VITE v8.4.6  ready in 230 ms
+
+  ➜  Local:   http://127.0.0.1:18131/
+
+2026-12-29T15:04:41.536Z PROCESS_STOP pos-vite exit=143 signal=none
+2026-12-29T15:04:41.540Z PROCESS_STOP lt-server exit=0 signal=none
+2026-12-29T15:04:41.540Z MOCK_WEBHOOK_STOP ok
+2026-12-29T15:04:42.264Z DB_DROP name=lemon_e2e_49736_26e08f8b9c09 verified=true
+2026-12-29T15:04:42.313Z CLEANUP_ASSERT residual_processes=0 idle_in_transaction=0 database_dropped=true
+2026-12-29T15:04:42.313Z E2E_EXIT code=1 duration_ms=2845

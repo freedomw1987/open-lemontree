@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — M00-US-010</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; color: #1f2937; max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; color: #111827; border-left: 4px solid #2563eb; padding-left: 10px; }
+    h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e40af; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .ac-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    .dod-list { list-style: none; padding-left: 4px; }
+    .dod-list li::before { content: "☐ "; font-weight: bold; }
+    @media print {
+      body { max-width: 100%; margin: 0; padding: 0; font-size: 11pt; color: #000; }
+      .ac-card { border: 1px solid #999; page-break-inside: avoid; }
+      code { background: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acceptance Criteria — M00-US-010</h1>
+
+  <h2>Given-When-Then</h2>
+  <div class="ac-card">
+    <h3>AC-1：預設會計科目表（Chart of Accounts）與自訂科目管理</h3>
+    <ul>
+      <li><strong>Given</strong> 系統已完成組織初始化（<code>M00-US-001</code>）且管理員具 <code>accounting:manage</code> 權限</li>
+      <li><strong>When</strong> 檢視系統預設會計科目表或新增自訂子科目（涵蓋 <code>asset</code>、<code>liability</code>、<code>equity</code>、<code>income</code>、<code>expense</code> 五大類）</li>
+      <li><strong>Then</strong> 系統已內建開箱即用的基礎科目（現金 <code>1001</code>、銀行／電子支付 <code>1002</code>、應收帳款 <code>1101</code>、存貨資產 <code>1201</code>、應付帳款 <code>2001</code>、業主權益 <code>3001</code>、銷售收入 <code>4001</code>、銷售退貨與折讓 <code>4002</code>、營運費用 <code>5001</code>、銷貨成本 COGS <code>5101</code>），並允許新增不重複科目代碼（<code>code</code>）的子科目；已發生過帳分錄的科目僅允許停用而不可物理刪除</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-2：不可變複式分錄過帳與強制借貸平衡（Debit == Credit）</h3>
+    <ul>
+      <li><strong>Given</strong> 具過帳權限的使用者、內部模組（如 POS、採購）或獲授權插件透過記帳 API 提交一筆複式分錄（含 <code>Idempotency-Key</code>、基準幣種與多條借／貸明細行，預留外幣與匯率欄位；凡涉及 <code>1101 應收帳款</code> 必帶 <code>client</code> 往來對象、涉及 <code>2001 應付帳款</code> 必帶 <code>supplier</code> 往來對象）</li>
+      <li><strong>When</strong> 系統驗證分錄總借方（<code>Σ Debit</code>）與總貸方（<code>Σ Credit</code>）金額及往來對象完整性</li>
+      <li><strong>Then</strong> 若借貸完全相等且均為正數定點十進位、AR／AP 往來對象齊備，系統於單一原子交易內寫入不可變 <code>Posted</code> 分錄並更新各科目與往來對象餘額；若借貸不平、明細行不足 2 條或 AR／AP 缺少客戶／供應商標注，則直接拒絕並回傳 HTTP 422 且零資料寫入</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-3：禁止修改已過帳分錄，錯帳以紅沖／反分錄（Reversing Entry）更正</h3>
+    <ul>
+      <li><strong>Given</strong> 一筆狀態為 <code>Posted</code> 的歷史分錄 <code>JE-1001</code> 已完成過帳</li>
+      <li><strong>When</strong> 使用者嘗試修改或刪除 <code>JE-1001</code>，或改為發起「紅沖／反分錄」操作</li>
+      <li><strong>Then</strong> 直接修改／刪除請求一律被拒絕（HTTP 405／409）；發起紅沖則自動產生一筆關聯 <code>JE-1001</code> 的新分錄（原借貸方向互換、金額相同），使原分錄與紅沖分錄全程可審計追溯</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-4：科目餘額明細與試算表（Trial Balance，AR／AP 按客戶／供應商分拆）</h3>
+    <ul>
+      <li><strong>Given</strong> 系統已累積多筆來自手動記帳、POS 銷售／退貨（含應收掛帳）、採購收退（含應付掛帳）及插件過帳的分錄</li>
+      <li><strong>When</strong> 具查詢權限人員呼叫試算表（Trial Balance）或科目明細帳端點（可按日期區間與往來對象篩選）</li>
+      <li><strong>Then</strong> 回傳所有科目的借貸發生額與期末餘額，其中 <code>1101 應收帳款</code> 按個別客戶、<code>2001 應付帳款</code> 按個別供應商分別列示往來餘額（Sub-ledger），且全帳總借方合計與總貸方合計 100% 相等（零重複計算）</li>
+    </ul>
+  </div>
+
+  <h2>Definition of Done (DoD)</h2>
+  <ul class="dod-list">
+    <li>全程採用精確十進位（<code>rust_decimal</code> ＋ PostgreSQL <code>NUMERIC</code>），嚴禁浮點數運算與字串金額儲存</li>
+    <li>資料庫與服務層強制保證已過帳分錄不可變（append-only），並透過資料庫交易與行鎖確保併發記帳下科目餘額與明細 100% 一致</li>
+    <li>記帳過帳 API 強制支援 <code>Idempotency-Key</code> 與單一基準幣種核算，資料表預留 <code>orig_currency</code>／<code>exchange_rate</code> 欄位以利未來多幣種擴展</li>
+    <li>提供標準版本化插件記帳 API（受細粒度 <code>accounting:post</code> Scope 保護），讓行業插件可安全入帳</li>
+    <li>單元與整合測試覆蓋借貸不平攔截、併發過帳、紅沖防重複執行與試算表總平衡驗證</li>
+  </ul>
+</body>
+</html>

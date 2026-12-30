@@ -1,0 +1,8 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+test m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.09s
+

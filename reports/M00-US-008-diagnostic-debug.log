@@ -1,0 +1,28 @@
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.49s
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-2f42c850b483efe1)
+
+running 1 test
+[2m2026-12-28T15:39:04.996436Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T15:39:05.042924Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T15:39:05.403455Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mf2682c74-687b-4502-a934-df01a664ffc2 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m4ed121aa-1cb1-4379-9731-f0ddc7c0f169 [3madmin_id[0m[2m=[0m10290e60-4615-4e5e-8b61-5601fb5b4b59 [3mstore_id[0m[2m=[0m88dc939a-9898-4890-b037-103824f1a985 [3mwarehouse_id[0m[2m=[0mb0e94d39-a06b-485d-9e3b-7fdcbd44f9e5
+[2m2026-12-28T15:39:05.627667Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0ma27793b3-dbfc-4db2-9f79-4062bc6eaac9 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m10290e60-4615-4e5e-8b61-5601fb5b4b59 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T15:39:05.677222Z[0m [31mERROR[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0md6af7447-1d46-479f-8ff7-71b2997e85e5 [3mmethod[0m[2m=[0mGET [3mpath[0m[2m=[0m/api/v1/enterprise/diagnostics[1m}[0m[2m:[0m [2mlt_api::routes::enterprise[0m[2m:[0m enterprise 資料庫操作失敗 [3merror[0m[2m=[0merror occurred while decoding column 0: mismatched types; Rust type `i64` (as SQL type `INT8`) is not compatible with SQL type `INT4`
+[2m2026-12-28T15:39:05.677315Z[0m [31mERROR[0m [2mtower_http::trace::on_failure[0m[2m:[0m response failed [3mclassification[0m[2m=[0mStatus code: 500 Internal Server Error [3mlatency[0m[2m=[0m3 ms
+
+thread 'm08_ac3_diagnostics_are_real_and_never_leak_config_secrets' (11202093) panicked at crates/lt-api/tests/m00_us_008.rs:255:5:
+assertion `left == right` failed: {"code":"INTERNAL_ERROR","details":[],"message":"enterprise 資料庫操作失敗","request_id":"d6af7447-1d46-479f-8ff7-71b2997e85e5"}
+  left: 500
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m08_ac3_diagnostics_are_real_and_never_leak_config_secrets ... FAILED
+
+failures:
+
+failures:
+    m08_ac3_diagnostics_are_real_and_never_leak_config_secrets
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.00s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_008`

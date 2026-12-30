@@ -1,0 +1,17 @@
+wrote /tmp/m06a-hardening-openapi.json
+validating openapi/openapi.json...
+openapi/openapi.json: validated in 273ms
+
+Woohoo! Your API description is valid. 🎉
+
+OPENAPI POST /api/v1/pos/checkout security=[{'bearerAuth': []}] x-permission=pos:create responses=201,400,401,403,409,413,422
+OPENAPI GET /api/v1/pos/day-close security=[{'bearerAuth': []}] x-permission=pos:day_close responses=200,400,401,403
+OPENAPI GET /api/v1/pos/day-close/receipt security=[{'bearerAuth': []}] x-permission=pos:day_close responses=200,400,401,403
+OPENAPI GET /api/v1/pos/orders security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403
+OPENAPI POST /api/v1/pos/orders security=[{'bearerAuth': []}] x-permission=pos:create responses=201,401,403,409,413,422
+OPENAPI GET /api/v1/pos/orders/{id} security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403,404
+OPENAPI POST /api/v1/pos/orders/{id}/cancel security=[{'bearerAuth': []}] x-permission=pos:create responses=200,400,401,403,404,409
+OPENAPI POST /api/v1/pos/orders/{id}/checkout security=[{'bearerAuth': []}] x-permission=pos:create responses=201,400,401,403,404,409,422
+OPENAPI GET /api/v1/pos/orders/{id}/receipt security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403,404
+OPENAPI POST /api/v1/pos/orders/{id}/returns security=[{'bearerAuth': []}] x-permission=pos:refund responses=201,400,401,403,404,409,413,422
+OPENAPI GET /api/v1/pos/products security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403

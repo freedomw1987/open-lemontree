@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+
+thread 'm07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path' (11352398) panicked at crates/lt-api/tests/m00_us_007.rs:1237:10:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "42P01", message: "relation \"webhook_dispatch_skips\" does not exist", detail: None, hint: None, position: Some(Original(31)), where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("parse_relation.c"), line: Some(1449), routine: Some("parserOpenTable") })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path ... FAILED
+
+failures:
+
+failures:
+    m07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.89s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

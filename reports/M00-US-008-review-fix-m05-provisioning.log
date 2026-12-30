@@ -1,0 +1,36 @@
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-accounting)
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-pos)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.40s
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-d1468728566940fe)
+
+running 2 tests
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... ok
+test m05_role_guard_drops_temporary_role_and_schema_even_when_test_panics ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
+
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-f9335842a3b575aa)
+
+running 10 tests
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... ok
+test m05_review_c_migrate_url_is_optional_and_falls_back_to_runtime_url ... ok
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... ok
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... ok
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... ok
+test m05_review_m05_seeder_failure_rolls_back_organization_and_setup_lock ... ok
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... ok
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... ok
+test m05_review_openapi_declares_pagination_party_period_and_string_amount_semantics ... ok
+test m05_runtime_role_provisioning_sql_is_idempotent_on_existing_schema ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.79s
+
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-c25c9cb06cc4dcbc)
+
+running 1 test
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.45s
+

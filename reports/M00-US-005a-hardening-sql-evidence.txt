@@ -1,0 +1,37 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.08s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 1 test
+MEDIUM1_SQL ghost_insert=DENIED::error returned from database: direct POS return writes are forbidden; use SECURITY DEFINER POS functions at line 3913 refunded_total_update=DENIED::error returned from database: refunded total must equal posted returns at line 3913 api_refund=100.0000
+test m06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 1.21s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 1 test
+MEDIUM2_SQL fake_completed_insert=DENIED::error returned from database: direct POS order writes are forbidden; use SECURITY DEFINER POS functions at line 3913 api_checkout=201
+test m06a_medium2_fake_completed_order_insert_is_rejected_without_residue ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 1.05s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 1 test
+M06_OVER_REFUND_SQL quantity=1_after_fully_refunded=DENIED::error returned from database: refund quantity exceeds original order quantity at line 3913
+test m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 1.18s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 1 test
+POS_DEFINER_ACL functions=9 public_execute=0 runtime_controlled_execute=true runtime_raw_insert=DENIED::error returned from database: direct POS order writes are forbidden; use SECURITY DEFINER POS functions at line 3913
+test m06a_hardening_pos_definer_acl_and_runtime_channel_are_narrowed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.98s
+

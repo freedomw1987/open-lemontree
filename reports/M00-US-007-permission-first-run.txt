@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+M07_PERMISSION plugin:read GET=200 writes=403 AUTH_SCOPE_DENIED; plugin:manage POST=201
+test m07_permission_plugin_read_is_read_only_and_manage_can_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 2.31s
+

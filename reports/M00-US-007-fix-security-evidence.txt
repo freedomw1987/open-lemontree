@@ -1,0 +1,17 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.29s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 5 tests
+M07_HIGH3 insert=error returned from database: permission denied for table plugins at line 2812; update=error returned from database: permission denied for table plugins at line 2812; delete=error returned from database: permission denied for table plugins at line 2812; secret=error returned from database: permission denied for table plugin_secrets at line 2812
+test m07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets ... ok
+M07_HIGH2 org1_received=0 org2_received=1 envelope={"actor_id":null,"id":"6d46cc7d-7e5e-457d-9be5-075af8a0e20b","occurred_at":"2026-12-28T17:05:16.774Z","organization_id":"a9b18329-6baa-4eb4-a3b2-c29aa573cda1","payload":{"journal_entry_id":"ee2c278b-d519-450a-9b38-5cff623964b2","order_id":"org2-order","order_no":"SO-ORG2","total":"50.0000"},"store_id":"87e1783a-8d15-4beb-93e3-0d4b95d5889c","type":"order.completed","version":"v1"}
+M07_MED2 stored_signature=sha256=e5db66edf8801aa2e4af7846e174caf83d05ab8128edb2448a84b4aa858dec2b wire_signature=sha256=e5db66edf8801aa2e4af7846e174caf83d05ab8128edb2448a84b4aa858dec2b stored_ts=1798477516 wire_ts=1798477516
+test m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope ... ok
+M07_HIGH1 mark_delivered=error returned from database: permission denied for function plugin_mark_delivered at line 2812; complete_attempt=error returned from database: permission denied for function plugin_complete_attempt at line 2812
+test m07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire ... ok
+test m07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path ... ok
+test m07_fix_high1_runtime_cannot_forge_delivery_completion_without_http ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 1.77s
+

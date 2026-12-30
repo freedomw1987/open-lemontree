@@ -1,0 +1,43 @@
+{
+  "name": "open-lemontree-pos-terminal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Open LemonTree M06 POS tablet terminal",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "test": "vitest run",
+    "test:print": "npm run build && node scripts/print-smoke.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^27.4.0",
+    "oxlint": "^1.99.0",
+    "pdf-parse": "^1.1.1",
+    "puppeteer-core": "^26.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.0.18"
+  }
+}

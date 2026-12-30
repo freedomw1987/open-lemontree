@@ -1,0 +1,39 @@
+   Compiling ed25519-dalek v2.2.0
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.21s
+     Running unittests src/lib.rs (target/debug/deps/lt_enterprise-8d49b5bb455be679)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/lt-license-issue.rs (target/debug/deps/lt_license_issue-c8f6a7a6d82588c4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/enterprise.rs (target/debug/deps/enterprise-5bdf03b16001c55c)
+
+running 3 tests
+test m01_ee_audit_hook_is_noop_in_ce_without_failing_core ... ok
+test m01_ee_ce_mode_degrades_gracefully_without_license ... ok
+test m01_ee_traits_are_object_safe_extension_points ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/license_ee.rs (target/debug/deps/license_ee-a8674ad1e39da5c3)
+
+running 3 tests
+test m08_license_issue_verify_tamper_and_grace_boundaries ... ok
+test m08_offline_verification_makes_no_network_connection ... ok
+test m08_issuer_binary_emits_a_real_license_accepted_by_the_offline_verifier ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+   Doc-tests lt_enterprise
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

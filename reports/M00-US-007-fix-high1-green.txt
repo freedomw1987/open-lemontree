@@ -1,0 +1,9 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.14s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+test m07_fix_high1_runtime_cannot_forge_delivery_completion_without_http ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.26s
+

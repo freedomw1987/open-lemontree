@@ -1,0 +1,40 @@
+2026-12-29T15:08:59.282Z PREFLIGHT_PASS chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome postgres_container=open-lemontree-postgres-1 api_port=18130 web_port=18131
+2026-12-29T15:08:59.688Z DB_CREATE name=lemon_e2e_52127_b8e1a433267f live_db_used=false
+2026-12-29T15:08:59.694Z PROCESS_START lt-server pid=52231 log=/tmp/open-lemontree-e2e-golden/run-1/lt-server-52127-b8e1a433267f.log
+2026-12-29T15:09:00.960Z PROCESS_READY lt-server url=http://127.0.0.1:18130/health
+2026-12-29T15:09:01.020Z DB_ASSERT migrations {"foundation":1,"identity":1,"catalog":1,"inventory":6,"accounting":7,"pos":8,"purchasing":2,"plugins":1,"enterprise":5}
+2026-12-29T15:09:01.021Z PROCESS_START pos-vite pid=52316 log=/tmp/open-lemontree-e2e-golden/run-1/pos-vite-52127-b8e1a433267f.log
+2026-12-29T15:09:01.439Z PROCESS_READY pos-vite url=http://127.0.0.1:18131
+2026-12-29T15:09:01.443Z MOCK_WEBHOOK_READY http://127.0.0.1:18132/events
+2026-12-29T15:09:01.771Z HTTP_ASSERT POST /api/v1/setup status=201
+2026-12-29T15:09:02.061Z HTTP_ASSERT POST /api/v1/auth/login status=200
+2026-12-29T15:09:02.070Z HTTP_ASSERT GET /api/v1/auth/me status=200
+2026-12-29T15:09:02.070Z STEP1_PASS login user=e2e-admin@lemon.test role=Super Admin
+2026-12-29T15:09:02.082Z HTTP_ASSERT POST /api/v1/catalog/products status=201
+2026-12-29T15:09:02.126Z DB_ASSERT catalog_product {"id":"1e45c6f5-107a-4723-9aa3-1c3fcb2bccf5","sku":"E2E-SKU-52127-b8e1a433267f","barcode":"4898556942070","name":"E2E 金路商品","price":"25.0000"}
+2026-12-29T15:09:02.163Z DB_ASSERT catalog_audit {"action":"catalog.product.created","entity_id":"1e45c6f5-107a-4723-9aa3-1c3fcb2bccf5"}
+2026-12-29T15:09:02.163Z STEP2_PASS product_id=1e45c6f5-107a-4723-9aa3-1c3fcb2bccf5 audit=catalog.product.created
+2026-12-29T15:09:02.187Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T15:09:02.203Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T15:09:02.243Z DB_ASSERT inventory_receipts {"balance":"6.0000","ledger":[{"quantity":"2.0000","unit_cost":"10.0000"},{"quantity":"4.0000","unit_cost":"20.0000"}],"layers":[{"original_qty":"2.0000","remaining_qty":"2.0000","unit_cost":"10.0000"},{"original_qty":"4.0000","remaining_qty":"4.0000","unit_cost":"20.0000"}],"audit_count":2}
+2026-12-29T15:09:02.243Z STEP3_PASS balance=6.0000 fifo_layers=2 audit_count=2
+2026-12-29T15:09:02.253Z HTTP_ASSERT POST /api/v1/plugins status=201
+2026-12-29T15:09:02.263Z HTTP_ASSERT GET /api/v1/accounting/accounts?page=1&per_page=100 status=200
+2026-12-29T15:09:04.594Z HTTP_ASSERT browser POST /api/v1/pos/checkout status=201 order_id=cec810b4-6280-4d36-b8dd-d56dcecd72bc order_no=SO-CEC810B46280
+2026-12-29T15:09:04.643Z DB_ASSERT pos_sale {"status":"completed","balance":"3.0000","sale_ledger":{"quantity":"-3.0000","unit_cost":"13.3333","reference_id":"cec810b4-6280-4d36-b8dd-d56dcecd72bc"},"remaining_layers":[{"remaining_qty":"0.0000","unit_cost":"10.0000"},{"remaining_qty":"3.0000","unit_cost":"20.0000"}],"journal":[{"code":"1001","debit":"75.0000","credit":"0"},{"code":"1201","debit":"0","credit":"40.0000"},{"code":"4001","debit":"0","credit":"75.0000"},{"code":"5101","debit":"40.0000","credit":"0"}],"audit":{"action":"pos.checkout.completed","entity_id":"cec810b4-6280-4d36-b8dd-d56dcecd72bc"}}
+2026-12-29T15:09:04.644Z STEP4_PASS order=SO-CEC810B46280 total=75 COGS=40 stock=3 journal=balanced audit=pos.checkout.completed
+2026-12-29T15:09:04.645Z WEBHOOK_RECEIVED {"event_id":"790363e8-3e07-42eb-a727-7db0507bfe18","event_type":"order.completed","schema_version":"v1","order_id":"cec810b4-6280-4d36-b8dd-d56dcecd72bc","timestamp":"1798556944","signature":"sha256=ad1abfb94a9034a370e3daa2dfd59ee2604e56317cb7d302055055f23854562c","signature_verified":true,"timestamp_verified":true}
+2026-12-29T15:09:05.315Z STEP5_PASS timezone=Asia/Hong_Kong from=2026-12-28T16:00:00.000Z to=2026-12-29T15:59:59.999Z totals_equal_details=true
+2026-12-29T15:09:05.486Z PDF_ASSERT {"file":"/tmp/open-lemontree-e2e-golden/run-1/receipt-52127-b8e1a433267f.pdf","pages":1,"bytes":117500,"width_pt":227.03999,"expected_width_pt":226.7716535433071,"contains_order":true,"media_boxes":[{"width":227.03999,"height":906.95996}]}
+2026-12-29T15:09:05.486Z STEP6_PASS receipt_pages=1 paper=80mm width_pt=227.03999
+2026-12-29T15:09:05.526Z DB_ASSERT webhook_delivery {"event_id":"790363e8-3e07-42eb-a727-7db0507bfe18","event_type":"order.completed","status":"delivered","attempt_count":1,"last_status_code":200,"plugin_audit":"plugins.plugin.registered"}
+2026-12-29T15:09:05.526Z STEP7_PASS dispatcher_delivered=true signature_verified=true attempt_count=1 http=200
+2026-12-29T15:09:05.564Z DB_ASSERT audit_final {"actions":["accounting.journal.posted","auth.login","catalog.product.created","inventory.receipt.created","plugins.plugin.registered","pos.checkout.completed","setup.initialized"],"row_count":8,"sensitive_hits":0}
+2026-12-29T15:09:05.564Z STEP8_PASS audit_actions=["accounting.journal.posted","auth.login","catalog.product.created","inventory.receipt.created","plugins.plugin.registered","pos.checkout.completed","setup.initialized"] sensitive_hits=0
+2026-12-29T15:09:05.648Z BROWSER_STOP ok
+2026-12-29T15:09:05.655Z PROCESS_STOP pos-vite exit=143 signal=none
+2026-12-29T15:09:05.659Z PROCESS_STOP lt-server exit=0 signal=none
+2026-12-29T15:09:05.659Z MOCK_WEBHOOK_STOP ok
+2026-12-29T15:09:05.820Z DB_DROP name=lemon_e2e_52127_b8e1a433267f verified=true
+2026-12-29T15:09:05.862Z CLEANUP_ASSERT residual_processes=0 idle_in_transaction=0 database_dropped=true
+2026-12-29T15:09:05.863Z E2E_PASS duration_ms=6688 evidence=/tmp/open-lemontree-e2e-golden/run-1/evidence-52127-b8e1a433267f.json

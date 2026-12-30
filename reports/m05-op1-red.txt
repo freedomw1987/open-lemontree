@@ -1,0 +1,55 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+warning: methods `app_state` and `router` are never used
+  --> crates/lt-api/tests/common/mod.rs:83:12
+   |
+20 | impl TestDb {
+   | ----------- methods in this implementation
+...
+83 |     pub fn app_state(&self) -> lt_api::AppState {
+   |            ^^^^^^^^^
+...
+92 |     pub fn router(&self) -> axum::Router {
+   |            ^^^^^^
+   |
+   = note: `-W dead-code` implied by `-W unused`
+   = help: to override `-W unused` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+warning: function `setup_payload` is never used
+   --> crates/lt-api/tests/common/mod.rs:112:8
+    |
+112 | pub fn setup_payload() -> serde_json::Value {
+    |        ^^^^^^^^^^^^^
+
+warning: function `send_json` is never used
+   --> crates/lt-api/tests/common/mod.rs:127:14
+    |
+127 | pub async fn send_json(
+    |              ^^^^^^^^^
+
+warning: function `post_json` is never used
+   --> crates/lt-api/tests/common/mod.rs:147:8
+    |
+147 | pub fn post_json(path: &str, body: &serde_json::Value) -> axum::http::Request<axum::body::Body> {
+    |        ^^^^^^^^^
+
+warning: `lt-api` (test "m00_us_010_provisioning") generated 4 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.78s
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-03bf03020075c804)
+
+running 1 test
+
+thread 'm05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect' (8998081) panicked at crates/lt-api/tests/m00_us_010_provisioning.rs:64:9:
+assertion `left == right` failed
+  left: (false, false, false, false, false)
+ right: (true, false, false, false, false)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... FAILED
+
+failures:
+
+failures:
+    m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_010_provisioning`

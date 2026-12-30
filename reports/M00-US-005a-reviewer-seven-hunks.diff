@@ -1,0 +1,500 @@
+diff --git a/tmp/m00_us_005a_review_before_hardening.rs b/crates/lt-api/tests/m00_us_005a_review.rs
+index aba961d..a566db8 100644
+--- a/tmp/m00_us_005a_review_before_hardening.rs
++++ b/crates/lt-api/tests/m00_us_005a_review.rs
+@@ -596,23 +596,21 @@ async fn rv_ac3_refund_restores_original_layer_and_db_blocks_over_refund() {
+ 
+     // DB 層：繞過 API 直接 SQL 寫超退行，必須被 trigger 擋。
+     let rogue_return: Uuid = Uuid::new_v4();
+-    sqlx::query(
+-        "insert into sales_returns(id,organization_id,return_no,original_order_id,status,
+-           idempotency_key,request_hash,refund_amount,cogs_amount,actor_id)
+-         values($1,$2,$3,$4,'completed',$5,repeat('a',64),0,0,$6)",
+-    )
+-    .bind(rogue_return)
+-    .bind(f.organization_id)
+-    .bind(format!(
+-        "SR-ROGUE-{}",
+-        &rogue_return.simple().to_string()[..8]
+-    ))
+-    .bind(order_id)
+-    .bind(format!("rv-rogue-{rogue_return}"))
+-    .bind(f.actor_id)
+-    .execute(&db.pool)
+-    .await
+-    .unwrap();
++    sqlx::query("select pos_insert_sales_return($1::jsonb)")
++        .bind(json!({
++            "id": rogue_return,
++            "organization_id": f.organization_id,
++            "return_no": format!("SR-ROGUE-{}", &rogue_return.simple().to_string()[..8]),
++            "original_order_id": order_id,
++            "idempotency_key": format!("rv-rogue-{rogue_return}"),
++            "request_hash": "a".repeat(64),
++            "refund_amount": "0.0000",
++            "cogs_amount": "0.0000",
++            "actor_id": f.actor_id,
++        }))
++        .execute(&db.pool)
++        .await
++        .unwrap();
+     let rogue = sqlx::query(
+         "insert into sales_return_lines(id,return_id,original_line_id,product_id,quantity,
+            refund_amount,cogs_amount,gross_refund_amount,fifo_allocations)
+@@ -1038,10 +1036,19 @@ async fn rv_db_guards_block_owner_and_runtime_role() {
+     .bind(format!("rv-fake-{fake}"))
+     .execute(&db.pool)
+     .await;
++    let insert_error = insert.unwrap_err();
+     assert!(
+-        insert.is_ok(),
+-        "注意：DB 層竟然容許直接 INSERT 一張 completed 但無分錄嘅銷售單 —— 見報告"
++        insert_error
++            .to_string()
++            .contains("direct POS order writes are forbidden"),
++        "假 completed 單必須被拒：{insert_error}"
+     );
++    let residue: i64 = sqlx::query_scalar("select count(*) from sales_orders where id=$1")
++        .bind(fake)
++        .fetch_one(&db.pool)
++        .await
++        .unwrap();
++    assert_eq!(residue, 0, "假 completed 單必須零殘留");
+     db.teardown().await;
+ }
+ 
+@@ -1138,101 +1145,92 @@ async fn create_employee(
+     login(db.router(), &email).await
+ }
+ 
+-/// 權限矩陣：由 catalog 公開嘅 `pos:return`／`pos:summary` 係死碼，
+-/// 真正生效嘅係 `pos:refund`／`pos:day_close`。
++/// 權限矩陣：死碼已移除；真正生效嘅係 `pos:refund`／`pos:day_close`。
+ #[tokio::test]
+ async fn rv_permission_catalog_pos_legacy_codes_are_dead() {
+-    let db = common::TestDb::new().await;
+-    let f = fixture(&db).await;
+-    receipt(&db, &f, "10", "10").await;
+-
++    let database = common::TestDb::new().await;
++    let fx = fixture(&database).await;
++    receipt(&database, &fx, "10", "10").await;
+     let (status, catalog) = call(
+-        db.router(),
++        database.router(),
+         "GET",
+         "/api/v1/identity/permissions",
+-        Some(&f.admin),
++        Some(&fx.admin),
+         None,
+         None,
+     )
+     .await;
+     assert_eq!(status, StatusCode::OK, "{catalog}");
+     let serialized = serde_json::to_string(&catalog).unwrap();
+-    assert!(
+-        serialized.contains("pos:return"),
+-        "catalog 必須列出 pos:return"
+-    );
+-    assert!(
+-        serialized.contains("pos:summary"),
+-        "catalog 必須列出 pos:summary"
+-    );
+-    assert!(
+-        serialized.contains("pos:refund"),
+-        "catalog 必須列出 pos:refund"
+-    );
+-    assert!(
+-        serialized.contains("pos:day_close"),
+-        "catalog 必須列出 pos:day_close"
+-    );
+-
+-    let legacy = create_employee(
+-        &db,
+-        &f,
+-        "rvelegacy",
+-        json!(["pos:return"]),
+-        f.store_id,
+-        f.warehouse_id,
++    for dead in ["pos:return", "pos:summary"] {
++        assert!(!serialized.contains(dead), "死碼仍公開：{dead}");
++        assert!(!lt_identity::permissions::is_known(dead));
++    }
++    for active in ["pos:refund", "pos:day_close"] {
++        assert!(serialized.contains(active), "缺有效碼：{active}");
++        assert!(lt_identity::permissions::is_known(active));
++    }
++    let refund_staff = create_employee(
++        &database,
++        &fx,
++        "rv-active-refund",
++        json!(["pos:refund"]),
++        fx.store_id,
++        fx.warehouse_id,
+     )
+     .await;
+     let (status, order) = checkout(
+-        db.router(),
+-        &f.admin,
+-        "rv-legacy-src",
+-        order_input(&f, "cash", "2", "100.00"),
++        database.router(),
++        &fx.admin,
++        "rv-active-permission-source",
++        order_input(&fx, "cash", "2", "100.00"),
+     )
+     .await;
+     assert_eq!(status, StatusCode::CREATED, "{order}");
+     let order_id = Uuid::parse_str(order["id"].as_str().unwrap()).unwrap();
+     let line_id = order["lines"][0]["id"].as_str().unwrap().to_string();
+-    let (status, body) = refund(
+-        db.router(),
+-        &legacy,
++    let (status, returned) = refund(
++        database.router(),
++        &refund_staff,
+         &order_id,
+         &line_id,
+         "1",
+-        "rv-legacy-r",
++        "rv-active-permission-refund",
+     )
+     .await;
+     assert_eq!(
+         status,
+-        StatusCode::FORBIDDEN,
+-        "只持有 catalog 公開嘅 pos:return 應該退唔到貨（權限碼死碼）：{body}"
++        StatusCode::CREATED,
++        "pos:refund 必須真可用：{returned}"
+     );
+-
+-    let summary_only = create_employee(
+-        &db,
+-        &f,
+-        "rvsummary",
+-        json!(["pos:summary"]),
+-        f.store_id,
+-        f.warehouse_id,
++    let summary_staff = create_employee(
++        &database,
++        &fx,
++        "rv-active-summary",
++        json!(["pos:day_close"]),
++        fx.store_id,
++        fx.warehouse_id,
+     )
+     .await;
+     let today = chrono::Utc::now().date_naive();
+-    let (status, body) = call(
+-        db.router(),
++    let (status, summary) = call(
++        database.router(),
+         "GET",
+-        &format!("/api/v1/pos/day-close?date={today}&store_id={}", f.store_id),
+-        Some(&summary_only),
++        &format!(
++            "/api/v1/pos/day-close?date={today}&store_id={}",
++            fx.store_id
++        ),
++        Some(&summary_staff),
+         None,
+         None,
+     )
+     .await;
+     assert_eq!(
+         status,
+-        StatusCode::FORBIDDEN,
+-        "只持有 catalog 公開嘅 pos:summary 應該睇唔到日結單（權限碼死碼）：{body}"
++        StatusCode::OK,
++        "pos:day_close 必須真可用：{summary}"
+     );
+-    db.teardown().await;
++    database.teardown().await;
+ }
+ 
+ /// DB 層護欄缺口：用「幽靈退貨單」+ 直接 UPDATE sales_orders.refunded_total，
+@@ -1242,72 +1240,67 @@ async fn rv_db_guard_gap_ghost_return_can_inflate_refunded_total() {
+     let db = common::TestDb::new().await;
+     let f = fixture(&db).await;
+     receipt(&db, &f, "10", "10").await;
++    let database = &db;
++    let fx = &f;
+     let (status, order) = checkout(
+-        db.router(),
+-        &f.admin,
++        database.router(),
++        &fx.admin,
+         "rv-ghost",
+-        order_input(&f, "cash", "2", "100.00"),
++        order_input(fx, "cash", "2", "100.00"),
+     )
+     .await;
+     assert_eq!(status, StatusCode::CREATED, "{order}");
+     let order_id = Uuid::parse_str(order["id"].as_str().unwrap()).unwrap();
+-    let before_total: Decimal =
+-        sqlx::query_scalar("select refunded_total from sales_orders where id=$1")
+-            .bind(order_id)
+-            .fetch_one(&db.pool)
+-            .await
+-            .unwrap();
+-    assert_eq!(before_total, dec("0.0000"));
+-
+-    let ghost: Uuid = Uuid::new_v4();
+-    sqlx::query(
++    let ghost = Uuid::new_v4();
++    let ghost_error = sqlx::query(
+         "insert into sales_returns(id,organization_id,return_no,original_order_id,status,
+            idempotency_key,request_hash,refund_amount,cogs_amount,actor_id)
+          values($1,$2,$3,$4,'completed',$5,repeat('c',64),888888,0,$6)",
+     )
+     .bind(ghost)
+-    .bind(f.organization_id)
++    .bind(fx.organization_id)
+     .bind(format!("SR-GHOST-{}", &ghost.simple().to_string()[..8]))
+     .bind(order_id)
+     .bind(format!("rv-ghost-{ghost}"))
+-    .bind(f.actor_id)
+-    .execute(&db.pool)
++    .bind(fx.actor_id)
++    .execute(&database.pool)
+     .await
+-    .unwrap();
+-    let update = sqlx::query(
++    .unwrap_err();
++    assert!(
++        ghost_error
++            .to_string()
++            .contains("direct POS return writes are forbidden"),
++        "{ghost_error}"
++    );
++    let update_error = sqlx::query(
+         "update sales_orders set refunded_total=888888, status='partially_refunded' where id=$1",
+     )
+     .bind(order_id)
+-    .execute(&db.pool)
+-    .await;
++    .execute(&database.pool)
++    .await
++    .unwrap_err();
+     assert!(
+-        update.is_ok(),
+-        "注意：DB 層竟然容許幽靈退貨單把 refunded_total 改成 888888 —— 見報告"
++        update_error
++            .to_string()
++            .contains("refunded total must equal posted returns"),
++        "{update_error}"
+     );
+     let after_total: Decimal =
+         sqlx::query_scalar("select refunded_total from sales_orders where id=$1")
+             .bind(order_id)
+-            .fetch_one(&db.pool)
++            .fetch_one(&database.pool)
+             .await
+             .unwrap();
+-    assert_eq!(
+-        after_total,
+-        dec("888888.0000"),
+-        "幽靈退貨已成功改動已退金額"
+-    );
++    assert_eq!(after_total, dec("0.0000"), "幽靈退貨不得推高已退金額");
+     let (ledger, journal): (i64, i64) = sqlx::query_as(
+         "select (select count(*) from stock_ledger where movement_type='pos_return'),
+                 (select count(*) from journal_entries where source_type='pos_return')",
+     )
+-    .fetch_one(&db.pool)
++    .fetch_one(&database.pool)
+     .await
+     .unwrap();
+-    assert_eq!(
+-        (ledger, journal),
+-        (0, 0),
+-        "冇庫存回沖、冇反分錄，但已退金額被改"
+-    );
+-    assert_eq!(balance(&db, &f).await, dec("8"), "庫存冇變");
++    assert_eq!((ledger, journal), (0, 0), "幽靈退貨不得留下貨流或金流");
++    assert_eq!(balance(database, fx).await, dec("8"), "庫存冇變");
+     db.teardown().await;
+ }
+ 
+@@ -1347,31 +1340,25 @@ async fn rv_ac1_ar_line_carries_client_party() {
+     db.teardown().await;
+ }
+ 
+-/// 契約：超大 body 唔准 panic，錯誤必須係 JSON（唔准 text/plain）。
++/// 契約：超大 POS body 必須 413 JSON，唔准 panic、text/plain 或落單。
+ #[tokio::test]
+ async fn rv_contract_oversized_body_is_json_not_plain_text() {
+-    let db = common::TestDb::new().await;
+-    let f = fixture(&db).await;
+-    receipt(&db, &f, "5", "10").await;
+-    let mut input = order_input(&f, "cash", "1", "100.00");
++    let database = common::TestDb::new().await;
++    let fx = fixture(&database).await;
++    receipt(&database, &fx, "5", "10").await;
++    let mut input = order_input(&fx, "cash", "1", "100.00");
+     input["lines"][0]["unit_price"] = json!("1");
+     input["padding"] = json!("A".repeat(3 * 1024 * 1024));
+-    let (status, body) = checkout(db.router(), &f.admin, "rv-big", input).await;
+-    // 實測：>2 MiB（Axum DefaultBodyLimit）嘅請求體回 **422 VALIDATION_ERROR**，
+-    // 唔係語意上應該嘅 413 Payload Too Large —— 見報告 LOW-2。
+-    assert_eq!(
+-        status,
+-        StatusCode::UNPROCESSABLE_ENTITY,
+-        "超大 body 實測回 422（而非 413）：{status} {body}"
+-    );
+-    assert_eq!(body["code"].as_str().unwrap(), "VALIDATION_ERROR");
++    let (status, body) = checkout(database.router(), &fx.admin, "rv-big", input).await;
++    assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE, "{status} {body}");
++    assert_eq!(body["code"].as_str().unwrap(), "PAYLOAD_TOO_LARGE");
+     assert!(body.is_object(), "錯誤必須係 JSON 物件：{body}");
+     let orders: i64 = sqlx::query_scalar("select count(*) from sales_orders")
+-        .fetch_one(&db.pool)
++        .fetch_one(&database.pool)
+         .await
+         .unwrap();
+     assert_eq!(orders, 0, "被拒嘅請求唔准落單");
+-    db.teardown().await;
++    database.teardown().await;
+ }
+ 
+ /// 補充證據：DB 層冇 `sales_orders` BEFORE INSERT 護欄 —— 任何有 INSERT 權限嘅連接
+@@ -1381,43 +1368,42 @@ async fn rv_db_guard_gap_fake_completed_order_insert_is_accepted() {
+     let db = common::TestDb::new().await;
+     let f = fixture(&db).await;
+     receipt(&db, &f, "10", "10").await;
+-
+-    let fake: Uuid = Uuid::new_v4();
+-    let insert = sqlx::query(
++    let database = &db;
++    let fx = &f;
++    let fake = Uuid::new_v4();
++    let insert_error = sqlx::query(
+         "insert into sales_orders(id,organization_id,order_no,store_id,warehouse_id,status,currency,
+            subtotal,tax_total,total,paid_total,cashier_id,idempotency_key,request_hash)
+          values($1,$2,$3,$4,$5,'completed','HKD',999999,0,999999,999999,$6,$7,repeat('d',64))",
+     )
+     .bind(fake)
+-    .bind(f.organization_id)
++    .bind(fx.organization_id)
+     .bind(format!("SO-GHOST-{}", &fake.simple().to_string()[..8]))
+-    .bind(f.store_id)
+-    .bind(f.warehouse_id)
+-    .bind(f.actor_id)
++    .bind(fx.store_id)
++    .bind(fx.warehouse_id)
++    .bind(fx.actor_id)
+     .bind(format!("rv-fake-{fake}"))
+-    .execute(&db.pool)
+-    .await;
++    .execute(&database.pool)
++    .await
++    .unwrap_err();
+     assert!(
+-        insert.is_ok(),
+-        "注意：DB 層竟然容許直接插入 status='completed' 嘅假銷售單 —— 見報告：{:?}",
+-        insert.err()
++        insert_error
++            .to_string()
++            .contains("direct POS order writes are forbidden"),
++        "{insert_error}"
+     );
+-
+-    let stored: (String, Decimal) =
+-        sqlx::query_as("select status,total from sales_orders where id=$1")
+-            .bind(fake)
+-            .fetch_one(&db.pool)
+-            .await
+-            .unwrap();
+-    assert_eq!(stored.0, "completed");
+-    assert_eq!(stored.1, dec("999999.0000"));
+-
++    let residue: i64 = sqlx::query_scalar("select count(*) from sales_orders where id=$1")
++        .bind(fake)
++        .fetch_one(&database.pool)
++        .await
++        .unwrap();
++    assert_eq!(residue, 0, "假 completed 單必須零殘留");
+     let (journal, ledger): (i64, i64) = sqlx::query_as(
+         "select (select count(*) from journal_entries where source_id=$1::text),
+                 (select count(*) from stock_ledger where reference_id=$1)",
+     )
+     .bind(fake)
+-    .fetch_one(&db.pool)
++    .fetch_one(&database.pool)
+     .await
+     .unwrap();
+     assert_eq!((journal, ledger), (0, 0), "假單冇分錄、冇出庫流水");
+@@ -1584,25 +1570,59 @@ async fn rv_ac2_cross_organization_same_idempotency_key_is_isolated() {
+     .await
+     .unwrap();
+ 
++    let account2 = Uuid::new_v4();
++    sqlx::query(
++        "insert into accounts(id,organization_id,code,name,account_type,is_system)
++         values($1,$2,'1001','Org2 現金','asset',true)",
++    )
++    .bind(account2)
++    .bind(org2)
++    .execute(&db.pool)
++    .await
++    .unwrap();
++    let account1 = f.accounts["1001"];
++    let organization1 = f.organization_id;
+     let key = "rv-shared-idempotency-key";
+     let insert_order = |org: Uuid, store: Uuid, wh: Uuid, user: Uuid| {
+         let db_pool = db.pool.clone();
+         let key = key.to_string();
+         async move {
+-            sqlx::query(
+-                "insert into sales_orders(id,organization_id,order_no,store_id,warehouse_id,status,
+-                   currency,subtotal,total,paid_total,cashier_id,idempotency_key,request_hash)
+-                 values($1,$2,$3,$4,$5,'pending','HKD',0,0,0,$6,$7,repeat('e',64))",
+-            )
+-            .bind(Uuid::new_v4())
+-            .bind(org)
+-            .bind(format!("SO-{}", &Uuid::new_v4().simple().to_string()[..8]))
+-            .bind(store)
+-            .bind(wh)
+-            .bind(user)
+-            .bind(key)
+-            .execute(&db_pool)
+-            .await
++            let id = Uuid::new_v4();
++            let account_id = if org == organization1 {
++                account1
++            } else {
++                account2
++            };
++            let order = json!({
++                "id": id,
++                "organization_id": org,
++                "order_no": format!("SO-{}", &id.simple().to_string()[..8]),
++                "store_id": store,
++                "warehouse_id": wh,
++                "currency": "HKD",
++                "subtotal": "0.0000",
++                "discount_total": "0.0000",
++                "tax_total": "0.0000",
++                "shipping_total": "0.0000",
++                "total": "0.0000",
++                "client_id": Value::Null,
++                "cashier_id": user,
++                "idempotency_key": key,
++                "request_hash": "e".repeat(64),
++            });
++            let payment = json!({
++                "id": Uuid::new_v4(),
++                "method": "cash",
++                "account_id": account_id,
++                "amount": "0.0000",
++                "client_id": Value::Null,
++            });
++            sqlx::query("select pos_insert_order($1::jsonb,$2::jsonb,$3::jsonb)")
++                .bind(order)
++                .bind(json!([]))
++                .bind(payment)
++                .execute(&db_pool)
++                .await
+         }
+     };
+ 

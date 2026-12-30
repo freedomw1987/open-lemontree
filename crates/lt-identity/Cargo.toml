@@ -1,0 +1,29 @@
+[package]
+name = "lt-identity"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Open LemonTree M02-identity：Argon2id 認證、JWT 刷新、RBAC、門店／倉庫 Scope 與 SSO Provider 抽象。"
+
+[dependencies]
+argon2 = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+hex = { workspace = true }
+jsonwebtoken = { workspace = true }
+lt-core = { path = "../lt-core" }
+lt-foundation = { path = "../lt-foundation" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+uuid = { workspace = true }
+
+[lints]
+workspace = true

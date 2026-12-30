@@ -1,0 +1,10 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.92s
+     Running tests/m00_us_010.rs (target/debug/deps/m00_us_010-9b3cb6d90ad72045)
+
+running 1 test
+M05_DB_HARDENING update_delete=DENIED balances=DENIED guc=DENIED truncate=DENIED public_execute=0 non_owner_disable_trigger=DENIED
+test m05_dod_database_append_only_acl_guc_truncate_and_non_owner_bypass_probes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.97s
+

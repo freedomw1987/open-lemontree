@@ -1,0 +1,3 @@
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  unrecognized configuration parameter "set"
+connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  unrecognized configuration parameter "set"
+PGOPTIONS_SET_RED_EXIT=2

@@ -1,0 +1,11 @@
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-accounting)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.23s
+     Running tests/domain.rs (target/debug/deps/domain-a4e2d56815f213be)
+
+running 3 tests
+test m05_unit_balance_direction_and_exact_4dp_normalization ... ok
+test m05_unit_pagination_is_bounded_and_overflow_safe ... ok
+test m05_unit_reversal_swaps_every_side_without_changing_amount_or_party ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

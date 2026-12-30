@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg-canvas: #F4F7F6;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #EDF2F0;
+  --color-bg-terminal: #0F172A;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748B;
+  --color-text-terminal: #E2E8F0;
+  --color-border-default: #DCE4E1;
+  --color-brand-primary: #059669;
+  --color-brand-primary-hover: #047857;
+  --color-brand-soft: #ECFDF5;
+  --color-brand-ring: rgba(5, 150, 105, 0.22);
+  --color-accent-ee: #B45309;
+  --color-accent-ee-soft: #FEF3C7;
+  --color-semantic-success: #15803D;
+  --color-semantic-warning: #C2410C;
+  --color-semantic-danger: #DC2626;
+  --color-semantic-info: #1D4ED8;
+  --font-sans: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+  --text-page-title: 1.5rem;
+  --text-section-title: 1.125rem;
+  --text-body: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-kpi: 1.75rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 8px 20px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-popover: 0 12px 30px rgba(15, 23, 42, 0.14);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html { font-size: 17.5px; }
+html[data-font-scale="normal"] { font-size: 17.5px; }
+html[data-font-scale="large"] { font-size: 19.5px; }
+html[data-font-scale="xlarge"] { font-size: 21.5px; }
+body { margin: 0; background: var(--color-bg-canvas); color: var(--color-text-primary); font-family: var(--font-sans); line-height: 1.6; }
+button, input, select, textarea { font: inherit; }
+button, a, select { touch-action: manipulation; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--color-brand-ring); outline-offset: 2px; }
+.font-mono { font-family: var(--font-mono); }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.pos-shell-bg { background: linear-gradient(to bottom, var(--color-bg-subtle), var(--color-brand-soft)); }
+.surface-overlay { background: color-mix(in srgb, var(--color-bg-terminal) 50%, transparent); }
+.error-surface { background: color-mix(in srgb, var(--color-semantic-danger) 8%, var(--color-bg-surface)); }
+
+@keyframes float-up-fade { from { opacity: 1; transform: translateY(0) scale(0.95); } to { opacity: 0; transform: translateY(-28px) scale(1.1); } }
+@keyframes cart-bump { 0%, 100% { transform: scale(1); } 35% { transform: scale(1.06); } 70% { transform: scale(0.98); } }
+@keyframes drawer-up { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.animate-float-up { animation: float-up-fade 650ms ease-out forwards; }
+.animate-cart-bump { animation: cart-bump 360ms ease-out; }
+.animate-drawer-up { animation: drawer-up 220ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  @page { margin: 12mm; }
+  body { background: var(--color-bg-surface); }
+  .no-print, [data-shell-header] { display: none !important; }
+  /* 可列印收據出現時，整個 app shell（含撐高 wrapper）退出 print layout；SummaryReport 不在 dialog 內所以不受影響。 */
+  body:has([role="dialog"] [data-print-area]) > #root { display: none !important; }
+  [role="dialog"] { position: static !important; overflow: visible !important; background: var(--color-bg-surface) !important; padding: 0 !important; }
+  [role="dialog"] > div { box-shadow: none !important; margin: 0 !important; max-width: none !important; }
+  [data-print-area] { color: var(--color-text-primary); }
+  /* 58/80mm 真紙寬：紙張尺寸由綁定設定加入；這裡只處理窄紙排版，不以 jsdom 假窗驗證。 */
+  html[data-paper-size="58mm"] body,
+  html[data-paper-size="80mm"] body { font-size: 9pt; line-height: 1.25; }
+  html[data-paper-size="58mm"] [role="status"],
+  html[data-paper-size="80mm"] [role="status"] { font-size: 8pt; }
+  html[data-paper-size="58mm"] .receipt-order-number,
+  html[data-paper-size="80mm"] .receipt-order-number { white-space: nowrap; }
+  html[data-paper-size="58mm"] [data-print-area],
+  html[data-paper-size="80mm"] [data-print-area] { font-size: 9pt; line-height: 1.15; }
+  html[data-paper-size="58mm"] [data-print-area] *,
+  html[data-paper-size="80mm"] [data-print-area] * {
+    font-size: inherit; line-height: inherit; margin-top: 0 !important; margin-bottom: 0 !important;
+    overflow-wrap: anywhere;
+  }
+  html[data-paper-size="58mm"] [data-print-area] h1,
+  html[data-paper-size="80mm"] [data-print-area] h1 { font-size: 14pt !important; }
+  html[data-paper-size="58mm"] [data-print-area] h2,
+  html[data-paper-size="80mm"] [data-print-area] h2 { font-size: 11pt !important; }
+  html[data-paper-size="58mm"] [data-print-area] strong,
+  html[data-paper-size="80mm"] [data-print-area] strong,
+  html[data-paper-size="58mm"] [data-print-area] .tabular-nums,
+  html[data-paper-size="80mm"] [data-print-area] .tabular-nums { white-space: nowrap; }
+  html[data-paper-size="58mm"] [data-print-area] .grid,
+  html[data-paper-size="80mm"] [data-print-area] .grid { display: block !important; }
+  html[data-paper-size="58mm"] [data-print-area] .grid > * + *,
+  html[data-paper-size="80mm"] [data-print-area] .grid > * + * { margin-top: 2mm !important; }
+  html[data-paper-size="58mm"] [data-print-area] .p-4,
+  html[data-paper-size="80mm"] [data-print-area] .p-4 { padding: 2mm !important; }
+  html[data-paper-size="58mm"] [data-print-area] .py-3,
+  html[data-paper-size="80mm"] [data-print-area] .py-3 { padding-top: 1.5mm !important; padding-bottom: 1.5mm !important; }
+  html[data-paper-size="58mm"] [data-print-area] .pt-3,
+  html[data-paper-size="80mm"] [data-print-area] .pt-3 { padding-top: 1.5mm !important; }
+  html[data-paper-size="58mm"] [data-print-area] .pb-3,
+  html[data-paper-size="80mm"] [data-print-area] .pb-3 { padding-bottom: 1.5mm !important; }
+  html[data-paper-size="58mm"] [data-print-area] .overflow-x-auto,
+  html[data-paper-size="80mm"] [data-print-area] .overflow-x-auto { overflow: visible !important; }
+  html[data-paper-size="58mm"] [data-print-area] table,
+  html[data-paper-size="80mm"] [data-print-area] table { min-width: 0 !important; width: 100% !important; }
+  html[data-paper-size="58mm"] [data-print-area] th,
+  html[data-paper-size="58mm"] [data-print-area] td,
+  html[data-paper-size="80mm"] [data-print-area] th,
+  html[data-paper-size="80mm"] [data-print-area] td { padding: 1mm !important; }
+  html[data-paper-size="58mm"] [data-print-area] table .tabular-nums,
+  html[data-paper-size="80mm"] [data-print-area] table .tabular-nums { white-space: normal; }
+  /* 熱感紙上五欄付款表改為逐款明細，避免 680px 表格向外裁斷。 */
+  html[data-paper-size="58mm"] [data-print-area] table thead,
+  html[data-paper-size="80mm"] [data-print-area] table thead { display: none !important; }
+  html[data-paper-size="58mm"] [data-print-area] table tr,
+  html[data-paper-size="80mm"] [data-print-area] table tr { display: block; margin-top: 2mm !important; }
+  html[data-paper-size="58mm"] [data-print-area] table td,
+  html[data-paper-size="80mm"] [data-print-area] table td { display: block; text-align: left !important; }
+  html[data-paper-size="58mm"] [data-print-area] table td::before,
+  html[data-paper-size="80mm"] [data-print-area] table td::before { content: attr(data-label) "："; font-weight: 700; }
+}

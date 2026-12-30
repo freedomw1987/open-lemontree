@@ -1,0 +1,85 @@
+# Open LemonTree — Cargo Workspace 根清單（TECH-401 產出）
+#
+# 四層骨架（TECH-401 DoD-1）：
+#   lt-core       核心域：統一錯誤契約、請求識別、結構化日誌、SQL 安全查詢限制
+#   lt-api        API 層：Axum 路由、中介軟體、OpenAPI 3.1 自動生成
+#   lt-events     事件層：Transactional Outbox 事件信封、Webhook 簽名
+#   lt-enterprise EE 擴展介面：License／Feature Flag／Audit Hook 邊界
+#
+# 業務 Module crate（lt-foundation／lt-identity／lt-catalog／…，見 docs/system-design.md §4）
+# 於對應 story 落地時加入 members，一律依賴 lt-core。
+[workspace]
+resolver = "2"
+members = [
+    "crates/lt-core",
+    "crates/lt-foundation",
+    "crates/lt-identity",
+    "crates/lt-catalog",
+    "crates/lt-inventory",
+    "crates/lt-accounting",
+    "crates/lt-pos",
+    "crates/lt-purchasing",
+    "crates/lt-plugins",
+    "crates/lt-api",
+    "crates/lt-events",
+    "crates/lt-enterprise",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"   # 由 SPIKE-501 ADR-0001 §3.1 決定（Axum 0.8.9 下限）
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+base64 = "0.22"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+# --- 由 SPIKE-501 / ADR-0001 定案，勿隨意升級 ---
+axum = "0.8.9"
+sqlx = { version = "0.9.1", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "macros",
+    "migrate",
+    "json",
+    "rust_decimal",
+    "chrono",
+    "uuid",
+] }
+utoipa = { version = "6.0.0", features = ["axum_extras", "chrono", "uuid"] }
+utoipa-axum = "0.3.0"
+utoipa-swagger-ui = { version = "10.0.2", features = ["axum"] }
+
+# --- 周邊 ---
+argon2 = { version = "0.5", features = ["std"] }
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+jsonwebtoken = "9"
+hex = "0.4"
+hmac = "0.12"
+rust_decimal = { version = "1", features = ["db-postgres", "serde-with-str"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "signal", "net"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["trace", "request-id"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unused = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

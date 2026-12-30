@@ -1,0 +1,28 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.50s
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-2f42c850b483efe1)
+
+running 5 tests
+test m08_ac1_valid_license_enables_ee_immediately_and_tamper_fails_closed ... ok
+test m08_ac2_five_sensitive_events_are_complete_filterable_exportable_and_immutable ... ok
+test m08_ac3_diagnostics_are_real_and_never_leak_config_secrets ... [2m2026-12-28T15:51:16.254542Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T15:51:16.301648Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T15:51:16.621067Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m0b8a5040-f3c4-4aae-81c1-c42499e8401d [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0med44121f-cd45-4d7b-b8d9-562f1f02d69c [3madmin_id[0m[2m=[0m17c2b4f4-20df-4220-9200-9eb70743b303 [3mstore_id[0m[2m=[0m22c678eb-880f-4295-b823-fa2f43a88675 [3mwarehouse_id[0m[2m=[0ma8ba522e-e05c-4448-8f42-8dbd9a89774c
+[2m2026-12-28T15:51:16.866755Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m76d41835-cd15-432f-a0da-fbefebb5470d [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m17c2b4f4-20df-4220-9200-9eb70743b303 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T15:51:17.427067Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m6b12b706-80f2-4925-9941-18f83671df0a [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m02d71f7f-c36f-43ae-ba59-c44d73948fd9 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0mno-ops@lemon.test
+[2m2026-12-28T15:51:17.487655Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 82 other objects
+ok
+test m08_ac4_expired_license_degrades_to_ce_without_blocking_pos_refund_or_history ... [2m2026-12-28T15:51:17.753369Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T15:51:17.806380Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T15:51:18.168620Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m88badc4e-39bf-4c6e-a453-d1cd720ef89f [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m5905acfb-905d-44e1-8717-9638afe849c1 [3madmin_id[0m[2m=[0m8afcb868-99ea-4bd1-94c0-2b5d247dd598 [3mstore_id[0m[2m=[0m765383a4-ebd3-4c4d-8cdc-467d0deeefc7 [3mwarehouse_id[0m[2m=[0m70900741-3b0c-4875-a04c-72a0dbfc93bd
+[2m2026-12-28T15:51:18.412226Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m05d34fd9-a6d5-40ec-830f-b7a747ffaadc [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m8afcb868-99ea-4bd1-94c0-2b5d247dd598 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T15:51:18.612988Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 82 other objects
+ok
+test m08_openapi_has_security_permissions_and_no_audit_mutation_contract ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.65s
+

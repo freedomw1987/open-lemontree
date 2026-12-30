@@ -1,0 +1,29 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-8f76d00c12dc3e03)
+
+running 1 test
+M05_SHELL_WRAPPER existing_nologin=false status=Some(0)
+stdout=RUNTIME_ROLE_PROVISION=START role=lt_shell_probe_a1764980016a41a3a79845ef4bb45d23 schema=lt_test_204a509149254b6490511042a25d3293 (existing volume, no restart)
+CREATE ROLE
+ALTER ROLE
+DO
+RUNTIME_ROLE_PROVISION=PASS role=lt_shell_probe_a1764980016a41a3a79845ef4bb45d23 schema=lt_test_204a509149254b6490511042a25d3293 (role + schema DML + M04/M05 EXECUTE grants applied; safe to rerun)
+NEXT: docker compose -f docker-compose.yml -f docker-compose.runtime-role.yml up -d
+
+stderr=
+M05_SHELL_GRANTS existing_nologin=false rolcanlogin=true definer_execute=5/5 table_dml_grants=132 expected=132
+M05_SHELL_WRAPPER existing_nologin=true status=Some(0)
+stdout=RUNTIME_ROLE_PROVISION=START role=lt_shell_probe_a91c85e8701d4739850de0f1dbec4f73 schema=lt_test_167ca8f207ce403a89e85b2cabfae802 (existing volume, no restart)
+ALTER ROLE
+DO
+RUNTIME_ROLE_PROVISION=PASS role=lt_shell_probe_a91c85e8701d4739850de0f1dbec4f73 schema=lt_test_167ca8f207ce403a89e85b2cabfae802 (role + schema DML + M04/M05 EXECUTE grants applied; safe to rerun)
+NEXT: docker compose -f docker-compose.yml -f docker-compose.runtime-role.yml up -d
+
+stderr=
+M05_SHELL_GRANTS existing_nologin=true rolcanlogin=true definer_execute=5/5 table_dml_grants=132 expected=132
+M05_SHELL_ROLE_COUNT before=18 after=18
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.73s
+

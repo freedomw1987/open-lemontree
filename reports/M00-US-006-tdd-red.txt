@@ -1,0 +1,21 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.90s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-5901797a061feb3e)
+
+running 1 test
+
+thread 'm06_ac1_csv_dry_run_reports_exact_rows_and_writes_nothing' (9310683) panicked at crates/lt-api/tests/m00_us_006.rs:204:5:
+assertion `left == right` failed: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"38b366da-8b90-4d49-bbf3-9cc9d22a07f5"}
+  left: 404
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06_ac1_csv_dry_run_reports_exact_rows_and_writes_nothing ... FAILED
+
+failures:
+
+failures:
+    m06_ac1_csv_dry_run_reports_exact_rows_and_writes_nothing
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.82s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_006`

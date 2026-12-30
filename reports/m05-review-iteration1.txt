@@ -1,0 +1,36 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-9faf96c59515963b)
+
+running 7 tests
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... M05_RUNTIME_PROBE sql=update journal_entries set memo='runtime-tamper' result=DENIED error=error returned from database: journal entries and journal lines are append-only; UPDATE and DELETE are forbidden at line 3913
+M05_RUNTIME_PROBE sql=delete from journal_entries result=DENIED error=error returned from database: journal entries and journal lines are append-only; UPDATE and DELETE are forbidden at line 3913
+M05_RUNTIME_PROBE sql=update account_balances set balance=999 result=DENIED error=error returned from database: account and party balances may only be changed by the SECURITY DEFINER posting function at line 3913
+M05_RUNTIME_PROBE sql=truncate journal_entries cascade result=DENIED error=error returned from database: permission denied for table journal_entries at line 2812
+M05_RUNTIME_PROBE sql=set session_replication_role='replica' result=DENIED error=error returned from database: permission denied to set parameter "session_replication_role" at line 3514
+M05_RUNTIME_PROBE sql=alter table journal_entries disable trigger journal_entries_immutable result=DENIED error=error returned from database: must be owner of table journal_entries at line 2950
+
+thread 'm05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards' (8865859) panicked at crates/lt-api/tests/m00_us_010_review_fixes.rs:312:132:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "42883", message: "operator does not exist: uuid = text", detail: None, hint: Some("No operator matches the given name and argument types. You might need to add explicit type casts."), position: Some(Original(42)), where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("parse_oper.c"), line: Some(647), routine: Some("op_error") })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+test m05_review_c_migrate_url_is_optional_and_falls_back_to_runtime_url ... M05_REVIEW_C_CONFIG fallback=true separated_runtime_and_migrate=true
+ok
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... M05_REVIEW_L06 public_execute=0 lt_app_execute=5/5
+ok
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... M05_REVIEW_M02_M03 cash_period=20.0000 cash_closing=120.0000 party_items=1101,4001 party_totals=30.0000/30.0000 party_closing=35.0000
+ok
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... M05_REVIEW_M05 foundation_dependencies=CORE_ONLY foundation_harness=M01_ONLY
+ok
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... M05_REVIEW_M06_L01_L02_L03 json_number=422 invalid_pagination=400x8 accounts_page=2/per_page=1/code=1002
+ok
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... M05_REVIEW_M07 custom_ar_missing=422 custom_ar_valid=201 subledger_1102=client
+ok
+
+failures:
+
+failures:
+    m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.16s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_010_review_fixes`

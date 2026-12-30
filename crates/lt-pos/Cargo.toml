@@ -1,0 +1,26 @@
+[package]
+name = "lt-pos"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Open LemonTree M06-pos：銷售、原子 FIFO＋複式結帳、退貨、收據與日結。"
+
+[dependencies]
+chrono = { workspace = true }
+lt-core = { path = "../lt-core" }
+lt-events = { path = "../lt-events" }
+lt-inventory = { path = "../lt-inventory" }
+lt-accounting = { path = "../lt-accounting" }
+rust_decimal = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+uuid = { workspace = true }
+
+[lints]
+workspace = true

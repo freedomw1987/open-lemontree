@@ -1,0 +1,21 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.10s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+
+thread 'm07_fix_new2_fresh_database_and_other_schema_extension_are_supported' (11548994) panicked at crates/lt-api/tests/m00_us_007.rs:1482:9:
+assertion `left == right` failed
+  left: "lt_fresh_a"
+ right: "public"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m07_fix_new2_fresh_database_and_other_schema_extension_are_supported ... FAILED
+
+failures:
+
+failures:
+    m07_fix_new2_fresh_database_and_other_schema_extension_are_supported
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.48s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

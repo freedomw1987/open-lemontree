@@ -1,0 +1,28 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.84s
+     Running tests/m00_us_011_review_fixes.rs (target/debug/deps/m00_us_011_review_fixes-3cf9f4d687ae819c)
+
+running 2 tests
+F03_MISSING_ORG ERROR: error returned from database: insert or update on table "suppliers" violates foreign key constraint "suppliers_organization_id_fkey" at line 2663
+
+thread 'm09_f03_runtime_supplier_organization_is_explicitly_checked' (16889597) panicked at crates/lt-api/tests/m00_us_011_review_fixes.rs:631:5:
+error returned from database: insert or update on table "suppliers" violates foreign key constraint "suppliers_organization_id_fkey" at line 2663
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m09_f03_runtime_supplier_organization_is_explicitly_checked ... FAILED
+F02_MISSING_REFERENCE ERROR: error returned from database: purchase return reference document not found or inconsistent at line 3913
+
+thread 'm09_f02_runtime_return_reference_is_pending_and_org_scoped' (16889596) panicked at crates/lt-api/tests/m00_us_011_review_fixes.rs:499:9:
+error returned from database: purchase return reference document not found or inconsistent at line 3913
+test m09_f02_runtime_return_reference_is_pending_and_org_scoped ... FAILED
+
+failures:
+
+failures:
+    m09_f02_runtime_return_reference_is_pending_and_org_scoped
+    m09_f03_runtime_supplier_organization_is_explicitly_checked
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.33s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_011_review_fixes`
+error: 1 target failed:
+    `-p lt-api --test m00_us_011_review_fixes`

@@ -1,0 +1,176 @@
+Diff in /Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api/tests/m00_us_011_review_fixes.rs:396:
+         old_signature.to_string().contains("permission denied"),
+         "{old_signature}"
+     );
+-    let wrong_state = sqlx::query("select purchasing_set_return_allocations($1,$2::uuid,$3::jsonb)")
+-        .bind(f.organization_id)
+-        .bind(line_id)
+-        .bind(&garbage)
+-        .execute(&mut *conn)
+-        .await
+-        .unwrap_err();
++    let wrong_state =
++        sqlx::query("select purchasing_set_return_allocations($1,$2::uuid,$3::jsonb)")
++            .bind(f.organization_id)
++            .bind(line_id)
++            .bind(&garbage)
++            .execute(&mut *conn)
++            .await
++            .unwrap_err();
+     eprintln!("F04_COMPLETED_ALLOCATIONS ERROR: {wrong_state}");
+     assert!(
+         wrong_state.to_string().contains("immutable"),
+Diff in /Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api/tests/m00_us_011_review_fixes.rs:450:
+         .unwrap();
+ 
+     let other_org = Uuid::new_v4();
+-    sqlx::query("insert into organizations(id,name,base_currency) values($1,'F02 other org','HKD')")
+-        .bind(other_org)
+-        .execute(&db.pool)
+-        .await
+-        .unwrap();
++    sqlx::query(
++        "insert into organizations(id,name,base_currency) values($1,'F02 other org','HKD')",
++    )
++    .bind(other_org)
++    .execute(&db.pool)
++    .await
++    .unwrap();
+     let other_org_return = Uuid::new_v4();
+     let mut owner = db.pool.acquire().await.unwrap();
+     sqlx::query("set role lt_purchasing_definer")
+Diff in /Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api/tests/m00_us_011_review_fixes.rs:469:
+         .execute(&mut *owner)
+         .await
+         .unwrap();
+-    sqlx::query("reset role").execute(&mut *owner).await.unwrap();
++    sqlx::query("reset role")
++        .execute(&mut *owner)
++        .await
++        .unwrap();
+     drop(owner);
+ 
+     let before = purchase_return_effects(&db, f.product_id).await;
+Diff in /Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api/tests/m00_us_011_review_fixes.rs:482:
+         ("F02_MISSING_REFERENCE", Uuid::new_v4()),
+         ("F02_CROSS_ORG_REFERENCE", other_org_return),
+     ] {
+-        let error = sqlx::query(
+-            "select * from append_purchase_return($1,$2,$3,$4,-1,$5,$6,$7::jsonb)",
+-        )
+-        .bind(f.organization_id)
+-        .bind(f.warehouse_id)
+-        .bind(f.product_id)
+-        .bind(order_id)
+-        .bind(reference)
+-        .bind(f.actor_id)
+-        .bind(json!([{"layer_id":layer_id,"quantity":"1"}]))
+-        .execute(&mut *conn)
+-        .await
+-        .unwrap_err();
++        let error =
++            sqlx::query("select * from append_purchase_return($1,$2,$3,$4,-1,$5,$6,$7::jsonb)")
++                .bind(f.organization_id)
++                .bind(f.warehouse_id)
++                .bind(f.product_id)
++                .bind(order_id)
++                .bind(reference)
++                .bind(f.actor_id)
++                .bind(json!([{"layer_id":layer_id,"quantity":"1"}]))
++                .execute(&mut *conn)
++                .await
++                .unwrap_err();
+         eprintln!("{label} ERROR: {error}");
+         assert!(
+-            error.to_string().contains(
+-                "purchase return reference must be a pending return in organization"
+-            ),
++            error
++                .to_string()
++                .contains("purchase return reference must be a pending return in organization"),
+             "{error}"
+         );
+         assert_eq!(
+Diff in /Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api/tests/m00_us_011_review_fixes.rs:519:
+         .execute(&mut *conn)
+         .await
+         .unwrap();
+-    let appended: (Uuid, Decimal, Value) = sqlx::query_as(
+-        "select * from append_purchase_return($1,$2,$3,$4,-1,$5,$6,$7::jsonb)",
+-    )
+-    .bind(f.organization_id)
+-    .bind(f.warehouse_id)
+-    .bind(f.product_id)
+-    .bind(order_id)
+-    .bind(pending_return)
+-    .bind(f.actor_id)
+-    .bind(json!([{"layer_id":layer_id,"quantity":"1"}]))
+-    .fetch_one(&mut *conn)
+-    .await
+-    .unwrap();
++    let appended: (Uuid, Decimal, Value) =
++        sqlx::query_as("select * from append_purchase_return($1,$2,$3,$4,-1,$5,$6,$7::jsonb)")
++            .bind(f.organization_id)
++            .bind(f.warehouse_id)
++            .bind(f.product_id)
++            .bind(order_id)
++            .bind(pending_return)
++            .bind(f.actor_id)
++            .bind(json!([{"layer_id":layer_id,"quantity":"1"}]))
++            .fetch_one(&mut *conn)
++            .await
++            .unwrap();
+     assert_eq!(appended.1, Decimal::from_str("7.7777").unwrap());
+     sqlx::query("select purchasing_set_return_allocations($1,$2,$3::jsonb)")
+         .bind(f.organization_id)
+Diff in /Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api/tests/m00_us_011_review_fixes.rs:578:
+         .execute(&mut *conn)
+         .await
+         .unwrap();
+-    let completed_error = sqlx::query(
+-        "select * from append_purchase_return($1,$2,$3,$4,-1,$5,$6,$7::jsonb)",
+-    )
+-    .bind(f.organization_id)
+-    .bind(f.warehouse_id)
+-    .bind(f.product_id)
+-    .bind(order_id)
+-    .bind(completed_id)
+-    .bind(f.actor_id)
+-    .bind(json!([{"layer_id":layer_id,"quantity":"1"}]))
+-    .execute(&mut *conn)
+-    .await
+-    .unwrap_err();
++    let completed_error =
++        sqlx::query("select * from append_purchase_return($1,$2,$3,$4,-1,$5,$6,$7::jsonb)")
++            .bind(f.organization_id)
++            .bind(f.warehouse_id)
++            .bind(f.product_id)
++            .bind(order_id)
++            .bind(completed_id)
++            .bind(f.actor_id)
++            .bind(json!([{"layer_id":layer_id,"quantity":"1"}]))
++            .execute(&mut *conn)
++            .await
++            .unwrap_err();
+     eprintln!("F02_COMPLETED_REFERENCE ERROR: {completed_error}");
+     assert!(
+-        completed_error.to_string().contains(
+-            "purchase return reference must be a pending return in organization"
+-        ),
++        completed_error
++            .to_string()
++            .contains("purchase return reference must be a pending return in organization"),
+         "{completed_error}"
+     );
+     sqlx::query("reset session authorization")
+Diff in /Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api/tests/m00_us_011_review_fixes.rs:629:
+         .unwrap_err();
+     eprintln!("F03_MISSING_ORG ERROR: {error}");
+     assert!(
+-        error.to_string().contains("supplier organization not found"),
++        error
++            .to_string()
++            .contains("supplier organization not found"),
+         "{error}"
+     );
+     let residue: i64 = sqlx::query_scalar("select count(*) from suppliers where id=$1")

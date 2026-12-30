@@ -1,0 +1,5 @@
+validating openapi/openapi.json...
+openapi/openapi.json: validated in 46ms
+
+Woohoo! Your API description is valid. 🎉
+

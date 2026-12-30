@@ -1,0 +1,15 @@
+             warehouse_id             |              product_id              | balance_quantity | ledger_quantity | fifo_quantity | fifo_value | quantity_match 
+--------------------------------------+--------------------------------------+------------------+-----------------+---------------+------------+----------------
+ 30c90fa7-48c1-4f4e-8a2a-0aa063054ecf | 66168a1f-6c84-4e3d-a94a-138acf199d98 |           7.2500 |          7.2500 |        7.2500 |    90.6250 | t
+(1 row)
+
+  movement_type  | quantity | unit_cost | total_cost | reference_type  | has_actor | has_time 
+-----------------+----------+-----------+------------+-----------------+-----------+----------
+ opening_balance |   7.2500 |   12.5000 |    90.6250 | opening_balance | t         | t
+(1 row)
+
+ full_reconciliation_mismatches 
+--------------------------------
+                              0
+(1 row)
+

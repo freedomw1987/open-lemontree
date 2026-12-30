@@ -1,0 +1,35 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+warning: methods `app_state` and `router` are never used
+   --> crates/lt-api/tests/common/mod.rs:100:12
+    |
+ 20 | impl TestDb {
+    | ----------- methods in this implementation
+...
+100 |     pub fn app_state(&self) -> lt_api::AppState {
+    |            ^^^^^^^^^
+...
+109 |     pub fn router(&self) -> axum::Router {
+    |            ^^^^^^
+    |
+    = note: `-W dead-code` implied by `-W unused`
+    = help: to override `-W unused` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+warning: `lt-api` (test "m00_us_008_review_fix3") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.25s
+     Running tests/m00_us_008_review_fix3.rs (target/debug/deps/m00_us_008_review_fix3-5281f8c16945f3ec)
+
+running 1 test
+
+thread 'm08_fix3_plugin_lifecycle_audit_and_real_webhook_failure_rate' (12213428) panicked at crates/lt-api/tests/m00_us_008_review_fix3.rs:360:6:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "42601", message: "syntax error at or near \"a\"", detail: None, hint: None, position: Some(Original(223)), where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("scan.l"), line: Some(1244), routine: Some("scanner_yyerror") })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m08_fix3_plugin_lifecycle_audit_and_real_webhook_failure_rate ... FAILED
+
+failures:
+
+failures:
+    m08_fix3_plugin_lifecycle_audit_and_real_webhook_failure_rate
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.23s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_008_review_fix3`

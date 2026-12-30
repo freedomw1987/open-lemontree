@@ -1,0 +1,21 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.80s
+     Running tests/m00_us_002.rs (target/debug/deps/m00_us_002-f2ff175c018d9676)
+
+running 9 tests
+test m02_openapi_marks_identity_permissions_and_refresh ... ok
+test m02_f1_meta_requires_bearer ... ok
+test m02_ac3_store_and_warehouse_scope_isolation ... ok
+test m02_ac4_external_auth_provider_stub_maps_local_role ... ok
+test m02_f3_repeated_denied_requests_have_zero_baseline_writes ... ok
+test m02_ac2_rbac_denies_stock_adjust_without_data_change ... ok
+test m02_f2_identity_scope_enforced_without_client_headers ... ok
+test m02_ac1_login_and_session_validation ... ok
+test m02_ac5_master_crud_filters_and_immediate_role_changes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.22s
+

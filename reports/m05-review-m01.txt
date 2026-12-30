@@ -1,0 +1,16 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.99s
+     Running tests/m00_us_001.rs (target/debug/deps/m00_us_001-56c5b2b8179c52f0)
+
+running 8 tests
+test m01_api_openapi_covers_setup_and_auth_contracts ... ok
+test m01_api_stateless_router_still_serves_health_for_skeleton_probes ... ok
+test m01_api_health_reports_503_when_database_unavailable ... ok
+test m01_api_health_returns_200_with_database_connection_ok ... ok
+test m01_api_setup_rejects_invalid_payload_with_field_details ... ok
+test m01_api_admin_can_login_and_read_own_profile ... ok
+test m01_api_setup_is_locked_after_first_initialization ... ok
+test m01_api_login_rejects_bad_credentials_and_missing_token ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+

@@ -1,0 +1,25 @@
+CREATE SCHEMA
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
+{"status":"ok","version":"0.1.0","database":{"status":"ok","latency_ms":0,"applied_migrations":1}}SETUP RESPONSE={"message":"初始化完成：組織、首位超級管理員、門店與預設倉庫已建立","result":{"organization":{"id":"3c2a03b4-80c2-492e-9791-afcccb474e1b","name":"Open LemonTree Retail Ltd.","base_currency":"HKD"},"admin":{"id":"dbce3b11-6f1d-4e4c-abcf-61cda9a0b714","name":"陳大文","email":"admin@lemon.test","role":"Super Admin"},"store":{"id":"b5c6544e-2b3f-4831-a100-a480d2a37f60","name":"中環旗艦店","code":"S01"},"warehouse":{"id":"b58e1fc7-24ae-470c-9ac4-ce66a5edf865","name":"中環主倉","code":"WH01","is_default":true}}}
+3c2a03b4-80c2-492e-9791-afcccb474e1b
+{"status":"ok","plugin":"jewelry-gia"}
+TRIGGER product.updated 743055d8-9009-4b63-be23-405d1aa295cf
+valid
+{"recorded_at":"2026-12-28T18:03:24.871Z","event_id":"89db6505-3765-4f9e-bf44-a699cb670595","product_id":"743055d8-9009-4b63-be23-405d1aa295cf","certificate":"GIA-24891022","signature_verified":true,"action":"verified","result":"valid","reason":"format_ok"}
+
+RAW DB RESULT
+                  id                  |                       custom_fields                        
+--------------------------------------+------------------------------------------------------------
+ 743055d8-9009-4b63-be23-405d1aa295cf | {"gia_status": "valid", "gia_certificate": "GIA-24891022"}
+(1 row)
+
+
+DELIVERY LOG
+   event_type    |  status   | attempt_count 
+-----------------+-----------+---------------
+ product.updated | delivered |             1
+(1 row)
+
+
+REPLAY/BAD SIGNATURE HTTP=401 BODY={"error":"invalid_signature_or_replay"}
+E2E PASS: signature verified; scoped read/write; DB gia_status=valid; record=reports/M00-US-007-e2e-plugin-records.jsonl

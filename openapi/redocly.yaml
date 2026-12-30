@@ -1,0 +1,19 @@
+# Redocly lint 設定 —— OpenAPI 3.1 規格驗證閘門（TECH-401 DoD-2）
+#
+# 用法：
+#   cargo run -p lt-api --bin gen-openapi -- openapi/openapi.json
+#   npx @redocly/cli lint --config openapi/redocly.yaml openapi/openapi.json
+#
+# 「errors = 0」即規格通過 OpenAPI 3.1 驗證；下列兩條為刻意放寬的風格規則
+# （非結構合規），理由隨行註明。
+extends:
+  - recommended
+
+rules:
+  # 本機 Docker Compose 預設入口就是 localhost，屬預期值（見 docs/system-design.md §2）。
+  no-server-example.com: off
+  # 骨架目前只有公開 /health 與受保護 /api/v1/meta；
+  # 其餘 4XX 契約隨對應 Module story（M00-US-*）落地時補齊。
+  operation-4xx-response: off
+  # EventEnvelope 係預先發佈嘅 Plugin SDK／Outbox 契約，暫未綁定端點，屬預期。
+  no-unused-components: off

@@ -1,0 +1,17 @@
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-inventory)
+   Compiling lt-purchasing v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-purchasing)
+   Compiling lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-pos)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.90s
+     Running tests/m00_us_011_review_fixes.rs (target/debug/deps/m00_us_011_review_fixes-3cf9f4d687ae819c)
+
+running 2 tests
+F03_MISSING_ORG ERROR: error returned from database: supplier organization not found at line 3913
+F02_MISSING_REFERENCE ERROR: error returned from database: purchase return reference must be a pending return in organization at line 3913
+F02_CROSS_ORG_REFERENCE ERROR: error returned from database: purchase return reference must be a pending return in organization at line 3913
+test m09_f03_runtime_supplier_organization_is_explicitly_checked ... ok
+F02_COMPLETED_REFERENCE ERROR: error returned from database: purchase return reference must be a pending return in organization at line 3913
+test m09_f02_runtime_return_reference_is_pending_and_org_scoped ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.66s
+

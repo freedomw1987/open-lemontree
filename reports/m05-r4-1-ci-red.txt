@@ -1,0 +1,24 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.38s
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-8f76d00c12dc3e03)
+
+running 1 test
+M05_SHELL_WRAPPER existing_nologin=false status=Some(1)
+stdout=RUNTIME_ROLE_PROVISION=START role=lt_shell_probe_bb91c6db07d34fc9af916c1b725f7f54 schema=lt_test_e9ff9d403b5a472f95b4751e7f4710d7
+
+stderr=
+
+thread 'm05_shell_wrapper_provisions_new_and_existing_nologin_roles' (9193153) panicked at crates/lt-api/tests/m00_us_010_shell_provisioning.rs:71:9:
+shell wrapper 失敗：RUNTIME_ROLE_PROVISION=START role=lt_shell_probe_bb91c6db07d34fc9af916c1b725f7f54 schema=lt_test_e9ff9d403b5a472f95b4751e7f4710d7
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... FAILED
+
+failures:
+
+failures:
+    m05_shell_wrapper_provisions_new_and_existing_nologin_roles
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_010_shell_provisioning`

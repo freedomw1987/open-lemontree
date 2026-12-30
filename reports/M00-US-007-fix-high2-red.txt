@@ -1,0 +1,21 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.15s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+
+thread 'm07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope' (11352294) panicked at crates/lt-api/tests/m00_us_007.rs:1112:5:
+assertion `left == right` failed: org2 payload 不得外洩俾 org1
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope ... FAILED
+
+failures:
+
+failures:
+    m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.06s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

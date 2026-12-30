@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — M00-US-001</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; color: #1f2937; max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; color: #111827; border-left: 4px solid #2563eb; padding-left: 10px; }
+    h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e40af; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .ac-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    .dod-list { list-style: none; padding-left: 4px; }
+    .dod-list li::before { content: "☐ "; font-weight: bold; }
+    @media print {
+      body { max-width: 100%; margin: 0; padding: 0; font-size: 11pt; color: #000; }
+      .ac-card { border: 1px solid #999; page-break-inside: avoid; }
+      code { background: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acceptance Criteria — M00-US-001</h1>
+
+  <h2>Given-When-Then</h2>
+  <div class="ac-card">
+    <h3>AC-1：Docker Compose 一鍵啟動與健康就緒</h3>
+    <ul>
+      <li><strong>Given</strong> 目標主機已安裝 Docker 與 Docker Compose，且未預先建立資料庫</li>
+      <li><strong>When</strong> 企業 IT 執行標準啟動指令（<code>docker compose up -d</code>）並於 5 分鐘內檢查服務狀態</li>
+      <li><strong>Then</strong> Rust API 服務、PostgreSQL 資料庫與現代 Web 前端皆進入 healthy 狀態，且 <code>/health</code> 回傳 HTTP 200 與資料庫連線正常</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-2：首次初始化精靈建立組織、門店與預設倉庫</h3>
+    <ul>
+      <li><strong>Given</strong> 系統剛啟動且資料庫尚未存在管理員帳號</li>
+      <li><strong>When</strong> 企業 IT 開啟 Web 介面並提交公司名稱、首位超級管理員帳密、首間門店與首個預設倉庫</li>
+      <li><strong>Then</strong> 系統完成初始化並自動鎖定初始化端點（後續重呼叫回傳 HTTP 403／409），管理員可立即登入後台</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-3：重複啟動與資料持久化</h3>
+    <ul>
+      <li><strong>Given</strong> 系統已完成初始化並寫入組織與門店資料</li>
+      <li><strong>When</strong> 企業 IT 重啟容器（<code>docker compose restart</code>）</li>
+      <li><strong>Then</strong> 原有組織、管理員帳號、門店與倉庫資料完整保留，且不會重複觸發初始化流程</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-4：異常環境設定快速失敗提示</h3>
+    <ul>
+      <li><strong>Given</strong> 必要環境變數（如資料庫連線字串或 JWT Secret）缺失或格式錯誤</li>
+      <li><strong>When</strong> 啟動 Rust API 服務</li>
+      <li><strong>Then</strong> 服務於啟動階段即清楚輸出缺少的設定項目名稱並以非零退出碼中止，避免半啟動狀態</li>
+    </ul>
+  </div>
+
+  <h2>Definition of Done (DoD)</h2>
+  <ul class="dod-list">
+    <li>提供可直接執行的 <code>docker-compose.yml</code>、<code>.env.example</code> 與資料庫 migration 自動執行機制</li>
+    <li>Rust API 啟動與 <code>/health</code> 端點具備單元與整合測試覆蓋</li>
+    <li>初始化端點具備冪等與鎖定防護測試（初始化後再次呼叫必拒絕）</li>
+    <li>乾淨環境實測由 <code>docker compose up -d</code> 至可登入建立第一間門店耗時 ≤ 5 分鐘</li>
+    <li>README 附有 5 分鐘自託管快速啟動指引</li>
+  </ul>
+</body>
+</html>

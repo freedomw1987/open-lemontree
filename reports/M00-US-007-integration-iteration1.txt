@@ -1,0 +1,49 @@
+   Compiling lt-plugins v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-plugins)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.71s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 9 tests
+
+thread 'm07_contract_event_catalog_permissions_filters_and_pagination' (11044988) panicked at crates/lt-api/tests/m00_us_007.rs:758:5:
+assertion `left == right` failed: {"code":"INTERNAL_ERROR","details":[],"message":"插件資料庫操作失敗","request_id":"758d7431-8317-4e56-8b2d-431f899b6ec3"}
+  left: 500
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m07_contract_event_catalog_permissions_filters_and_pagination ... FAILED
+test m07_ac3_expired_and_cross_organization_tokens_cannot_validate ... ok
+test m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates ... ok
+
+thread 'm07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded' (11044984) panicked at crates/lt-api/tests/m00_us_007.rs:297:10:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "P0001", message: "direct webhook delivery writes are forbidden; use SECURITY DEFINER plugin functions", detail: None, hint: None, position: None, where: Some("PL/pgSQL function plugin_guard_delivery_write() line 4 at RAISE"), schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("pl_exec.c"), line: Some(3913), routine: Some("exec_stmt_raise") })
+test m07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded ... FAILED
+
+thread 'm07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass' (11044989) panicked at crates/lt-api/tests/m00_us_007.rs:695:9:
+payload: error returned from database: direct webhook delivery writes are forbidden; use SECURITY DEFINER plugin functions at line 3913
+test m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass ... FAILED
+M07_POS_LATENCY baseline_ms=99 hooked_ms=68 hanging_endpoint=http://127.0.0.1:58845/webhook
+
+thread 'm07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event' (11044982) panicked at crates/lt-api/tests/m00_us_007.rs:393:18:
+called `Result::unwrap()` on an `Err` value: ColumnDecode { index: "2", source: "mismatched types; Rust type `f64` (as SQL type `FLOAT8`) is not compatible with SQL type `NUMERIC`" }
+test m07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event ... FAILED
+test m07_ac1_registration_hash_version_signature_and_only_subscribed_delivery ... ok
+test m07_ac3_scoped_custom_fields_orders_accounting_revocation_and_cross_plugin ... ok
+
+thread 'm07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint' (11044983) panicked at crates/lt-api/tests/m00_us_007.rs:493:5:
+assertion `left == right` failed
+  left: 2
+ right: 1
+test m07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint ... FAILED
+
+failures:
+
+failures:
+    m07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event
+    m07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint
+    m07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded
+    m07_contract_event_catalog_permissions_filters_and_pagination
+    m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass
+
+test result: FAILED. 4 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.53s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.66s
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-7f8bb80fa1e79e99)
+
+running 1 test
+M08_HIGH1 active->grace_period(EE,audit=2)->expired(CE,402,audit=2,same process)
+test m08_review_high1_same_process_rechecks_clock_and_stops_audit ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 1.56s
+

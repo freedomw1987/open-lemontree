@@ -1,0 +1,95 @@
+import type { DayClose, PosProduct, SalesOrder, TerminalConfig } from "../types";
+
+// DEV-ONLY TEST FIXTURES：所有 UUID 只供 Vitest，不會進入 production API payload。
+export const fixtureConfig: TerminalConfig = {
+  storeId: "10000000-0000-4000-8000-000000000001",
+  storeName: "測試門店",
+  warehouseId: "10000000-0000-4000-8000-000000000002",
+  warehouseName: "測試倉庫",
+  cashAccountId: "10000000-0000-4000-8000-000000001001",
+  bankAccountId: "10000000-0000-4000-8000-000000001002",
+  receivableAccountId: "10000000-0000-4000-8000-000000001101",
+  webAdminUrl: "/#/w/inventory",
+  paperSize: "80mm",
+};
+
+export const fixtureProduct: PosProduct = {
+  id: "20000000-0000-4000-8000-000000000001",
+  sku: "TEST-SKU-1",
+  barcode: "4890000000017",
+  name: "測試商品",
+  price: "12.3456",
+  currency: "HKD",
+  unit: "件",
+  custom_fields: {},
+};
+
+export const fixtureOrder: SalesOrder = {
+  id: "30000000-0000-4000-8000-000000000001",
+  organization_id: "30000000-0000-4000-8000-000000000002",
+  order_no: "POS-TEST-0001",
+  store_id: fixtureConfig.storeId,
+  warehouse_id: fixtureConfig.warehouseId,
+  status: "completed",
+  currency: "HKD",
+  subtotal: "37.0368",
+  discount_total: "1.6666",
+  tax_total: "3.5370",
+  shipping_total: "7.7777",
+  total: "46.6849",
+  paid_total: "46.6849",
+  refunded_total: "0.0000",
+  client_id: null,
+  cashier_id: "30000000-0000-4000-8000-000000000003",
+  idempotency_key: "test-checkout-intent",
+  journal_entry_id: "30000000-0000-4000-8000-000000000004",
+  occurred_at: "2026-12-28T10:00:00Z",
+  lines: [{
+    id: "40000000-0000-4000-8000-000000000001",
+    product_id: fixtureProduct.id,
+    quantity: "3.0000",
+    unit_price: "12.3456",
+    discount_amount: "1.1111",
+    order_discount_amount: "0.5555",
+    gross_total: "37.0368",
+    line_total: "35.3702",
+    tax_amount: "3.5370",
+    shipping_amount: "7.7777",
+    cogs_total: "30.0000",
+    refunded_quantity: "0.0000",
+    fifo_allocations: [{
+      layer_id: "50000000-0000-4000-8000-000000000001",
+      quantity: "3.0000",
+      unit_cost: "10.0000",
+      cost: "30.0000",
+      received_at: "2026-12-01T00:00:00Z",
+    }],
+  }],
+  payment: {
+    id: "60000000-0000-4000-8000-000000000001",
+    method: "cash",
+    account_id: fixtureConfig.cashAccountId,
+    amount: "46.6849",
+    client_id: null,
+  },
+};
+
+export const fixtureDayClose: DayClose = {
+  date: "2026-12-28",
+  occurred_from: null,
+  occurred_to: null,
+  store_id: fixtureConfig.storeId,
+  gross_sales: "800.0000",
+  discount_total: "12.3456",
+  refund_total: "100.0000",
+  net_income: "700.0000",
+  cogs_total: "70.0000",
+  gross_profit: "630.0000",
+  sale_count: 4,
+  return_count: 1,
+  payments: [
+    { method: "cash", account_code: "1001", gross_received: "400.0000", refunded: "100.0000", net_received: "300.0000" },
+    { method: "bank", account_code: "1002", gross_received: "200.0000", refunded: "0.0000", net_received: "200.0000" },
+    { method: "receivable", account_code: "1101", gross_received: "200.0000", refunded: "0.0000", net_received: "200.0000" },
+  ],
+};

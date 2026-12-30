@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — M00-US-009</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; color: #1f2937; max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; color: #111827; border-left: 4px solid #2563eb; padding-left: 10px; }
+    h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e40af; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .ac-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    .dod-list { list-style: none; padding-left: 4px; }
+    .dod-list li::before { content: "☐ "; font-weight: bold; }
+    @media print {
+      body { max-width: 100%; margin: 0; padding: 0; font-size: 11pt; color: #000; }
+      .ac-card { border: 1px solid #999; page-break-inside: avoid; }
+      code { background: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acceptance Criteria — M00-US-009</h1>
+
+  <h2>Given-When-Then</h2>
+  <div class="ac-card">
+    <h3>AC-1：AWS CDK 範本合成與基礎架構定義完整</h3>
+    <ul>
+      <li><strong>Given</strong> 企業 IT 或支援工程師已安裝 Node.js 與 AWS CDK CLI，並配置環境參數（如環境名稱、網域、規格等級）</li>
+      <li><strong>When</strong> 於 <code>infra/aws-cdk</code> 目錄執行 <code>cdk synth</code></li>
+      <li><strong>Then</strong> 系統無錯誤產出完整 CloudFormation 範本，涵蓋 VPC（公私網分離）、運算服務（ECS Fargate 執行 Rust API 與 Web 前端）、託管資料庫（RDS PostgreSQL 置於私有子網）、HTTPS 負載平衡器（ALB）、Secrets Manager 密鑰管理與 CloudWatch 日誌</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-2：支援單組織一鍵部署與首次初始化一致</h3>
+    <ul>
+      <li><strong>Given</strong> 目標 AWS 帳戶已完成 <code>cdk bootstrap</code> 且容器映像已推送至 ECR</li>
+      <li><strong>When</strong> 執行 <code>cdk deploy</code> 部署 Open LemonTree Stack</li>
+      <li><strong>Then</strong> 部署完成後輸出可存取的 HTTPS URL，<code>/health</code> 回傳 HTTP 200 且可執行與 Docker Compose 相同之首次初始化流程（<code>M00-US-001</code>）</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-3：安全預設與企業級維運支援參數化</h3>
+    <ul>
+      <li><strong>Given</strong> 企業客戶需部署於正式生產環境（Production）</li>
+      <li><strong>When</strong> 以 <code>stage=prod</code> 參數執行 <code>cdk synth</code>／部署</li>
+      <li><strong>Then</strong> RDS 自動啟用加密、自動備份保留期與 DeletionProtection，資料庫與密鑰不暴露公網，並可選擇性掛載 EE License Secret 與企業備份 S3 Bucket</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-4：多環境參數隔離與乾淨銷毀測試環境</h3>
+    <ul>
+      <li><strong>Given</strong> 團隊以 <code>stage=dev</code> 或 <code>stage=staging</code> 部署測試用 Stack</li>
+      <li><strong>When</strong> 測試完畢執行 <code>cdk destroy</code></li>
+      <li><strong>Then</strong> 非生產環境資源可完整釋放避免殘留雲端費用，且不影響同帳戶內其他環境 Stack</li>
+    </ul>
+  </div>
+
+  <h2>Definition of Done (DoD)</h2>
+  <ul class="dod-list">
+    <li>提供標準化 <code>infra/aws-cdk</code>（TypeScript AWS CDK v2）專案結構、環境設定檔範例與部署 README</li>
+    <li>CI 自動執行 <code>cdk synth</code> 與 CDK Snapshot／Assertions 單元測試（驗證私網 DB、加密、無公網資料庫埠等安全基線）</li>
+    <li>容器映像（Rust API ＋ Web 前端）與 Docker Compose 共用同一套標準環境變數契約，零 AWS 專屬業務硬編碼</li>
+    <li>明確標示 <code>dev</code>（低成本單節點）與 <code>prod</code>（高可用／自動備份／企業 SLA 推薦）兩組預設配置 Preset</li>
+    <li>提供 <code>cdk diff</code> 與升級滾動部署（Rolling Update）操作手冊供企業支援交付使用</li>
+  </ul>
+</body>
+</html>

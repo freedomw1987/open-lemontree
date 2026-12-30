@@ -1,0 +1,25 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-identity)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+warning: unused import: `tower::ServiceExt`
+ --> crates/lt-api/tests/m00_us_008_ce.rs:8:5
+  |
+8 | use tower::ServiceExt;
+  |     ^^^^^^^^^^^^^^^^^
+  |
+  = note: `-W unused-imports` implied by `-W unused`
+  = help: to override `-W unused` add `#[allow(unused_imports)]`
+
+warning: `lt-api` (test "m00_us_008_ce") generated 1 warning (run `cargo fix --test "m00_us_008_ce" -p lt-api` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.13s
+     Running tests/m00_us_008_ce.rs (target/debug/deps/m00_us_008_ce-2962c2cd4690fe6c)
+
+running 1 test
+test m08_ce_core_routes_stay_available_ee_is_402_and_audit_is_zero ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+

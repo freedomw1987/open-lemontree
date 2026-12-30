@@ -1,0 +1,35 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.63s
+     Running tests/m00_us_008_hardening.rs (target/debug/deps/m00_us_008_hardening-7ef6675b9e0bdc4f)
+
+running 3 tests
+test m08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass ... M08_1_RUNTIME_FORGED_CASH_AS_AR=ERROR:error returned from database: POS funding debit must use only payment account 1001 for total 200.0000 at line 3913; normal cash/bank/credit=201
+ok
+test m08_2_provisioning_matches_every_migration_grant_and_runtime_stays_restricted ... M08_2_GRANT append_journal(uuid,uuid,date,text,text,text,text,text,numeric,text,text,jsonb,uuid) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT reverse_journal(uuid,uuid,uuid,text,text) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT append_stock_ledger(uuid,uuid,uuid,text,numeric,text,uuid,uuid,jsonb) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT set_stock_transfer_status(uuid,text) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT set_stock_take_status(uuid,text) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_insert_order(jsonb,jsonb,jsonb) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_set_sale_line_cogs(uuid,numeric,jsonb) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_complete_sales_order(uuid,uuid) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_cancel_sales_order(uuid) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_insert_sales_return(jsonb) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_insert_sales_return_line(jsonb) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_restore_sale_line_quantity(uuid,numeric) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_set_return_journal(uuid,uuid) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT pos_update_order_refunded(uuid,text,numeric) => lt_m08_069d0493db71467c: EXECUTE
+M08_2_GRANT append_audit_log(jsonb) => lt_m08_069d0493db71467c: EXECUTE
+M08_2 runtime_controlled_write=OK direct_table_insert=ERROR:error returned from database: direct POS order writes are forbidden; use SECURITY DEFINER POS functions at line 3913
+ok
+test m08_audit_owner_insert_update_delete_and_truncate_are_all_rejected ... M08_AUDIT_CONTROLLED_CHANNEL forged_action=ERROR:error returned from database: unsupported audit action: forged.action at line 3913 forged_email=ERROR:error returned from database: audit actor_email does not match actor_id at line 3913
+M08_AUDIT_OWNER INSERT=ERROR:error returned from database: direct audit log writes are forbidden; use append_audit_log(jsonb) at line 3913 UPDATE=ERROR:error returned from database: audit_logs are append-only; UPDATE and DELETE are forbidden at line 3913 DELETE=ERROR:error returned from database: audit_logs are append-only; UPDATE and DELETE are forbidden at line 3913 TRUNCATE=ERROR:error returned from database: audit_logs are append-only; TRUNCATE is forbidden at line 3913
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s
+

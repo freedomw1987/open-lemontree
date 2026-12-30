@@ -1,0 +1,34 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.56s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 5 tests
+
+thread 'm06a_new_low2_insert_order_rejects_bad_totals_and_payment' (10190024) panicked at crates/lt-api/tests/m00_us_005a.rs:1390:14:
+called `Result::unwrap_err()` on an `Ok` value: PgQueryResult { rows_affected: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06a_new_low2_insert_order_rejects_bad_totals_and_payment ... FAILED
+
+thread 'm06a_new_medium1_runtime_cannot_forge_completed_order_and_leaves_zero_residue' (10190027) panicked at crates/lt-api/tests/m00_us_005a.rs:1284:10:
+called `Result::unwrap_err()` on an `Ok` value: PgQueryResult { rows_affected: 1 }
+test m06a_new_medium1_runtime_cannot_forge_completed_order_and_leaves_zero_residue ... FAILED
+STRICT_COMPLETION_plain http=201 total="200.0000" journal="c39ad201-ede4-426c-b2e2-3e4404c7bf1a"
+STRICT_COMPLETION_discount http=201 total="180.0000" journal="8de8bd95-a0c6-42b4-98e7-df32f76934d8"
+
+thread 'm06a_new_low1_completion_checks_every_journal_and_fifo_invariant' (10190023) panicked at crates/lt-api/tests/m00_us_005a.rs:1219:10:
+called `Result::unwrap_err()` on an `Ok` value: PgQueryResult { rows_affected: 1 }
+test m06a_new_low1_completion_checks_every_journal_and_fifo_invariant ... FAILED
+STRICT_COMPLETION_tax_shipping http=201 total="197.8800" journal="92bc0373-b079-43b1-bea3-7ae0c5030d85"
+test m06a_new_medium1_plain_discount_tax_shipping_checkouts_still_pass ... ok
+test m06a_new_low3_body_prefilter_only_covers_three_body_routes ... ok
+
+failures:
+
+failures:
+    m06a_new_low1_completion_checks_every_journal_and_fifo_invariant
+    m06a_new_low2_insert_order_rejects_bad_totals_and_payment
+    m06a_new_medium1_runtime_cannot_forge_completed_order_and_leaves_zero_residue
+
+test result: FAILED. 2 passed; 3 failed; 0 ignored; 0 measured; 15 filtered out; finished in 1.84s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_005a`

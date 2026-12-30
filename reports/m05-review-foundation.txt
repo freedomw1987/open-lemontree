@@ -1,0 +1,72 @@
+   Compiling digest v0.11.3
+   Compiling rust_decimal v1.43.0
+   Compiling getrandom v0.2.17
+   Compiling tokio v1.55.0
+   Compiling rand v0.10.5
+   Compiling byteorder v1.5.1
+   Compiling crypto-common v0.1.7
+   Compiling jsonwebtoken v9.3.1
+   Compiling digest v0.10.7
+   Compiling sha2 v0.11.3
+   Compiling hmac v0.13.0
+   Compiling md-5 v0.11.0
+   Compiling ring v0.17.14
+   Compiling hkdf v0.13.0
+   Compiling blake2 v0.10.6
+   Compiling argon2 v0.5.3
+   Compiling sqlx-core v0.9.1
+   Compiling rustls-webpki v0.103.17
+   Compiling rustls v0.23.49
+   Compiling sqlx-postgres v0.9.1
+   Compiling tokio-stream v0.1.19
+   Compiling sqlx-macros-core v0.9.1
+   Compiling sqlx-macros v0.9.1
+   Compiling sqlx v0.9.1
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-core)
+   Compiling lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-foundation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.54s
+     Running unittests src/lib.rs (target/debug/deps/lt_foundation-0fce067e6cc3be32)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/auth.rs (target/debug/deps/auth-6694471b7639cb99)
+
+running 4 tests
+test m01_foundation_token_round_trips_and_rejects_tampering ... ok
+test m01_foundation_login_rejects_wrong_password_and_unknown_email ... ok
+test m01_foundation_initial_admin_can_login_with_issued_credentials ... ok
+test m01_foundation_password_hash_is_argon2id_and_salted ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
+
+     Running tests/config.rs (target/debug/deps/config-88199f7d093680c5)
+
+running 8 tests
+test m01_foundation_config_exit_code_is_distinct_from_panic ... ok
+test m01_foundation_config_missing_required_keys_are_named ... ok
+test m01_foundation_config_blank_value_counts_as_missing ... ok
+test m01_foundation_config_accepts_valid_env_and_applies_defaults ... ok
+test m01_foundation_config_rejects_malformed_optional_values ... ok
+test m01_foundation_config_applies_database_retry_default ... ok
+test m01_foundation_config_rejects_short_or_placeholder_jwt_secret ... ok
+test m01_foundation_config_rejects_wrong_database_url_scheme ... FAILED
+
+failures:
+
+---- m01_foundation_config_rejects_wrong_database_url_scheme stdout ----
+
+thread 'm01_foundation_config_rejects_wrong_database_url_scheme' (8870696) panicked at crates/lt-foundation/tests/config.rs:90:5:
+assertion `left == right` failed
+  left: ["DATABASE_URL", "LT_MIGRATE_DATABASE_URL"]
+ right: ["DATABASE_URL"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    m01_foundation_config_rejects_wrong_database_url_scheme
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p lt-foundation --test config`

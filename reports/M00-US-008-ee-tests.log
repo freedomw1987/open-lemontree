@@ -1,0 +1,37 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.76s
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-2f42c850b483efe1)
+
+running 5 tests
+test m08_ac1_valid_license_enables_ee_immediately_and_tamper_fails_closed ... ok
+test m08_ac2_five_sensitive_events_are_complete_filterable_exportable_and_immutable ... FAILED
+test m08_ac3_diagnostics_are_real_and_never_leak_config_secrets ... [2m2026-12-28T15:39:29.048952Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T15:39:29.091850Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T15:39:29.427950Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m6032f6a3-1cd5-42cb-ae2a-46bf6ca1b683 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0m0fb2372c-8934-48b0-af18-169f6f556b1d [3madmin_id[0m[2m=[0m81d05d64-c4d2-4c24-8c03-0bbf3ce98d49 [3mstore_id[0m[2m=[0ma66fd21c-9bb7-48f0-8489-60795a19ab89 [3mwarehouse_id[0m[2m=[0m92c4ac32-1313-4177-8668-25e0a746a590
+[2m2026-12-28T15:39:29.658011Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m0037f6a2-d2d2-4130-ba43-0bb28706fdfc [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m81d05d64-c4d2-4c24-8c03-0bbf3ce98d49 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T15:39:30.184932Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0md987a788-2bbc-4574-a932-d002efb4a25d [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m214b1d23-b095-44db-a1fa-acfdbc62d498 [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0mno-ops@lemon.test
+[2m2026-12-28T15:39:30.264990Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 81 other objects
+ok
+test m08_ac4_expired_license_degrades_to_ce_without_blocking_pos_refund_or_history ... [2m2026-12-28T15:39:30.533073Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-28T15:39:30.576363Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-28T15:39:30.903837Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mf5ac6ac4-1db7-44fa-a2c1-4528d968a46f [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0mb4840570-74e7-4012-ba87-f946190c1803 [3madmin_id[0m[2m=[0m32063003-4699-4ddd-8e0f-617bbb589e0b [3mstore_id[0m[2m=[0ma6b005e6-8e23-4cbe-ae01-036b43fa1c47 [3mwarehouse_id[0m[2m=[0m63746a0d-2c8e-4103-98f0-8bce449a02a4
+[2m2026-12-28T15:39:31.143103Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0m410583fa-1410-4d2c-92dc-d2a49ff84aa9 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m32063003-4699-4ddd-8e0f-617bbb589e0b [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0madmin@lemon.test
+[2m2026-12-28T15:39:31.326476Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m drop cascades to 81 other objects
+ok
+test m08_openapi_has_security_permissions_and_no_audit_mutation_contract ... ok
+
+failures:
+
+---- m08_ac2_five_sensitive_events_are_complete_filterable_exportable_and_immutable stdout ----
+
+thread 'm08_ac2_five_sensitive_events_are_complete_filterable_exportable_and_immutable' (11203697) panicked at crates/lt-api/tests/m00_us_008.rs:233:5:
+error returned from database: function min(uuid) does not exist at line 629
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    m08_ac2_five_sensitive_events_are_complete_filterable_exportable_and_immutable
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.12s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_008`

@@ -1,0 +1,74 @@
+
+> open-lemontree-web-admin@0.1.0 test
+> node --test src/*.test.ts
+
+TAP version 13
+# Subtest: M05 amount fields never silently coerce blank, zero, negative or excess scale
+ok 1 - M05 amount fields never silently coerce blank, zero, negative or excess scale
+  ---
+  duration_ms: 0.552833
+  type: 'test'
+  ...
+# Subtest: M05 accounting query keeps exact date and party filters with bounded pagination inputs
+ok 2 - M05 accounting query keeps exact date and party filters with bounded pagination inputs
+  ---
+  duration_ms: 0.470583
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL sends status=all for products, clients and schemas
+ok 3 - M03 catalog list URL sends status=all for products, clients and schemas
+  ---
+  duration_ms: 0.499
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL keeps active-by-default when status is omitted
+ok 4 - M03 catalog list URL keeps active-by-default when status is omitted
+  ---
+  duration_ms: 0.062417
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL sends status=all for every namespace
+ok 5 - M02 identity list URL sends status=all for every namespace
+  ---
+  duration_ms: 0.147459
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL omits status when it is not provided
+ok 6 - M02 identity list URL omits status when it is not provided
+  ---
+  duration_ms: 0.08575
+  type: 'test'
+  ...
+# Subtest: M04 inventory overview query preserves filters and exact pagination
+ok 7 - M04 inventory overview query preserves filters and exact pagination
+  ---
+  duration_ms: 0.389917
+  type: 'test'
+  ...
+# Subtest: M04 product ledger and layers use their distinct paginated routes
+ok 8 - M04 product ledger and layers use their distinct paginated routes
+  ---
+  duration_ms: 0.065333
+  type: 'test'
+  ...
+# Subtest: M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+ok 9 - M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+  ---
+  duration_ms: 2.107708
+  type: 'test'
+  ...
+# Subtest: M04 M-09 explicit stock-take cost remains independent and precise
+ok 10 - M04 M-09 explicit stock-take cost remains independent and precise
+  ---
+  duration_ms: 0.180417
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.744166

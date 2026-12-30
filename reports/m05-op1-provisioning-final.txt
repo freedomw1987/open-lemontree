@@ -1,0 +1,9 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-03bf03020075c804)
+
+running 1 test
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.86s
+

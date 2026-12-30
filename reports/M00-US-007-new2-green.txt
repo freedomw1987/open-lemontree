@@ -1,0 +1,12 @@
+   Compiling lt-plugins v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-plugins)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-007-plugins/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.14s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+M07_NEW2 fresh_database=lt_m07_fresh_a14921bf2a354ce890272c27facd3310 schema=lt_fresh_a preexisting_elsewhere=false extension_schema=public
+M07_NEW2 fresh_database=lt_m07_fresh_a14921bf2a354ce890272c27facd3310 schema=lt_fresh_b preexisting_elsewhere=true extension_schema=public
+test m07_fix_new2_fresh_database_and_other_schema_extension_are_supported ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 1.27s
+

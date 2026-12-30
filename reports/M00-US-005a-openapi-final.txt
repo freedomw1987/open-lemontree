@@ -1,0 +1,22 @@
+wrote /tmp/m06a-openapi.json
+validating openapi/openapi.json...
+openapi/openapi.json: validated in 55ms
+
+Woohoo! Your API description is valid. 🎉
+
+OPENAPI POST /api/v1/pos/checkout operationId=checkout security=[{'bearerAuth': []}] x-permission=pos:create responses=201,400,401,403,409,422
+OPENAPI GET /api/v1/pos/day-close operationId=day_close security=[{'bearerAuth': []}] x-permission=pos:day_close responses=200,400,401,403
+OPENAPI GET /api/v1/pos/day-close/receipt operationId=day_close_receipt security=[{'bearerAuth': []}] x-permission=pos:day_close responses=200,400,401,403
+OPENAPI GET /api/v1/pos/orders operationId=list_orders security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403
+OPENAPI POST /api/v1/pos/orders operationId=create_order security=[{'bearerAuth': []}] x-permission=pos:create responses=201,401,403,409,422
+OPENAPI GET /api/v1/pos/orders/{id} operationId=get_order security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403,404
+OPENAPI POST /api/v1/pos/orders/{id}/cancel operationId=cancel_order security=[{'bearerAuth': []}] x-permission=pos:create responses=200,400,401,403,404,409
+OPENAPI POST /api/v1/pos/orders/{id}/checkout operationId=complete_order security=[{'bearerAuth': []}] x-permission=pos:create responses=201,400,401,403,404,409,422
+OPENAPI GET /api/v1/pos/orders/{id}/receipt operationId=receipt security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403,404
+OPENAPI POST /api/v1/pos/orders/{id}/returns operationId=refund security=[{'bearerAuth': []}] x-permission=pos:refund responses=201,400,401,403,404,409,422
+OPENAPI GET /api/v1/pos/products operationId=list_pos_products security=[{'bearerAuth': []}] x-permission=pos:read responses=200,400,401,403
+SCHEMA CheckoutLineInput required=['product_id', 'quantity', 'unit_price'] money={'discount_amount': {'type': ['string', 'null']}, 'quantity': {'type': 'string'}, 'unit_price': {'type': 'string'}}
+SCHEMA DiscountInput required=['kind', 'value'] money={'value': {'type': 'string'}}
+SCHEMA CheckoutRequest required=['store_id', 'warehouse_id', 'currency', 'lines', 'payment'] money={'shipping_total': {'type': ['string', 'null']}}
+SCHEMA SalesOrder required=['id', 'organization_id', 'order_no', 'store_id', 'warehouse_id', 'status', 'currency', 'subtotal', 'discount_total', 'tax_total', 'shipping_total', 'total', 'paid_total', 'refunded_total', 'cashier_id', 'idempotency_key', 'occurred_at', 'lines', 'payment'] money={'discount_total': {'type': 'string'}, 'shipping_total': {'type': 'string'}, 'subtotal': {'type': 'string'}, 'tax_total': {'type': 'string'}, 'total': {'type': 'string'}}
+SCHEMA DayClose required=['date', 'store_id', 'gross_sales', 'discount_total', 'refund_total', 'net_income', 'cogs_total', 'gross_profit', 'sale_count', 'return_count', 'payments'] money={'cogs_total': {'type': 'string'}, 'discount_total': {'type': 'string'}, 'gross_profit': {'type': 'string'}, 'gross_sales': {'type': 'string'}, 'net_income': {'type': 'string'}}

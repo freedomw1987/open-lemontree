@@ -1,0 +1,34 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 5 tests
+INVARIANT_03_unbalanced ERROR: error returned from database: POS completion journal is not balanced at line 3913
+INVARIANT_04_funding ERROR: error returned from database: POS completion funding debit does not equal order total at line 3913
+RUNTIME_FORGE_NULL ERROR: error returned from database: POS completion requires non-null journal_entry_id at line 3913
+RUNTIME_FORGE_UNKNOWN ERROR: error returned from database: POS completion journal must belong to order and organization at line 3913
+RUNTIME_INSERT_MISMATCH ERROR: error returned from database: POS order subtotal does not equal line gross totals at line 3913
+RUNTIME_FORGE_RESIDUE orders=0 je_count=0 ledger_count=0
+INVARIANT_05_gross ERROR: error returned from database: POS completion 4001 gross revenue does not equal net plus discount at line 3913
+INVARIANT_06_cogs ERROR: error returned from database: POS completion COGS does not match order lines at line 3913
+STRICT_COMPLETION_plain http=201 total="200.0000" journal="103b6646-04c6-4e30-83d2-f2ec28eda464"
+INVARIANT_08_aggregate ERROR: error returned from database: POS completion aggregate debit does not match order totals at line 3913
+RUNTIME_INSERT_total ERROR: error returned from database: POS order total does not equal discounted lines plus tax and shipping at line 3913
+RUNTIME_INSERT_payment ERROR: error returned from database: POS payment amount must equal order total at line 3913
+INVARIANT_09_fifo ERROR: error returned from database: POS completion FIFO ledger does not match order lines at line 3913
+STRICT_COMPLETION_discount http=201 total="180.0000" journal="c6fafe5a-689a-46eb-8637-6bf7efeada10"
+test m06a_new_medium1_runtime_cannot_forge_completed_order_and_leaves_zero_residue ... ok
+INVARIANT_07_discount ERROR: error returned from database: POS completion 4002 discount does not equal order discount at line 3913
+STRICT_COMPLETION_tax_shipping http=201 total="197.8800" journal="32e3991a-833d-4d63-95cb-366080525230"
+INVARIANT_TAX ERROR: error returned from database: POS completion 2002 tax credit does not match order tax at line 3913
+INVARIANT_SHIPPING ERROR: error returned from database: POS completion 4003 shipping credit does not match order shipping at line 3913
+test m06a_new_low2_insert_order_rejects_bad_totals_and_payment ... ok
+test m06a_new_medium1_plain_discount_tax_shipping_checkouts_still_pass ... ok
+INVARIANT_CROSS_LINK ERROR: error returned from database: POS completion journal must belong to order and organization at line 3913
+test m06a_new_low1_completion_checks_every_journal_and_fifo_invariant ... ok
+test m06a_new_low3_body_prefilter_only_covers_three_body_routes ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 1.73s
+
+    Checking lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-pos)
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.34s

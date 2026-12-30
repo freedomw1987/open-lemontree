@@ -1,0 +1,61 @@
+src/lib.rs	0	0
+tests/domain.rs	3	0
+src/lib.rs	0	0
+src/bin/gen_openapi.rs	0	0
+src/bin/server.rs	0	0
+tests/api.rs	5	0
+tests/d2_least_privilege.rs	1	0
+tests/error_envelope.rs	3	0
+tests/m00_us_001.rs	8	0
+tests/m00_us_002.rs	9	0
+tests/m00_us_003.rs	12	0
+tests/m00_us_004.rs	18	0
+tests/m00_us_005a.rs	20	0
+tests/m00_us_005a_review.rs	18	0
+tests/m00_us_006.rs	18	0
+tests/m00_us_006_review_fixes.rs	1	0
+tests/m00_us_007.rs	18	0
+tests/m00_us_007_dispatcher_startup.rs	1	0
+tests/m00_us_008.rs	0	0
+tests/m00_us_008_ce.rs	1	0
+tests/m00_us_008_hardening.rs	6	0
+tests/m00_us_010.rs	14	0
+tests/m00_us_010_provisioning.rs	2	0
+tests/m00_us_010_review_fixes.rs	10	0
+tests/m00_us_010_shell_provisioning.rs	1	0
+tests/m00_us_011.rs	8	0
+tests/m00_us_011_review_fixes.rs	4	0
+tests/role_guard.rs	0	0
+tests/server_startup.rs	3	0
+src/lib.rs	0	0
+tests/csv_io.rs	3	0
+src/lib.rs	0	0
+tests/core.rs	6	0
+src/lib.rs	0	0
+tests/enterprise.rs	3	0
+tests/license_ee.rs	0	0
+src/lib.rs	0	0
+tests/events.rs	4	0
+src/lib.rs	2	0
+tests/auth.rs	4	0
+tests/config.rs	8	0
+tests/setup.rs	8	0
+src/lib.rs	0	0
+src/lib.rs	2	0
+src/lib.rs	0	0
+tests/m07_unit.rs	4	0
+src/lib.rs	3	0
+src/lib.rs	2	0
+doc-tests lt_accounting	0	0
+doc-tests lt_api	0	0
+doc-tests lt_catalog	0	0
+doc-tests lt_core	0	0
+doc-tests lt_enterprise	0	0
+doc-tests lt_events	0	0
+doc-tests lt_foundation	0	0
+doc-tests lt_identity	0	0
+doc-tests lt_inventory	0	0
+doc-tests lt_plugins	0	0
+doc-tests lt_pos	0	0
+doc-tests lt_purchasing	0	0
+TOTAL_BINARIES=60 TOTAL_PASSED=233 TOTAL_FAILED=0

@@ -1,0 +1,9 @@
+REVOKE
+REVOKE
+REVOKE ROLE
+DROP ROLE
+ rolname | rolcanlogin | rolsuper 
+---------+-------------+----------
+ lt_app  | f           | f
+(1 row)
+

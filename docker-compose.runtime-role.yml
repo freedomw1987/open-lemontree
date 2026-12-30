@@ -1,0 +1,10 @@
+# 明確 opt-in 的 least-privilege runtime 模式。
+# 用法見 docker/RUNTIME_ROLE.md；舊 volume 請先跑 scripts/provision-runtime-role.sh。
+services:
+  postgres:
+    environment:
+      LT_APP_DB_PASSWORD: ${LT_APP_DB_PASSWORD:?啟用 runtime-role override 前必須設定 LT_APP_DB_PASSWORD}
+  api:
+    environment:
+      DATABASE_URL: postgres://lt_app:${LT_APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB:-lemon}
+      LT_MIGRATE_DATABASE_URL: postgres://${POSTGRES_USER:-lemon}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-lemon}

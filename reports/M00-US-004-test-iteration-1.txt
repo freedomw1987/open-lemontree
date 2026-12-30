@@ -1,0 +1,129 @@
+warning: unused import: `uuid::Uuid`
+  --> crates/lt-api/src/routes/catalog.rs:13:5
+   |
+13 | use uuid::Uuid;
+   |     ^^^^^^^^^^
+   |
+   = note: `-W unused-imports` implied by `-W unused`
+   = help: to override `-W unused` add `#[allow(unused_imports)]`
+
+warning: `lt-api` (lib) generated 1 warning (run `cargo fix --lib -p lt-api` to apply 1 suggestion)
+warning: unused import: `BTreeMap`
+ --> crates/lt-api/tests/m00_us_004.rs:5:24
+  |
+5 | use std::collections::{BTreeMap, BTreeSet};
+  |                        ^^^^^^^^
+  |
+  = note: `-W unused-imports` implied by `-W unused`
+  = help: to override `-W unused` add `#[allow(unused_imports)]`
+
+warning: field `organization_id` is never read
+  --> crates/lt-api/tests/m00_us_004.rs:53:5
+   |
+50 | struct Fixture {
+   |        ------- field in this struct
+...
+53 |     organization_id: Uuid,
+   |     ^^^^^^^^^^^^^^^
+   |
+   = note: `-W dead-code` implied by `-W unused`
+   = help: to override `-W unused` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+warning: function `create_product` is never used
+   --> crates/lt-api/tests/m00_us_004.rs:105:10
+    |
+105 | async fn create_product(db: &common::TestDb, fixture: &Fixture, sku: &str) -> Uuid {
+    |          ^^^^^^^^^^^^^^
+
+warning: `lt-api` (test "m00_us_004") generated 3 warnings (run `cargo fix --test "m00_us_004" -p lt-api` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-fb27e2ccc4dd6013)
+
+running 11 tests
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... FAILED
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... FAILED
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... FAILED
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... FAILED
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... FAILED
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... FAILED
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... FAILED
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... FAILED
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... FAILED
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... FAILED
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... FAILED
+
+failures:
+
+---- m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency stdout ----
+
+thread 'm04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency' (8458015) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent stdout ----
+
+thread 'm04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent' (8458014) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert stdout ----
+
+thread 'm04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert' (8458013) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_ac1_ledger_drives_receipt_issue_and_database_immutability stdout ----
+
+thread 'm04_ac1_ledger_drives_receipt_issue_and_database_immutability' (8458012) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation stdout ----
+
+thread 'm04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation' (8458018) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_dod_60_concurrent_issues_never_oversell_or_deadlock stdout ----
+
+thread 'm04_dod_60_concurrent_issues_never_oversell_or_deadlock' (8458019) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions stdout ----
+
+thread 'm04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions' (8458043) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_openapi_inventory_operations_have_security_permissions_and_error_contracts stdout ----
+
+thread 'm04_openapi_inventory_operations_have_security_permissions_and_error_contracts' (8458044) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_dod_permission_scope_exact_overview_and_ledger_pagination stdout ----
+
+thread 'm04_dod_permission_scope_exact_overview_and_ledger_pagination' (8458028) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers stdout ----
+
+thread 'm04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers' (8458029) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+---- m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions stdout ----
+
+thread 'm04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions' (8458037) panicked at crates/lt-api/src/routes/mod.rs:62:17:
+Overlapping method route. Cannot add two method routes that both handle `GET`
+
+
+failures:
+    m04_ac1_ledger_drives_receipt_issue_and_database_immutability
+    m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert
+    m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent
+    m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency
+    m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation
+    m04_dod_60_concurrent_issues_never_oversell_or_deadlock
+    m04_dod_permission_scope_exact_overview_and_ledger_pagination
+    m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers
+    m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions
+    m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions
+    m04_openapi_inventory_operations_have_security_permissions_and_error_contracts
+
+test result: FAILED. 0 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_004`

@@ -1,0 +1,105 @@
+name: open-lemontree
+services:
+  api:
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://lt_app:probe-runtime@postgres:5432/lemon
+      LT_BIND_ADDR: 0.0.0.0:8080
+      LT_JWT_SECRET: 0123456789abcdef0123456789abcdef
+      LT_LOG_FORMAT: json
+      LT_MIGRATE_DATABASE_URL: postgres://lemon:probe-only@postgres:5432/lemon
+      RUST_LOG: info
+    image: open-lemontree/api:local
+    networks:
+      default: null
+    build:
+      context: /Users/apple/orca/workspaces/open-lemontree/us-010-accounting
+      dockerfile: docker/api.Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD
+        - curl
+        - -fsS
+        - http://127.0.0.1:8080/health
+      timeout: 3s
+      interval: 5s
+      retries: 24
+      start_period: 5s
+    ports:
+      - mode: ingress
+        target: 8080
+        published: "8080"
+        protocol: tcp
+  postgres:
+    restart: unless-stopped
+    environment:
+      LT_APP_DB_PASSWORD: probe-runtime
+      POSTGRES_DB: lemon
+      POSTGRES_PASSWORD: probe-only
+      POSTGRES_USER: lemon
+    image: postgres:16-alpine
+    networks:
+      default: null
+    volumes:
+      - type: volume
+        source: postgres-data
+        target: /var/lib/postgresql/data
+        volume: {}
+      - type: bind
+        source: /Users/apple/orca/workspaces/open-lemontree/us-010-accounting/docker/initdb
+        target: /docker-entrypoint-initdb.d
+        read_only: true
+        bind: {}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U lemon -d lemon
+      timeout: 3s
+      interval: 5s
+      retries: 20
+      start_period: 10s
+    ports:
+      - mode: ingress
+        host_ip: 127.0.0.1
+        target: 5432
+        published: "5433"
+        protocol: tcp
+  web:
+    restart: unless-stopped
+    image: open-lemontree/web:local
+    networks:
+      default: null
+    build:
+      context: /Users/apple/orca/workspaces/open-lemontree/us-010-accounting/web-admin
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+        required: true
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - -O
+        - /dev/null
+        - http://127.0.0.1/health
+      timeout: 3s
+      interval: 5s
+      retries: 12
+      start_period: 5s
+    ports:
+      - mode: ingress
+        target: 80
+        published: "8081"
+        protocol: tcp
+networks:
+  default:
+    name: open-lemontree_default
+volumes:
+  postgres-data:
+    name: open-lemontree_postgres-data

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — M00-US-007</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; color: #1f2937; max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; color: #111827; border-left: 4px solid #2563eb; padding-left: 10px; }
+    h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e40af; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .ac-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    .dod-list { list-style: none; padding-left: 4px; }
+    .dod-list li::before { content: "☐ "; font-weight: bold; }
+    @media print {
+      body { max-width: 100%; margin: 0; padding: 0; font-size: 11pt; color: #000; }
+      .ac-card { border: 1px solid #999; page-break-inside: avoid; }
+      code { background: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acceptance Criteria — M00-US-007</h1>
+
+  <h2>Given-When-Then</h2>
+  <div class="ac-card">
+    <h3>AC-1：註冊外部插件與 Webhook 事件訂閱</h3>
+    <ul>
+      <li><strong>Given</strong> 企業管理員具 <code>plugin:manage</code> 權限</li>
+      <li><strong>When</strong> 註冊一個外部插件（設定目標 Endpoint URL、訂閱事件如 <code>order.completed</code>／<code>product.updated</code>、取得專屬 API Key 與 HMAC Signing Secret）</li>
+      <li><strong>Then</strong> 當核心產生對應事件時，系統非同步派送含版本號、事件 ID 與 HMAC-SHA256 簽名標頭的 JSON Payload 至該插件端點</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-2：Webhook 失敗重試與死信記錄（Dead Letter）</h3>
+    <ul>
+      <li><strong>Given</strong> 外部插件端點暫時離線或回傳 HTTP 500</li>
+      <li><strong>When</strong> 核心派送 Webhook 事件</li>
+      <li><strong>Then</strong> 系統不阻塞主業務交易（如 POS 結帳仍立即成功），並按指數退避重試（例如 3 次以上）；耗盡後進入失敗紀錄清單供管理員檢視與手動重送</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-3：Plugin API 與自定義欄位串接</h3>
+    <ul>
+      <li><strong>Given</strong> 外部插件使用獲授權的 Scoped API Token</li>
+      <li><strong>When</strong> 插件呼叫標準版本化 REST API（<code>/api/v1/...</code>）讀寫商品／客戶的自定義欄位或查詢訂單</li>
+      <li><strong>Then</strong> 權限範圍內的請求成功執行；超出該插件授權 Scope 的請求回傳 HTTP 403</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-4：以 1 個參考行業示範插件驗證「零修改核心」擴展</h3>
+    <ul>
+      <li><strong>Given</strong> 未對 Open LemonTree Rust 核心做任何程式碼改動</li>
+      <li><strong>When</strong> 啟用官方隨附的參考行業示範插件（例如「珠寶 GIA 證書檢核／或診所過敏提醒」獨立服務）並執行對應業務流程</li>
+      <li><strong>Then</strong> 示範插件可透過自定義欄位、Plugin API 與 Webhook 完成完整行業擴展邏輯並留下可驗證執行記錄</li>
+    </ul>
+  </div>
+
+  <h2>Definition of Done (DoD)</h2>
+  <ul class="dod-list">
+    <li>定義並版本化核心領域事件 Schema（<code>v1</code>），所有 Webhook 請求附帶 HMAC-SHA256 簽名與時間戳防重放</li>
+    <li>實作非同步事件派送佇列、指數退避重試、投遞日誌與手動重送端點</li>
+    <li>Plugin API Token 支援細粒度 Scope 與撤銷機制，具安全整合測試</li>
+    <li>隨倉庫附帶 1 個可實際運行的外部參考示範插件與 Docker 範例，並通過 E2E 整合測試</li>
+    <li>產出插件開發快速指南，驗證非 Rust 開發者（如 Node.js／Python）可按文件跑通示範插件</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,86 @@
+=== MEDIUM 1/2 red ===
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.69s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 1 test
+
+thread 'm06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields' (9520800) panicked at crates/lt-api/tests/m00_us_006.rs:447:5:
+assertion `left == right` failed: optional empty CSV cells 必須可整批重新匯入：{"dataset":"products","errors":[{"code":"custom_field","field":"custom_fields.active_flag","message":"只允許 true 或 false","row_number":2},{"code":"custom_field","field":"custom_fields.weight","message":"必須是合法數值","row_number":2}],"importable_rows":1,"total_rows":2,"transaction_mode":"atomic"}
+  left: 422
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields ... FAILED
+
+failures:
+
+failures:
+    m06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 1.76s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_006`
+MEDIUM_RED_EXIT=101
+=== LOW 1/2 red ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 1 test
+
+thread 'm06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards' (9520860) panicked at crates/lt-api/tests/m00_us_006.rs:798:5:
+assertion `left == right` failed
+  left: 400
+ right: 401
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards ... FAILED
+
+failures:
+
+failures:
+    m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.75s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_006`
+LOW12_RED_EXIT=101
+=== LOW 3/6 OpenAPI red ===
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 1 test
+
+thread 'm06_openapi_import_export_contract_is_reachable_and_bounded' (9520889) panicked at crates/lt-api/tests/m00_us_006.rs:989:21:
+/api/v1/import-export/{dataset}/dry-run 缺 422
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06_openapi_import_export_contract_is_reachable_and_bounded ... FAILED
+
+failures:
+
+failures:
+    m06_openapi_import_export_contract_is_reachable_and_bounded
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_006`
+OPENAPI_RED_EXIT=101
+=== LOW 7 red ===
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.80s
+     Running tests/m00_us_006_review_fixes.rs (target/debug/deps/m00_us_006_review_fixes-88f3c6b0cb39c842)
+
+running 1 test
+
+thread 'm06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write' (9521126) panicked at crates/lt-api/tests/m00_us_006_review_fixes.rs:84:6:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "42601", message: "cannot insert multiple commands into a prepared statement", detail: None, hint: None, position: None, where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("postgres.c"), line: Some(1478), routine: Some("exec_parse_message") })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write ... FAILED
+
+failures:
+
+failures:
+    m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_006_review_fixes`
+LOW7_RED_EXIT=101

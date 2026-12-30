@@ -1,0 +1,5 @@
+                     rolname                     | rolcanlogin | owned_tables | owned_schemas | shared_dependencies 
+-------------------------------------------------+-------------+--------------+---------------+---------------------
+ lt_runtime_op1_b6a93b16d07441839f62a3c245a47867 | f           |            0 |             0 |                  43
+(1 row)
+

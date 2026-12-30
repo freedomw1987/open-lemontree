@@ -1,0 +1,31 @@
+CREATE SCHEMA
+{"status":"ok","version":"0.1.0","database":{"status":"ok","latency_ms":0,"applied_migrations":1}}SHIPPING_RETRY_TRIGGER product_id=0a62c6f2-750b-4f2d-9562-e9e778a3f22a plugin_id=8f205e41-1e27-490b-b66e-62a4b73f4b9a started_at=2026-12-28T19:17:01.3NZ
+ATTEMPT_1 observed_at=2026-12-28T19:17:01.3NZ db=pending|1|690dc694-e82d-4a4a-8a98-fa11d8fff32a|2026-12-28 19:17:02.182787+00
+ATTEMPT_2 observed_at=2026-12-28T19:17:02.3NZ db=pending|2|690dc694-e82d-4a4a-8a98-fa11d8fff32a|2026-12-28 19:17:04.218694+00
+ATTEMPT_3 observed_at=2026-12-28T19:17:04.3NZ db=pending|3|690dc694-e82d-4a4a-8a98-fa11d8fff32a|2026-12-28 19:17:08.264204+00
+ATTEMPT_4 observed_at=2026-12-28T19:17:08.3NZ db=dead_letter|4|690dc694-e82d-4a4a-8a98-fa11d8fff32a|2026-12-28 19:22:08.281932+00
+
+RECEIVER_REAL_TIMESTAMPS_BEFORE_RESEND
+{"attempt":1,"received_at":"2026-12-28T19:17:01.182Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+{"attempt":2,"received_at":"2026-12-28T19:17:02.217Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+{"attempt":3,"received_at":"2026-12-28T19:17:04.263Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+{"attempt":4,"received_at":"2026-12-28T19:17:08.285Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+ACTUAL_INTERVAL_1_TO_2_MS=1035
+ACTUAL_INTERVAL_2_TO_3_MS=2046
+ACTUAL_INTERVAL_3_TO_4_MS=4022
+
+MANUAL_RESEND delivery_id=a02a2755-8115-465f-958a-e7180875874a original_event_id=690dc694-e82d-4a4a-8a98-fa11d8fff32a
+RESEND_RESPONSE={"id":"a02a2755-8115-465f-958a-e7180875874a","plugin_id":"8f205e41-1e27-490b-b66e-62a4b73f4b9a","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","event_type":"product.updated","payload":{"actor_id":"e1a49fca-513e-4207-b886-5d6a7c737332","id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","occurred_at":"2026-12-28T19:17:01.130Z","organization_id":"0d0eef63-2dc0-45f5-a911-c821a47c650d","payload":{"barcode":"RETRY-E2E-1-BAR","created_at":"2026-12-28T19:17:01.033285Z","currency":"HKD","custom_field_displays":[],"custom_fields":{},"deactivated_at":null,"id":"0a62c6f2-750b-4f2d-9562-e9e778a3f22a","is_active":true,"name":"Retry E2E Updated","organization_id":"0d0eef63-2dc0-45f5-a911-c821a47c650d","pos_custom_field_displays":[],"price":"100.0000","sku":"RETRY-E2E-1","unit":"件","updated_at":"2026-12-28T19:17:01.128055Z"},"store_id":null,"type":"product.updated","version":"v1"},"attempt_count":0,"next_attempt_at":"2026-12-28T19:17:08.474668Z","status":"pending","last_status_code":null,"last_error":null,"signature":"sha256=3903f3084451333f85fecf90b6e78efdcb10f9384e28b22e3dfa387aae6fcd14","resend_count":1,"last_resent_at":"2026-12-28T19:17:08.474668Z","created_at":"2026-12-28T19:17:01.170193Z","updated_at":"2026-12-28T19:17:08.474668Z"}
+FINAL_DELIVERY=delivered|690dc694-e82d-4a4a-8a98-fa11d8fff32a|1|5
+
+RECEIVER_REAL_TIMESTAMPS_AFTER_RESEND
+{"attempt":1,"received_at":"2026-12-28T19:17:01.182Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+{"attempt":2,"received_at":"2026-12-28T19:17:02.217Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+{"attempt":3,"received_at":"2026-12-28T19:17:04.263Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+{"attempt":4,"received_at":"2026-12-28T19:17:08.285Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":500}
+{"attempt":5,"received_at":"2026-12-28T19:17:08.504Z","event_id":"690dc694-e82d-4a4a-8a98-fa11d8fff32a","http_status":200}
+RETRY_E2E_PASS attempts=4 dead_letter=true manual_resend=delivered event_preserved=690dc694-e82d-4a4a-8a98-fa11d8fff32a total_http_attempts=5
+
+SERVER_DISPATCHER_LOGS
+[2m2026-12-28T19:17:00.339706Z[0m [32m INFO[0m [2mlt_api::dispatcher[0m[2m:[0m webhook dispatcher started with migration pool [3mpoll_interval_ms[0m[2m=[0m50
+[2m2026-12-28T19:17:08.577918Z[0m [32m INFO[0m [2mlt_plugins::dispatcher[0m[2m:[0m webhook dispatcher stopped

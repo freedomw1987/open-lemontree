@@ -1,0 +1,60 @@
+2026-12-29T15:07:37.093Z PREFLIGHT_PASS chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome postgres_container=open-lemontree-postgres-1 api_port=18130 web_port=18131
+2026-12-29T15:07:37.218Z DB_CREATE name=lemon_e2e_51196_9d523e59823b live_db_used=false
+2026-12-29T15:07:37.221Z PROCESS_START lt-server pid=51228 log=/tmp/open-lemontree-e2e-golden/lt-server-51196-9d523e59823b.log
+2026-12-29T15:07:38.670Z PROCESS_READY lt-server url=http://127.0.0.1:18130/health
+2026-12-29T15:07:38.707Z DB_ASSERT migrations {"foundation":1,"identity":1,"catalog":1,"inventory":6,"accounting":7,"pos":8,"purchasing":2,"plugins":1,"enterprise":5}
+2026-12-29T15:07:38.708Z PROCESS_START pos-vite pid=51243 log=/tmp/open-lemontree-e2e-golden/pos-vite-51196-9d523e59823b.log
+2026-12-29T15:07:39.124Z PROCESS_READY pos-vite url=http://127.0.0.1:18131
+2026-12-29T15:07:39.127Z MOCK_WEBHOOK_READY http://127.0.0.1:18132/events
+2026-12-29T15:07:39.391Z HTTP_ASSERT POST /api/v1/setup status=201
+2026-12-29T15:07:39.671Z HTTP_ASSERT POST /api/v1/auth/login status=200
+2026-12-29T15:07:39.680Z HTTP_ASSERT GET /api/v1/auth/me status=200
+2026-12-29T15:07:39.680Z STEP1_PASS login user=e2e-admin@lemon.test role=Super Admin
+2026-12-29T15:07:39.693Z HTTP_ASSERT POST /api/v1/catalog/products status=201
+2026-12-29T15:07:39.728Z DB_ASSERT catalog_product {"id":"6f320362-c048-43be-9575-a920ea2525f3","sku":"E2E-SKU-51196-9d523e59823b","barcode":"4898556859680","name":"E2E 金路商品","price":"25.0000"}
+2026-12-29T15:07:39.763Z DB_ASSERT catalog_audit {"action":"catalog.product.created","entity_id":"6f320362-c048-43be-9575-a920ea2525f3"}
+2026-12-29T15:07:39.763Z STEP2_PASS product_id=6f320362-c048-43be-9575-a920ea2525f3 audit=catalog.product.created
+2026-12-29T15:07:39.788Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T15:07:39.806Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T15:07:39.844Z DB_ASSERT inventory_receipts {"balance":"6.0000","ledger":[{"quantity":"2.0000","unit_cost":"10.0000"},{"quantity":"4.0000","unit_cost":"20.0000"}],"layers":[{"original_qty":"2.0000","remaining_qty":"2.0000","unit_cost":"10.0000"},{"original_qty":"4.0000","remaining_qty":"4.0000","unit_cost":"20.0000"}],"audit_count":2}
+2026-12-29T15:07:39.844Z STEP3_PASS balance=6.0000 fifo_layers=2 audit_count=2
+2026-12-29T15:07:39.854Z HTTP_ASSERT POST /api/v1/plugins status=201
+2026-12-29T15:07:39.864Z HTTP_ASSERT GET /api/v1/accounting/accounts?page=1&per_page=100 status=200
+2026-12-29T15:07:41.473Z HTTP_ASSERT browser POST /api/v1/pos/checkout status=201 order_id=42116de3-ec09-4a8d-85d4-6a9baf065c93 order_no=SO-42116DE3EC09
+2026-12-29T15:07:41.518Z DB_ASSERT pos_sale {"status":"completed","balance":"3.0000","sale_ledger":{"quantity":"-3.0000","unit_cost":"13.3333","reference_id":"42116de3-ec09-4a8d-85d4-6a9baf065c93"},"remaining_layers":[{"remaining_qty":"0.0000","unit_cost":"10.0000"},{"remaining_qty":"3.0000","unit_cost":"20.0000"}],"journal":[{"code":"1001","debit":"75.0000","credit":"0"},{"code":"1201","debit":"0","credit":"40.0000"},{"code":"4001","debit":"0","credit":"75.0000"},{"code":"5101","debit":"40.0000","credit":"0"}],"audit":{"action":"pos.checkout.completed","entity_id":"42116de3-ec09-4a8d-85d4-6a9baf065c93"}}
+2026-12-29T15:07:41.518Z STEP4_PASS order=SO-42116DE3EC09 total=75 COGS=40 stock=3 journal=balanced audit=pos.checkout.completed
+2026-12-29T15:07:42.222Z STEP5_PASS timezone=Asia/Hong_Kong from=2026-12-28T16:00:00.000Z to=2026-12-29T15:59:59.999Z totals_equal_details=true
+2026-12-29T15:07:42.357Z PDF_ASSERT {"file":"/tmp/open-lemontree-e2e-golden/receipt-51196-9d523e59823b.pdf","pages":1,"bytes":117202,"width_pt":227.03999,"expected_width_pt":226.7716535433071,"contains_order":true,"media_boxes":[{"width":227.03999,"height":906.95996}]}
+2026-12-29T15:07:42.357Z STEP6_PASS receipt_pages=1 paper=80mm width_pt=227.03999
+2026-12-29T15:08:02.367Z E2E_FAIL Error: E2E_FATAL: signed order.completed webhook timed out after 20000ms
+    at fail (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:51:32)
+    at waitFor (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:136:3)
+    at async main (file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:539:20)
+    at async file:///Users/apple/orca/workspaces/open-lemontree/e2e-golden/e2e/run.mjs:601:3
+2026-12-29T15:08:02.369Z PROCESS_DIAGNOSTIC lt-server
+[2m2026-12-29T15:07:38.130979Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mtrue
+[2m2026-12-29T15:07:38.239312Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "fifo_cost_layers_remaining_qty_check" of relation "fifo_cost_layers" does not exist, skipping
+[2m2026-12-29T15:07:38.279665Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "accounts_requires_party_type_check" of relation "accounts" does not exist, skipping
+[2m2026-12-29T15:07:38.286479Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "journal_lines_entry" already exists, skipping
+[2m2026-12-29T15:07:38.286912Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "journal_lines_entry" already exists, skipping
+[2m2026-12-29T15:07:38.329271Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m relation "sales_returns_day_close" already exists, skipping
+[2m2026-12-29T15:07:38.375208Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m constraint "purchase_return_lines_line_cost_check" of relation "purchase_return_lines" does not exist, skipping
+[2m2026-12-29T15:07:38.419117Z[0m [32m INFO[0m [2msqlx::postgres::notice[0m[2m:[0m extension "pgcrypto" already exists, skipping
+[2m2026-12-29T15:07:38.453202Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m 資料庫連線成功 [3mattempt[0m[2m=[0m1 [3mmigrate[0m[2m=[0mfalse
+[2m2026-12-29T15:07:38.477401Z[0m [32m INFO[0m [2mlt_server[0m[2m:[0m Open LemonTree API 已就緒（/health） [3maddr[0m[2m=[0m127.0.0.1:18130 [3mjwt_ttl_seconds[0m[2m=[0m86400
+[2m2026-12-29T15:07:39.390523Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mbb1b4f9c-da75-42f5-aeb1-4eca1ceb9b60 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/setup[1m}[0m[2m:[0m [2mlt_api::routes::setup[0m[2m:[0m 系統初始化完成，初始化端點已鎖定 [3morganization_id[0m[2m=[0mc6d6051c-3fd2-4042-b8a9-c804e93c1450 [3madmin_id[0m[2m=[0m9ea51543-73eb-4e19-a5bd-329ab7eb91cf [3mstore_id[0m[2m=[0m4f77d8e0-ae9c-4d23-8d19-2bc6c4a18177 [3mwarehouse_id[0m[2m=[0m535ab4b3-a72d-4d5d-8996-da9e75841cd5
+[2m2026-12-29T15:07:39.666372Z[0m [32m INFO[0m [1mhttp_request[0m[1m{[0m[3mrequest_id[0m[2m=[0mca92ba2c-5a40-48b7-807e-76aa912c8756 [3mmethod[0m[2m=[0mPOST [3mpath[0m[2m=[0m/api/v1/auth/login[1m}[0m[2m:[0m [2mlt_identity::auth[0m[2m:[0m 身分驗證成功 [3muser_id[0m[2m=[0m9ea51543-73eb-4e19-a5bd-329ab7eb91cf [3mprovider[0m[2m=[0m"local" [3msubject[0m[2m=[0me2e-admin@lemon.test
+
+2026-12-29T15:08:02.370Z PROCESS_DIAGNOSTIC pos-vite
+
+  VITE v8.4.6  ready in 198 ms
+
+  ➜  Local:   http://127.0.0.1:18131/
+
+2026-12-29T15:08:02.491Z BROWSER_STOP ok
+2026-12-29T15:08:02.496Z PROCESS_STOP pos-vite exit=143 signal=none
+2026-12-29T15:08:02.500Z PROCESS_STOP lt-server exit=0 signal=none
+2026-12-29T15:08:02.500Z MOCK_WEBHOOK_STOP ok
+2026-12-29T15:08:02.884Z DB_DROP name=lemon_e2e_51196_9d523e59823b verified=true
+2026-12-29T15:08:02.927Z CLEANUP_ASSERT residual_processes=0 idle_in_transaction=0 database_dropped=true
+2026-12-29T15:08:02.928Z E2E_EXIT code=1 duration_ms=25911

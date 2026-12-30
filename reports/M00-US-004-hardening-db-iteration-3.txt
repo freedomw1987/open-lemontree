@@ -1,0 +1,22 @@
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-inventory)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.17s
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-fb27e2ccc4dd6013)
+
+running 1 test
+
+thread 'm04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate' (8588824) panicked at crates/lt-api/tests/m00_us_004.rs:127:5:
+assertion `left == right` failed: receipt: {"code":"INTERNAL_ERROR","details":[],"message":"FIFO allocations 解析失敗：missing field `cost`","request_id":"4bc554e3-ea23-42f3-bea5-516c498a466d"}
+  left: 500
+ right: 201
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... FAILED
+
+failures:
+
+failures:
+    m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.81s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_004`

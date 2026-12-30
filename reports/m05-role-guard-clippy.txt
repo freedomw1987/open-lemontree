@@ -1,0 +1,28 @@
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+error: struct `TestRoleGuard` is never constructed
+   --> crates/lt-api/tests/common/mod.rs:112:12
+    |
+112 | pub struct TestRoleGuard {
+    |            ^^^^^^^^^^^^^
+    |
+    = note: `-D dead-code` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[expect(dead_code)]` or `#[allow(dead_code)]`
+
+error: associated items `new` and `disarm` are never used
+   --> crates/lt-api/tests/common/mod.rs:120:12
+    |
+119 | impl TestRoleGuard {
+    | ------------------ associated items in this implementation
+120 |     pub fn new(admin_url: &str, schema: &str, role: &str) -> Self {
+    |            ^^^
+...
+129 |     pub fn disarm(mut self) {
+    |            ^^^^^^
+
+error: could not compile `lt-api` (test "error_envelope") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `lt-api` (test "m00_us_001") due to 2 previous errors
+error: could not compile `lt-api` (test "m00_us_002") due to 2 previous errors
+error: could not compile `lt-api` (test "m00_us_003") due to 2 previous errors
+error: could not compile `lt-api` (test "m00_us_010") due to 2 previous errors
+error: could not compile `lt-api` (test "m00_us_004") due to 2 previous errors

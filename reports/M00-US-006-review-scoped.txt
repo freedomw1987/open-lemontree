@@ -1,0 +1,88 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-2d0cf058544cdf82)
+
+running 18 tests
+test m04_l01_checked_in_openapi_matches_generated ... ok
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... ok
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... ok
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... ok
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... ok
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... ok
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... ok
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... ok
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... ok
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... ok
+test m04_l03_idempotency_replay_with_different_payload_is_conflict ... ok
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... ok
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... ok
+test m04_l06_layer_remaining_value_exactly_matches_signed_ledger_at_4dp ... ok
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... ok
+test m04_m04_stock_take_rejects_book_quantity_changed_after_submission ... ok
+test m04_m06_m07_m08_pagination_and_openapi_rejections_are_safe_and_exact ... ok
+test m04_m05_negative_deficit_layers_reconcile_quantity_and_value_to_zero ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.53s
+
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 18 tests
+test m06_ac2_mid_batch_database_failure_rolls_back_every_row_and_event ... ok
+test m06_ac1_csv_dry_run_reports_exact_rows_and_writes_nothing ... ok
+test m06_ac2_atomic_import_opening_balance_reconciles_and_emits_real_audit_events ... ok
+test m06_ac3_opening_export_never_emits_nonpositive_unimportable_rows ... ok
+test m06_ac4_chunked_oversize_bad_format_and_excess_rows_are_json_errors ... ok
+test m06_ac1_json_dry_run_uses_one_based_array_positions ... ok
+test m06_openapi_import_export_contract_is_reachable_and_bounded ... ok
+test m06_ac3_export_is_bounded_and_paginated ... ok
+test m06_ac4_known_oversize_is_rejected_before_any_body_poll ... ok
+test m06_dod_export_emits_actor_timestamp_and_calls_audit_hook ... ok
+test m06_dod_all_six_templates_download_and_parse_with_their_own_importer ... ok
+test m06_dod_extreme_inputs_never_panic_and_return_explicit_json_errors ... ok
+test m06_ac3_bom_and_non_bom_csv_both_preserve_utf8 ... ok
+test m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards ... ok
+test m06_ac3_opening_balance_export_can_be_imported_into_fresh_organization ... ok
+test m06_ac3_csv_json_round_trip_preserves_chinese_and_custom_field_types ... ok
+test m06_dod_missing_import_or_export_permission_is_403_with_zero_changes ... ok
+test m06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.60s
+
+     Running tests/m00_us_006_review_fixes.rs (target/debug/deps/m00_us_006_review_fixes-88f3c6b0cb39c842)
+
+running 1 test
+test m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
+
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-22e7e9c7dd442799)
+
+running 2 tests
+test m05_role_guard_drops_temporary_role_and_schema_even_when_test_panics ... ok
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-cbb58e36ebab7528)
+
+running 10 tests
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... ok
+test m05_review_c_migrate_url_is_optional_and_falls_back_to_runtime_url ... ok
+test m05_review_openapi_declares_pagination_party_period_and_string_amount_semantics ... ok
+test m05_review_m05_seeder_failure_rolls_back_organization_and_setup_lock ... ok
+test m05_runtime_role_provisioning_sql_is_idempotent_on_existing_schema ... ok
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... ok
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... ok
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... ok
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... ok
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.29s
+
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-1c1874f2901d6f2b)
+
+running 1 test
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+

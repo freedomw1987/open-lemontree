@@ -1,0 +1,19 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.79s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 1 test
+M06_RECONCILE balance_sum=35.0000 ledger_sum=35.0000 journal_debit=770.0000 journal_credit=770.0000 mismatches=0 day_net_income="500.0000" day_cogs="50.0000" day_gross_profit="450.0000"
+test m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 1.30s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 1 test
+M06_CONCURRENT=50 created=25 rejected=25 balance=0 elapsed_ms=760 deadlocks=0
+test m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 1.70s
+

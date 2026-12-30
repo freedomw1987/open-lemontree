@@ -1,0 +1,61 @@
+$ cargo test -p lt-api --test m00_us_005a m06a_medium (red)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.98s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 2 tests
+test m06a_medium2_fake_completed_order_insert_is_rejected_without_residue ... FAILED
+test m06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected ... FAILED
+
+failures:
+
+---- m06a_medium2_fake_completed_order_insert_is_rejected_without_residue stdout ----
+
+thread 'm06a_medium2_fake_completed_order_insert_is_rejected_without_residue' (10037147) panicked at crates/lt-api/tests/m00_us_005a.rs:994:113:
+called `Result::unwrap_err()` on an `Ok` value: PgQueryResult { rows_affected: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- m06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected stdout ----
+
+thread 'm06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected' (10037146) panicked at crates/lt-api/tests/m00_us_005a.rs:967:90:
+called `Result::unwrap_err()` on an `Ok` value: PgQueryResult { rows_affected: 1 }
+
+
+failures:
+    m06a_medium1_ghost_return_and_refunded_total_tampering_are_rejected
+    m06a_medium2_fake_completed_order_insert_is_rejected_without_residue
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 12 filtered out; finished in 1.08s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_005a`
+$ cargo test -p lt-api --test m00_us_005a m06a_low (red)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-17990ed31597452f)
+
+running 2 tests
+test m06a_low1_permission_catalog_removes_dead_pos_codes ... FAILED
+test m06a_low2_pos_oversized_body_is_413_and_login_limit_is_unchanged ... FAILED
+
+failures:
+
+---- m06a_low1_permission_catalog_removes_dead_pos_codes stdout ----
+
+thread 'm06a_low1_permission_catalog_removes_dead_pos_codes' (10037208) panicked at crates/lt-api/tests/m00_us_005a.rs:1015:9:
+死權限碼仍公開：pos:return
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- m06a_low2_pos_oversized_body_is_413_and_login_limit_is_unchanged stdout ----
+
+thread 'm06a_low2_pos_oversized_body_is_413_and_login_limit_is_unchanged' (10037209) panicked at crates/lt-api/tests/m00_us_005a.rs:1029:5:
+assertion `left == right` failed: {"code":"INV_INSUFFICIENT_STOCK","details":[],"message":"倉庫 a387e9bd-e965-4698-adfc-b6c232458e34 商品 980b7d9f-2817-4c10-871f-493405f24e1b 庫存不足：現有 0，變動 -2.0000","request_id":"ad4e5a81-865a-4076-a9bc-f1b01f1c0944"}
+  left: 409
+ right: 413
+
+
+failures:
+    m06a_low1_permission_catalog_removes_dead_pos_codes
+    m06a_low2_pos_oversized_body_is_413_and_login_limit_is_unchanged
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.93s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_005a`

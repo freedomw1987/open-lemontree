@@ -1,0 +1,16 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-010-accounting/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-9faf96c59515963b)
+
+running 1 test
+M05_RUNTIME_PROBE sql=update journal_entries set memo='runtime-tamper' result=DENIED error=error returned from database: journal entries and journal lines are append-only; UPDATE and DELETE are forbidden at line 3913
+M05_RUNTIME_PROBE sql=delete from journal_entries result=DENIED error=error returned from database: journal entries and journal lines are append-only; UPDATE and DELETE are forbidden at line 3913
+M05_RUNTIME_PROBE sql=update account_balances set balance=999 result=DENIED error=error returned from database: account and party balances may only be changed by the SECURITY DEFINER posting function at line 3913
+M05_RUNTIME_PROBE sql=truncate journal_entries cascade result=DENIED error=error returned from database: permission denied for table journal_entries at line 2812
+M05_RUNTIME_PROBE sql=set session_replication_role='replica' result=DENIED error=error returned from database: permission denied to set parameter "session_replication_role" at line 3514
+M05_RUNTIME_PROBE sql=alter table journal_entries disable trigger journal_entries_immutable result=DENIED error=error returned from database: must be owner of table journal_entries at line 2950
+M05_REVIEW_C runtime_post=201 runtime_reverse=201 direct_unbalanced=DENIED direct_missing_client=DENIED privilege_bypasses=6/6_DENIED
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 1.12s
+

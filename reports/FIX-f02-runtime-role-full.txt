@@ -1,0 +1,89 @@
+2026-12-29T20:49:57.744Z PREFLIGHT_PASS mode=full chrome=/Applications/Google Chrome.app/Contents/MacOS/Google Chrome postgres_container=open-lemontree-postgres-1 ports=18230,18231,18232
+2026-12-29T20:49:57.819Z DB_CREATE name=lemon_e2e_70895_d109d5fe5700 live_db_used=false
+2026-12-29T20:49:57.822Z PROCESS_START lt-server-owner-migration pid=70937 log=/tmp/open-lemontree-e2e-runtime-role-full/lt-server-owner-migration-70895-d109d5fe5700.log
+2026-12-29T20:49:58.262Z PROCESS_READY owner migration server url=http://127.0.0.1:18230/health
+2026-12-29T20:49:58.300Z DB_ASSERT source=owner migrations {"foundation":1,"identity":1,"catalog":1,"inventory":7,"accounting":7,"pos":8,"purchasing":3,"plugins":1,"enterprise":5}
+2026-12-29T20:49:58.303Z PROCESS_STOP lt-server-owner-migration exit=0 signal=none
+2026-12-29T20:49:58.303Z MIGRATION_OWNER_PASS runtime_dsn_used_for_ddl=false
+2026-12-29T20:49:58.712Z PROVISION RUNTIME_ROLE_PROVISION=START mode=DIRECT host=127.0.0.1 port=5433 role=lt_e2e_app schema=public
+2026-12-29T20:49:58.712Z PROVISION RUNTIME_ROLE_BOOTSTRAP=DIRECT host=127.0.0.1 port=5433
+2026-12-29T20:49:58.712Z PROVISION CREATE ROLE
+2026-12-29T20:49:58.712Z PROVISION ALTER ROLE
+2026-12-29T20:49:58.712Z PROVISION DO
+2026-12-29T20:49:58.713Z PROVISION RUNTIME_ROLE_PROVISION=PASS role=lt_e2e_app schema=public (role + schema DML + M04/M05 EXECUTE grants applied; safe to rerun)
+2026-12-29T20:49:58.713Z PROVISION NEXT: docker compose -f docker-compose.yml -f docker-compose.runtime-role.yml up -d
+2026-12-29T20:49:58.757Z ROLE_ASSERT lt_e2e_app|f|f
+2026-12-29T20:49:58.803Z ROLE_ATTRIBUTES t|f|f|f
+2026-12-29T20:49:58.877Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_create(uuid,uuid,text,text,text[],text,text,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:49:58.944Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_update(uuid,text,text,text[],boolean,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:49:59.013Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_deactivate(uuid,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:49:59.086Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_create_token(uuid,text,text[],timestamptz,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:49:59.154Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_revoke_token(uuid,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:49:59.227Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_validate_token(text) runtime_execute=t public_execute=f
+2026-12-29T20:49:59.295Z FUNCTION_PRIVILEGE kind=runtime_api signature=plugin_resend_delivery(uuid,uuid) runtime_execute=t public_execute=f
+2026-12-29T20:49:59.366Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_insert_delivery(uuid,uuid,text,text,timestamptz) runtime_execute=f public_execute=f
+2026-12-29T20:49:59.433Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_claim_deliveries(integer) runtime_execute=f public_execute=f
+2026-12-29T20:49:59.508Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_complete_attempt(uuid,integer,text,integer,integer,integer) runtime_execute=f public_execute=f
+2026-12-29T20:49:59.584Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_mark_delivered(uuid,integer) runtime_execute=f public_execute=f
+2026-12-29T20:49:59.656Z FUNCTION_PRIVILEGE kind=dispatch_only signature=plugin_schedule_retry(uuid,timestamptz) runtime_execute=f public_execute=f
+2026-12-29T20:49:59.725Z PLUGIN_COLUMN_PRIVILEGE plugin_secrets_select=f api_key_hash_select=f
+2026-12-29T20:49:59.726Z AUTHORITATIVE_PROVISION_PASS role=lt_e2e_app sha256=7f4dd33003e9ab6cdf1b2969e3eb0731eaba2b46268908e8bb0fd5ce9703118e
+2026-12-29T20:49:59.726Z RUNTIME_SERVER_ENV DATABASE_URL=postgres://lt_e2e_app:<redacted>@127.0.0.1:5433/lemon_e2e_70895_d109d5fe5700 LT_MIGRATE_DATABASE_URL=postgres://owner:<redacted>@127.0.0.1:5433/lemon_e2e_70895_d109d5fe5700 owner_fallback=false
+2026-12-29T20:49:59.728Z PROCESS_START lt-server-runtime-role pid=71251 log=/tmp/open-lemontree-e2e-runtime-role-full/lt-server-runtime-role-70895-d109d5fe5700.log
+2026-12-29T20:49:59.963Z PROCESS_READY runtime-role lt-server (no owner fallback) url=http://127.0.0.1:18230/health
+2026-12-29T20:49:59.966Z HTTP_ASSERT GET /health status=200
+2026-12-29T20:49:59.966Z PROCESS_START pos-vite pid=71252 log=/tmp/open-lemontree-e2e-runtime-role-full/pos-vite-70895-d109d5fe5700.log
+2026-12-29T20:50:00.182Z PROCESS_READY pos-vite url=http://127.0.0.1:18231
+2026-12-29T20:50:00.184Z MOCK_WEBHOOK_READY http://127.0.0.1:18232/events
+2026-12-29T20:50:00.440Z HTTP_ASSERT POST /api/v1/setup status=201
+2026-12-29T20:50:00.727Z HTTP_ASSERT POST /api/v1/auth/login status=200
+2026-12-29T20:50:00.736Z HTTP_ASSERT GET /api/v1/auth/me status=200
+2026-12-29T20:50:00.776Z DB_ASSERT source=runtime login_user {"id":"ef2be0c5-3e1e-42bd-abe5-400a502974a8","email":"runtime-admin@lemon.test","active":true}
+2026-12-29T20:50:00.776Z RUNTIME_STEP1_PASS setup=201 login=200 me=200 db_user=ef2be0c5-3e1e-42bd-abe5-400a502974a8
+2026-12-29T20:50:00.789Z HTTP_ASSERT POST /api/v1/catalog/products status=201
+2026-12-29T20:50:00.824Z DB_ASSERT source=runtime catalog_product {"id":"b389bdd0-e215-4037-9ef0-be6851829f26","barcode":"4898577400776","price":"25.0000"}
+2026-12-29T20:50:00.825Z RUNTIME_STEP2_PASS create_product=201 db_row=true product_id=b389bdd0-e215-4037-9ef0-be6851829f26
+2026-12-29T20:50:00.848Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T20:50:00.864Z HTTP_ASSERT POST /api/v1/inventory/receipts status=201
+2026-12-29T20:50:00.899Z DB_ASSERT source=runtime inventory_receipts {"balance":"6.0000","ledger_count":2,"layers":2}
+2026-12-29T20:50:00.899Z RUNTIME_STEP3_PASS receipts_http=201,201 balance=6 ledger=2 fifo_layers=2
+2026-12-29T20:50:00.909Z HTTP_ASSERT GET /api/v1/accounting/accounts?page=1&per_page=100 status=200
+2026-12-29T20:50:02.594Z DB_ASSERT source=runtime pos_sale {"status":"completed","balance":"3.0000","ledger_qty":"-3.0000","journal":[{"code":"1001","debit":"75.0000","credit":"0"},{"code":"1201","debit":"0","credit":"40.0000"},{"code":"4001","debit":"0","credit":"75.0000"},{"code":"5101","debit":"40.0000","credit":"0"}]}
+2026-12-29T20:50:02.594Z RUNTIME_STEP4_PASS browser_checkout=201 order=SO-74B432508928 total=75 cogs=40 stock=3 journal=balanced
+2026-12-29T20:50:03.374Z DB_ASSERT source=runtime day_close_db {"gross":"75.0000","net":"75.0000","sale_count":1}
+2026-12-29T20:50:03.374Z RUNTIME_STEP5_PASS day_close_http=200 entries_http=200 totals_equal_details=true db_reconciled=true
+2026-12-29T20:50:03.517Z PDF_ASSERT {"file":"/tmp/open-lemontree-e2e-runtime-role-full/receipt-80mm-70895-d109d5fe5700.pdf","paper":"80mm","pages":1,"bytes":118045,"width_pt":227.03999,"height_pt":906.95996,"expected_width_pt":226.7716535433071,"expected_height_pt":907.0866141732284,"contains_order":true,"media_boxes":[{"width":227.03999,"height":906.95996}]}
+2026-12-29T20:50:03.517Z RUNTIME_STEP6_PASS print_80mm_pages=1 physical_size_and_order_verified=true
+2026-12-29T20:50:03.532Z HTTP_ASSERT POST /api/v1/plugins status=201
+2026-12-29T20:50:03.583Z HTTP_ASSERT POST /api/v1/pos/checkout status=201
+2026-12-29T20:50:03.641Z WEBHOOK_RECEIVED {"method":"POST","event_id":"a328c502-0f8e-41f2-9213-34938b503553","event_type":"order.completed","organization_id":"052f7a4a-ea77-48e0-a170-498301097067","order_id":"2faf0c9d-f91e-43d3-b761-31cb132bed66","order_no":"SO-2FAF0C9DF91E","schema_version":"v1","timestamp_verified":true,"signature_verified":true,"signature_format":"sha256:64hex"}
+2026-12-29T20:50:03.730Z DB_ASSERT source=runtime webhook_delivery {"status":"delivered","attempt_count":1,"last_status_code":200}
+2026-12-29T20:50:03.730Z RUNTIME_STEP7_PASS mock_hmac_verified=true timestamp_verified=true delivery=delivered attempts=1 http=200
+2026-12-29T20:50:03.767Z NEGATIVE_PASS plugin_secrets_select exit=3 error=ERROR:  permission denied for table plugin_secrets
+2026-12-29T20:50:03.802Z NEGATIVE_PASS migration_delete exit=3 error=ERROR:  permission denied for table _sqlx_migrations
+2026-12-29T20:50:03.836Z NEGATIVE_PASS plugins_direct_insert exit=3 error=ERROR:  permission denied for table plugins
+2026-12-29T20:50:03.872Z NEGATIVE_PASS plugins_direct_update exit=3 error=ERROR:  permission denied for table plugins
+2026-12-29T20:50:03.908Z NEGATIVE_PASS plugins_direct_delete exit=3 error=ERROR:  permission denied for table plugins
+2026-12-29T20:50:03.940Z NEGATIVE_PASS plugin_api_key_hash_select exit=3 error=ERROR:  permission denied for table plugins
+2026-12-29T20:50:03.974Z NEGATIVE_PASS plugin_token_hash_select exit=3 error=ERROR:  permission denied for table plugin_api_tokens
+2026-12-29T20:50:04.008Z NEGATIVE_PASS webhook_claim_token_select exit=3 error=ERROR:  permission denied for table webhook_delivery_attempts
+2026-12-29T20:50:04.042Z NEGATIVE_PASS append_journal_low_level exit=3 error=ERROR:  permission denied for function append_journal_low_level
+2026-12-29T20:50:04.078Z NEGATIVE_PASS plugin_mark_delivered exit=3 error=ERROR:  permission denied for function plugin_mark_delivered
+2026-12-29T20:50:04.117Z NEGATIVE_PASS append_journal_forged_document exit=3 error=ERROR:  journal source reference document not found or inconsistent: purchase_receipt | CONTEXT:  PL/pgSQL function accounting_validate_journal_source() line 11 at RAISE | SQL statement "insert into journal_entries ( | id, organization_id, entry_no, entry_date, memo, source_type, source_id, | base_currency, orig_currency, exchange_rate, idempotency_key, request_hash, | status, reversal_of_entry_id, actor_id | ) values ( | v_entry_id, p_organization_id, 'JE-' || v_entry_number, p_entry_date, coalesce(p_memo, ''), p_source_type, p_source_id, | p_base_currency, p_orig_currency, p_exchange_rate, p_idempotency_key, p_request_hash, | 'posted', p_reversal_of_entry_id, p_actor_id | )" | PL/pgSQL function append_journal_low_level(uuid,uuid,date,text,text,text,text,text,numeric,text,text,jsonb,uuid) line 92 at SQL statement | PL/pgSQL function append_journal(uuid,uuid,date,text,text,text,text,text,numeric,text,text,jsonb,uuid) line 23 at RETURN
+2026-12-29T20:50:04.151Z NEGATIVE_PASS append_stock_ledger_forged_document exit=3 error=ERROR:  stock ledger reference document not found or inconsistent: receipt | CONTEXT:  PL/pgSQL function append_stock_ledger(uuid,uuid,uuid,text,numeric,text,uuid,uuid,jsonb) line 17 at RAISE
+2026-12-29T20:50:04.185Z DB_ASSERT source=owner negative_residue {"fake_journal_rows":0,"fake_stock_rows":0}
+2026-12-29T20:50:04.218Z NEGATIVE_PASS create_role exit=3 error=ERROR:  permission denied to create role | DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+2026-12-29T20:50:04.251Z NEGATIVE_PASS alter_role_superuser exit=3 error=ERROR:  permission denied to alter role | DETAIL:  Only roles with the SUPERUSER attribute may change the SUPERUSER attribute.
+2026-12-29T20:50:04.284Z NEGATIVE_PASS create_database exit=3 error=ERROR:  permission denied to create database
+2026-12-29T20:50:04.319Z D2_DOCUMENTED_AUTH_EXCEPTION users.password_hash allowed=true technical_debt=true no_value_printed=true
+2026-12-29T20:50:04.356Z D2_DOCUMENTED_AUTH_EXCEPTION refresh_tokens.token_hash allowed=true technical_debt=true no_value_printed=true
+2026-12-29T20:50:04.357Z NEGATIVE_GUARDS_PASS acl_and_document_controls=true auth_hash_exceptions_reported=true
+2026-12-29T20:50:04.434Z BROWSER_STOP ok
+2026-12-29T20:50:04.441Z PROCESS_STOP pos-vite exit=143 signal=none
+2026-12-29T20:50:04.444Z PROCESS_STOP lt-server-runtime-role exit=0 signal=none
+2026-12-29T20:50:04.444Z MOCK_WEBHOOK_STOP ok
+2026-12-29T20:50:04.497Z DB_DROP name=lemon_e2e_70895_d109d5fe5700 verified=true
+2026-12-29T20:50:04.532Z ROLE_DROP name=lt_e2e_app verified=true
+2026-12-29T20:50:04.674Z ORPHAN_ASSERT orphans=0 killed=0 remaining=0 scope=current_run
+2026-12-29T20:50:04.674Z CLEANUP_ASSERT residual_processes=0 occupied_ports=0 unknown_ports=0 lemon_e2e_dbs=0 runtime_roles=0 idle_in_transaction=0 database_dropped=true role_dropped=true
+2026-12-29T20:50:04.674Z E2E_RUNTIME_ROLE_PASS mode=full duration_ms=7042 evidence=/tmp/open-lemontree-e2e-runtime-role-full/evidence-70895-d109d5fe5700.json

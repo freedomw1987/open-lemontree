@@ -1,0 +1,10 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.28s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 2 tests
+test m06_ac4_chunked_oversize_bad_format_and_excess_rows_are_json_errors ... ok
+test m06_ac4_known_oversize_is_rejected_before_any_body_poll ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.98s
+

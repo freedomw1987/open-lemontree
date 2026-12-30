@@ -1,0 +1,36 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 14 tests
+
+thread 'm07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates' (11392401) panicked at crates/lt-api/tests/m00_us_007.rs:1024:5:
+assertion `left == right` failed
+  left: (0, 0, 0)
+ right: (20, 20, 20)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates ... FAILED
+test m07_ac3_expired_and_cross_organization_tokens_cannot_validate ... ok
+test m07_contract_event_catalog_permissions_filters_and_pagination ... ok
+M07_BACKOFF_ATTEMPTS=[Instant { tv_sec: 440007, tv_nsec: 233590750 }, Instant { tv_sec: 440007, tv_nsec: 248775166 }, Instant { tv_sec: 440007, tv_nsec: 269629458 }, Instant { tv_sec: 440007, tv_nsec: 281623291 }]; intervals_seconds=[0.99447, 1.99638, 3.996963]
+test m07_fix_high1_runtime_cannot_forge_delivery_completion_without_http ... ok
+M07_POS_LATENCY baseline_ms=128 hooked_ms=141 hanging_endpoint=http://127.0.0.1:53165/webhook
+test m07_ac2_exponential_retry_dead_letter_and_manual_resend_preserves_event ... ok
+test m07_ac3_scoped_custom_fields_orders_accounting_revocation_and_cross_plugin ... ok
+test m07_ac1_registration_hash_version_signature_and_only_subscribed_delivery ... ok
+M07_DB_GRANTS [("plugin_claim_deliveries", false, true), ("plugin_complete_attempt", false, true), ("plugin_create_token", true, true), ("plugin_insert_delivery", true, true), ("plugin_mark_delivered", false, true), ("plugin_record_failure", false, true), ("plugin_resend_delivery", true, true), ("plugin_revoke_token", true, true)]
+test m07_ac2_resend_failure_reenters_dead_letter_and_batch_endpoint_is_bounded ... ok
+test m07_ac2_pos_checkout_latency_is_unchanged_by_unresponsive_endpoint ... ok
+test m07_db_guards_block_direct_writes_payload_tamper_and_revocation_bypass ... ok
+test m07_fix_high2_org2_event_only_reaches_org2_plugin_with_truthful_envelope ... ok
+test m07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets ... ok
+test m07_fix_low1_low2_unsupported_event_is_audited_and_definers_pin_search_path ... ok
+test m07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire ... ok
+
+failures:
+
+failures:
+    m07_concurrent_twenty_deliveries_have_no_locks_losses_or_duplicates
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.92s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

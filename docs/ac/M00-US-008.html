@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — M00-US-008</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; color: #1f2937; max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; color: #111827; border-left: 4px solid #2563eb; padding-left: 10px; }
+    h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e40af; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .ac-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    .dod-list { list-style: none; padding-left: 4px; }
+    .dod-list li::before { content: "☐ "; font-weight: bold; }
+    @media print {
+      body { max-width: 100%; margin: 0; padding: 0; font-size: 11pt; color: #000; }
+      .ac-card { border: 1px solid #999; page-break-inside: avoid; }
+      code { background: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acceptance Criteria — M00-US-008</h1>
+
+  <h2>Given-When-Then</h2>
+  <div class="ac-card">
+    <h3>AC-1：Open Core（CE／EE）授權驗證與 Feature Flag 控管</h3>
+    <ul>
+      <li><strong>Given</strong> 系統以未載入企業授權的預設狀態啟動（CE 模式）</li>
+      <li><strong>When</strong> 查詢功能旗標或嘗試啟用 EE 專屬能力（如企業級 Audit Log 匯出、SSO 模組、官方企業插件）</li>
+      <li><strong>Then</strong> 所有 CE 核心功能與標準插件框架 100% 正常可用；EE 專屬端點明確回傳「需有效企業授權（HTTP 402／403）」；匯入有效離線簽名 License Key 後對應 EE 功能即刻啟用</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-2：不可篡改操作審計日誌（Audit Log）</h3>
+    <ul>
+      <li><strong>Given</strong> 已啟用 EE 審計日誌功能</li>
+      <li><strong>When</strong> 系統內發生關鍵操作（登入、權限變更、價格修改、盤點調整、POS 退貨、插件註冊）</li>
+      <li><strong>Then</strong> 系統自動記錄操作人、時間、來源 IP、實體類型／ID 與變更前後快照至 append-only 審計表，並支援按時間／操作人篩選與匯出（禁止經 API 修改或刪除日誌）</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-3：企業 SLA 運維診斷與安全備份匯出</h3>
+    <ul>
+      <li><strong>Given</strong> 企業 IT 或技術支援工程師具 <code>ops:read</code> 權限</li>
+      <li><strong>When</strong> 呼叫運維診斷端點（系統版本、授權狀態、DB／佇列健康度、Webhook 失敗率）或觸發結構化備份指令</li>
+      <li><strong>Then</strong> 系統回傳去敏化診斷報告（不含密碼與密鑰），協助企業支援團隊於 SLA 時間內定位問題與驗證備份完整性</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-4：授權過期優雅降級不鎖死核心業務</h3>
+    <ul>
+      <li><strong>Given</strong> 企業授權 License 已過期（超過寬限期）</li>
+      <li><strong>When</strong> 門店店員持續使用 POS 開單與倉存日常作業</li>
+      <li><strong>Then</strong> 核心業務（CE 能力）與既有歷史資料查詢完全不受阻斷，僅停用 EE 進階功能並於管理員介面顯示續約提醒</li>
+    </ul>
+  </div>
+
+  <h2>Definition of Done (DoD)</h2>
+  <ul class="dod-list">
+    <li>程式碼與 Cargo Feature／模組目錄明確隔離 CE（Apache-2.0）與 EE 擴展介面，零業務循環依賴</li>
+    <li>實作非對稱簽名（如 Ed25519）離線 License 驗證，支援私網斷網環境部署（無須強制連外網授權伺服器）</li>
+    <li>Audit Log 資料表與服務層保證 append-only，涵蓋核心敏感事件並具查詢／匯出整合測試</li>
+    <li>運維診斷端點通過敏感資訊過濾測試（絕不外洩 DB 密碼、JWT Secret、API Key）</li>
+    <li>撰寫 CE vs EE 功能邊界與企業支援 SLA 接入清單文件</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,7 @@
+        rolname        | rolcanlogin | rolsuper 
+-----------------------+-------------+----------
+ lt_accounting_definer | f           | f
+ lt_app                | f           | f
+ lt_inventory_definer  | f           | f
+(3 rows)
+

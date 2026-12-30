@@ -1,0 +1,8 @@
+    Checking lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-core)
+    Checking lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-foundation)
+    Checking lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-events)
+    Checking lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-enterprise)
+    Checking lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-catalog)
+    Checking lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-identity)
+    Checking lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-003-catalog/crates/lt-api)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.95s

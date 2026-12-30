@@ -1,0 +1,18 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling lt-pos v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-pos)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.99s
+     Running tests/m00_us_008_hardening.rs (target/debug/deps/m00_us_008_hardening-29fc98580155b6b0)
+
+running 6 tests
+test m08_1_runtime_cannot_record_cash_sale_as_ar_and_three_methods_still_pass ... ok
+test m08_2_provisioning_matches_every_migration_grant_and_runtime_stays_restricted ... ok
+test m08_audit_owner_insert_update_delete_and_truncate_are_all_rejected ... ok
+test m08_review_high2_documented_journal_forgery_is_rejected_with_zero_residue ... ok
+test m08_review_medium1_unattested_audit_event_is_rejected ... ok
+test m08_review_medium3_bad_fifo_shape_is_rejected_and_list_stays_available ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.61s
+

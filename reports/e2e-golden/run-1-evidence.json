@@ -1,0 +1,230 @@
+{
+  "run_id": "52127-b8e1a433267f",
+  "db_name": "lemon_e2e_52127_b8e1a433267f",
+  "timezone": "Asia/Hong_Kong",
+  "steps": {
+    "migrations": {
+      "foundation": 1,
+      "identity": 1,
+      "catalog": 1,
+      "inventory": 6,
+      "accounting": 7,
+      "pos": 8,
+      "purchasing": 2,
+      "plugins": 1,
+      "enterprise": 5
+    },
+    "login": {
+      "http": 200,
+      "me_http": 200,
+      "user_id": "f4cfed19-4ced-4028-87f3-c39ffcaa7350",
+      "role": "Super Admin"
+    },
+    "catalog_product": {
+      "id": "1e45c6f5-107a-4723-9aa3-1c3fcb2bccf5",
+      "sku": "E2E-SKU-52127-b8e1a433267f",
+      "barcode": "4898556942070",
+      "name": "E2E 金路商品",
+      "price": "25.0000"
+    },
+    "catalog_audit": {
+      "action": "catalog.product.created",
+      "entity_id": "1e45c6f5-107a-4723-9aa3-1c3fcb2bccf5"
+    },
+    "inventory_receipts": {
+      "balance": "6.0000",
+      "ledger": [
+        {
+          "quantity": "2.0000",
+          "unit_cost": "10.0000"
+        },
+        {
+          "quantity": "4.0000",
+          "unit_cost": "20.0000"
+        }
+      ],
+      "layers": [
+        {
+          "original_qty": "2.0000",
+          "remaining_qty": "2.0000",
+          "unit_cost": "10.0000"
+        },
+        {
+          "original_qty": "4.0000",
+          "remaining_qty": "4.0000",
+          "unit_cost": "20.0000"
+        }
+      ],
+      "audit_count": 2
+    },
+    "pos_sale": {
+      "status": "completed",
+      "balance": "3.0000",
+      "sale_ledger": {
+        "quantity": "-3.0000",
+        "unit_cost": "13.3333",
+        "reference_id": "cec810b4-6280-4d36-b8dd-d56dcecd72bc"
+      },
+      "remaining_layers": [
+        {
+          "remaining_qty": "0.0000",
+          "unit_cost": "10.0000"
+        },
+        {
+          "remaining_qty": "3.0000",
+          "unit_cost": "20.0000"
+        }
+      ],
+      "journal": [
+        {
+          "code": "1001",
+          "debit": "75.0000",
+          "credit": "0"
+        },
+        {
+          "code": "1201",
+          "debit": "0",
+          "credit": "40.0000"
+        },
+        {
+          "code": "4001",
+          "debit": "0",
+          "credit": "75.0000"
+        },
+        {
+          "code": "5101",
+          "debit": "40.0000",
+          "credit": "0"
+        }
+      ],
+      "audit": {
+        "action": "pos.checkout.completed",
+        "entity_id": "cec810b4-6280-4d36-b8dd-d56dcecd72bc"
+      }
+    },
+    "day_close": {
+      "timezone": "Asia/Hong_Kong",
+      "local_date": "2026-12-29",
+      "expected_from": "2026-12-28T16:00:00.000Z",
+      "expected_to": "2026-12-29T15:59:59.999Z",
+      "actual_from": "2026-12-28T16:00:00.000Z",
+      "actual_to": "2026-12-29T15:59:59.999Z",
+      "http": 200,
+      "entries_http": 200,
+      "summary": {
+        "date": null,
+        "occurred_from": "2026-12-28T16:00:00Z",
+        "occurred_to": "2026-12-29T15:59:59.999Z",
+        "store_id": "6f265a58-1a9b-4e30-87ad-8cdc40bcb110",
+        "gross_sales": "75.0000",
+        "discount_total": "0.0000",
+        "refund_total": "0.0000",
+        "net_income": "75.0000",
+        "cogs_total": "40.0000",
+        "gross_profit": "35.0000",
+        "sale_count": 1,
+        "return_count": 0,
+        "payments": [
+          {
+            "method": "cash",
+            "account_code": "1001",
+            "gross_received": "75.0000",
+            "refunded": "0.0000",
+            "net_received": "75.0000"
+          },
+          {
+            "method": "bank",
+            "account_code": "1002",
+            "gross_received": "0.0000",
+            "refunded": "0.0000",
+            "net_received": "0.0000"
+          },
+          {
+            "method": "credit",
+            "account_code": "1101",
+            "gross_received": "0.0000",
+            "refunded": "0.0000",
+            "net_received": "0.0000"
+          }
+        ]
+      },
+      "detail_sums": {
+        "gross_sales": 75,
+        "discount_total": 0,
+        "refund_total": 0,
+        "net_income": 75,
+        "sale_count": 1,
+        "return_count": 0
+      }
+    },
+    "receipt_pdf": {
+      "file": "/tmp/open-lemontree-e2e-golden/run-1/receipt-52127-b8e1a433267f.pdf",
+      "pages": 1,
+      "bytes": 117500,
+      "width_pt": 227.03999,
+      "expected_width_pt": 226.7716535433071,
+      "contains_order": true,
+      "media_boxes": [
+        {
+          "width": 227.03999,
+          "height": 906.95996
+        }
+      ]
+    },
+    "webhook_delivery": {
+      "event_id": "790363e8-3e07-42eb-a727-7db0507bfe18",
+      "event_type": "order.completed",
+      "status": "delivered",
+      "attempt_count": 1,
+      "last_status_code": 200,
+      "plugin_audit": "plugins.plugin.registered"
+    },
+    "webhook": {
+      "event_id": "790363e8-3e07-42eb-a727-7db0507bfe18",
+      "event_type": "order.completed",
+      "schema_version": "v1",
+      "order_id": "cec810b4-6280-4d36-b8dd-d56dcecd72bc",
+      "timestamp": "1798556944",
+      "signature": "sha256=ad1abfb94a9034a370e3daa2dfd59ee2604e56317cb7d302055055f23854562c",
+      "signature_verified": true,
+      "timestamp_verified": true,
+      "delivery": {
+        "event_id": "790363e8-3e07-42eb-a727-7db0507bfe18",
+        "event_type": "order.completed",
+        "status": "delivered",
+        "attempt_count": 1,
+        "last_status_code": 200,
+        "plugin_audit": "plugins.plugin.registered"
+      }
+    },
+    "audit_final": {
+      "actions": [
+        "accounting.journal.posted",
+        "auth.login",
+        "catalog.product.created",
+        "inventory.receipt.created",
+        "plugins.plugin.registered",
+        "pos.checkout.completed",
+        "setup.initialized"
+      ],
+      "row_count": 8,
+      "sensitive_hits": 0
+    }
+  },
+  "chrome_path": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "server_binary": "/Users/apple/orca/workspaces/open-lemontree/e2e-golden/target/debug/lt-server",
+  "database_url": "postgres://<redacted>@127.0.0.1:5433/lemon_e2e_52127_b8e1a433267f",
+  "duration_ms": 6688,
+  "webhook_records": [
+    {
+      "event_id": "790363e8-3e07-42eb-a727-7db0507bfe18",
+      "event_type": "order.completed",
+      "schema_version": "v1",
+      "order_id": "cec810b4-6280-4d36-b8dd-d56dcecd72bc",
+      "timestamp": "1798556944",
+      "signature": "sha256=ad1abfb94a9034a370e3daa2dfd59ee2604e56317cb7d302055055f23854562c",
+      "signature_verified": true,
+      "timestamp_verified": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# 只影響本 Spike 原型；根目錄 .gitignore 的 /target/ 是 root-anchored，不涵蓋此處
+/target/

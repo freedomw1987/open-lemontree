@@ -1,0 +1,34 @@
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-inventory)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.93s
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-fb27e2ccc4dd6013)
+
+running 18 tests
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... ok
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... ok
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... ok
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... ok
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... ok
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... M04_CONCURRENCY concurrent=60 requests=60 succeeded=33 rejected=27 final_balance=1.0000 elapsed_ms=326 deadlocks=0
+ok
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... ok
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... ok
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... ok
+test m04_l01_checked_in_openapi_matches_generated ... ok
+test m04_l03_idempotency_replay_with_different_payload_is_conflict ... M04_IDEMPOTENCY_PAYLOAD transfer_same_key_different_qty=409 stock_take_same_key_different_actual=409
+ok
+test m04_l06_layer_remaining_value_exactly_matches_signed_ledger_at_4dp ... M04_VALUATION_PRECISION layer_remaining_value=2.2220 signed_ledger_value=2.2220 scale=4 exact=true
+ok
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... ok
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... M04_DB_HARDENING raw_ledger_insert=DENIED fifo_insert_update_delete=DENIED fake_status=DENIED fake_status_function=DENIED guc_bypass=DENIED truncate=DENIED balance=10.0000 events=1
+ok
+test m04_m04_stock_take_rejects_book_quantity_changed_after_submission ... M04_BOOK_GUARD http=409 count_adjustments=0 balance=15.0000 message="提交後帳面結餘已變動，請取消並重新盤點"
+ok
+test m04_m05_negative_deficit_layers_reconcile_quantity_and_value_to_zero ... M04_DEFICIT_RECONCILE before_qty=-3.0000 before_value=-30.0000 after_qty=0 after_value=0 mismatches=0
+ok
+test m04_m06_m07_m08_pagination_and_openapi_rejections_are_safe_and_exact ... M04_HTTP_CONTRACT huge_page=200 query_bad_type=400_JSON malformed_json=422 optional_unit_cost=true
+ok
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.04s
+

@@ -1,0 +1,93 @@
+$ cargo test -p lt-api --test m00_us_005a (TDD red, runnable tests)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.20s
+     Running tests/m00_us_005a.rs (target/debug/deps/m00_us_005a-612686ea2b5ed8b7)
+
+running 9 tests
+test m06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts ... FAILED
+test m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly ... FAILED
+test m06a_permission_scope_and_input_guards_never_panic_or_write ... FAILED
+test m06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches ... FAILED
+test m06a_state_machine_pending_cancel_checkout_and_terminal_guards ... FAILED
+test m06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles ... FAILED
+test m06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row ... FAILED
+test m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal ... FAILED
+test m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation ... FAILED
+
+failures:
+
+---- m06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts stdout ----
+
+thread 'm06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts' (9780795) panicked at crates/lt-api/tests/m00_us_005a.rs:331:5:
+assertion `left == right` failed: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"020c924f-8d06-432c-9f0a-839a466d51ef"}
+  left: 404
+ right: 201
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly stdout ----
+
+thread 'm06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly' (9780798) panicked at crates/lt-api/tests/m00_us_005a.rs:447:9:
+assertion `left == right` failed: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"b083b01a-5d30-4bc1-910d-378e36f66411"}
+  left: 404
+ right: 201
+
+---- m06a_permission_scope_and_input_guards_never_panic_or_write stdout ----
+
+thread 'm06a_permission_scope_and_input_guards_never_panic_or_write' (9780800) panicked at crates/lt-api/tests/m00_us_005a.rs:546:5:
+assertion `left == right` failed: {"code":"VALIDATION_ERROR","details":[],"message":"未知權限碼：pos:read","request_id":"0b368a8b-e91f-4d2f-a0d0-852c3b63c414"}
+  left: 422
+ right: 201
+
+---- m06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches stdout ----
+
+thread 'm06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches' (9780793) panicked at crates/lt-api/tests/m00_us_005a.rs:258:5:
+assertion `left == right` failed: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"905576ca-1aee-47da-9b4a-a62b5f68a15a"}
+  left: 404
+ right: 201
+
+---- m06a_state_machine_pending_cancel_checkout_and_terminal_guards stdout ----
+
+thread 'm06a_state_machine_pending_cancel_checkout_and_terminal_guards' (9780801) panicked at crates/lt-api/tests/m00_us_005a.rs:484:5:
+assertion `left == right` failed: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"ea04813d-ba25-4719-b2eb-f32e71ef91fd"}
+  left: 404
+ right: 201
+
+---- m06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles stdout ----
+
+thread 'm06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles' (9780797) panicked at crates/lt-api/tests/m00_us_005a.rs:407:5:
+assertion `left == right` failed: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"82e3155a-d1ac-4bbf-9d42-eadc554f1a9a"}
+  left: 404
+ right: 201
+
+---- m06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row stdout ----
+
+thread 'm06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row' (9780794) panicked at crates/lt-api/tests/m00_us_005a.rs:295:36:
+called `Result::unwrap()` on an `Err` value: Database(PgDatabaseError { severity: Error, code: "42P01", message: "relation \"sales_orders\" does not exist", detail: None, hint: None, position: Some(Original(84)), where: None, schema: None, table: None, column: None, data_type: None, constraint: None, file: Some("parse_relation.c"), line: Some(1449), routine: Some("parserOpenTable") })
+
+---- m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal stdout ----
+
+thread 'm06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal' (9780796) panicked at crates/lt-api/tests/m00_us_005a.rs:352:5:
+assertion `left == right` failed: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"f0e2ab9b-dc44-4e2c-90f5-77ec0ef4fc1a"}
+  left: 404
+ right: 201
+
+---- m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation stdout ----
+
+thread 'm06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation' (9780799) panicked at crates/lt-api/tests/m00_us_005a.rs:528:18:
+unexpected 404 Not Found: {"code":"NOT_FOUND","details":[],"message":"找不到對應的路由","request_id":"2631b63c-440d-4160-a269-e2b2588ef689"}
+
+
+failures:
+    m06a_ac1_checkout_is_atomic_fifo_balanced_traceable_and_receipt_matches
+    m06a_ac1_failed_checkout_rolls_back_every_pos_inventory_journal_and_outbox_row
+    m06a_ac2_concurrent_replay_returns_original_and_different_payload_conflicts
+    m06a_ac3_partial_refund_restores_exact_fifo_layers_and_balances_reversal
+    m06a_ac4_mixed_discount_tax_shipping_are_exact_and_receipt_reconciles
+    m06a_ac5_day_close_is_derived_from_journal_and_ledger_exactly
+    m06a_dod_50_concurrent_checkouts_zero_oversell_zero_deadlock_and_full_reconciliation
+    m06a_permission_scope_and_input_guards_never_panic_or_write
+    m06a_state_machine_pending_cancel_checkout_and_terminal_guards
+
+test result: FAILED. 0 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.79s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_005a`

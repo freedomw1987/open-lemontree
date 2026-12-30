@@ -1,0 +1,18 @@
+services:
+  jewelry-gia:
+    build: .
+    ports:
+      - "9100:9100"
+    environment:
+      LT_CORE_URL: ${LT_CORE_URL:-http://host.docker.internal:8090}
+      LT_PLUGIN_API_TOKEN: ${LT_PLUGIN_API_TOKEN:?create a scoped token first}
+      LT_HMAC_SECRET: ${LT_HMAC_SECRET:?copy the one-time plugin secret}
+      RECORD_FILE: /data/records.jsonl
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - gia-records:/data
+    restart: unless-stopped
+
+volumes:
+  gia-records:

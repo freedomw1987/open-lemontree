@@ -1,0 +1,19 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.76s
+     Running tests/m00_us_002.rs (target/debug/deps/m00_us_002-f2ff175c018d9676)
+
+running 1 test
+
+thread 'm02_ac2_rbac_denies_stock_adjust_without_data_change' (11610008) panicked at crates/lt-api/tests/common/mod.rs:153:13:
+回應必須係合法 JSON: expected value at line 1 column 1; body=Missing request extension: Extension of type `axum::extract::connect_info::ConnectInfo<core::net::socket_addr::SocketAddr>` was not found. Perhaps you forgot to add it? See `axum::Extension`.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m02_ac2_rbac_denies_stock_adjust_without_data_change ... FAILED
+
+failures:
+
+failures:
+    m02_ac2_rbac_denies_stock_adjust_without_data_change
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 1.49s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_002`

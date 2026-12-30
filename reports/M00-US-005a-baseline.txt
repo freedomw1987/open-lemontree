@@ -1,0 +1,633 @@
+$ cargo test --workspace (baseline)
+   Compiling proc-macro2 v1.0.112
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling cfg-if v1.0.5
+   Compiling serde v1.0.230
+   Compiling libc v0.2.192
+   Compiling serde_core v1.0.230
+   Compiling typenum v1.20.1
+   Compiling memchr v2.8.4
+   Compiling stable_deref_trait v1.2.1
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.2
+   Compiling find-msvc-tools v0.1.18
+   Compiling hybrid-array v0.4.16
+   Compiling cmov v0.5.4
+   Compiling writeable v0.6.4
+   Compiling futures-core v0.3.34
+   Compiling shlex v2.0.1
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling cc v1.16.0
+   Compiling ctutils v0.4.9
+   Compiling crypto-common v0.2.2
+   Compiling utf8_iter v1.1.0
+   Compiling block-buffer v0.12.3
+   Compiling icu_normalizer_data v2.4.0
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.4
+   Compiling icu_properties_data v2.4.0
+   Compiling autocfg v1.5.2
+   Compiling syn v3.0.11
+   Compiling percent-encoding v2.3.2
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.157
+   Compiling syn v2.0.119
+   Compiling bitflags v2.13.2
+   Compiling hashbrown v0.17.2
+   Compiling cpufeatures v0.3.2
+   Compiling subtle v2.6.1
+   Compiling untrusted v0.9.0
+   Compiling parking_lot_core v0.9.12
+   Compiling tracing-core v0.1.37
+   Compiling futures-sink v0.3.34
+   Compiling errno v0.3.15
+   Compiling slab v0.4.12
+   Compiling scopeguard v1.2.0
+   Compiling futures-task v0.3.34
+   Compiling log v0.4.35
+   Compiling futures-io v0.3.34
+   Compiling lock_api v0.4.14
+   Compiling futures-util v0.3.34
+   Compiling signal-hook-registry v1.4.9
+   Compiling socket2 v0.6.7
+   Compiling mio v1.2.6
+   Compiling chacha20 v0.10.2
+   Compiling rustls v0.23.49
+   Compiling tinyvec v1.13.3
+   Compiling const-oid v0.10.3
+   Compiling ring v0.17.14
+   Compiling getrandom v0.2.17
+   Compiling digest v0.11.3
+   Compiling core-foundation-sys v0.8.7
+   Compiling unicode-bidi v0.3.18
+   Compiling crossbeam-utils v0.8.23
+   Compiling unicode-properties v0.1.5
+   Compiling unicode-normalization v0.1.26
+   Compiling uuid v1.30.0
+   Compiling iana-time-zone v0.1.65
+   Compiling indexmap v2.15.0
+   Compiling stringprep v0.1.5
+   Compiling form_urlencoded v1.2.3
+   Compiling foldhash v0.2.0
+   Compiling arrayvec v0.7.9
+   Compiling allocator-api2 v0.2.22
+   Compiling objc2-core-foundation v0.3.2
+   Compiling hashbrown v0.16.1
+   Compiling aho-corasick v1.1.5
+   Compiling synstructure v0.14.0
+   Compiling parking v2.2.1
+   Compiling crc-catalog v2.5.0
+   Compiling regex-syntax v0.8.12
+   Compiling event-listener v5.4.2
+   Compiling crc v3.4.0
+   Compiling hashlink v0.11.1
+   Compiling objc2-system-configuration v0.3.2
+   Compiling crossbeam-queue v0.3.14
+   Compiling hmac v0.13.0
+   Compiling thiserror v2.0.24
+   Compiling zeroize_derive v1.5.0
+   Compiling zeroize v1.9.2
+   Compiling rust_decimal v1.43.0
+   Compiling base64 v0.23.1
+   Compiling rustls-pki-types v1.16.0
+   Compiling serde_derive v1.0.230
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tracing-attributes v0.1.32
+   Compiling thiserror-impl v2.0.24
+   Compiling tokio-macros v2.7.2
+   Compiling regex-automata v0.4.19
+   Compiling zerofrom v0.1.8
+   Compiling tokio v1.55.0
+   Compiling tracing v0.1.45
+   Compiling yoke v0.8.4
+   Compiling sha2 v0.11.3
+   Compiling rand v0.10.5
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling rustls-webpki v0.103.17
+   Compiling md-5 v0.11.0
+   Compiling regex v1.13.2
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling fallible-iterator v0.2.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling smallvec v1.16.7
+   Compiling once_cell v1.21.4
+   Compiling byteorder v1.5.1
+   Compiling postgres-protocol v0.6.13
+   Compiling parking_lot v0.12.5
+   Compiling either v1.19.0
+   Compiling futures-intrusive v0.5.0
+   Compiling icu_provider v2.4.0
+   Compiling webpki-roots v1.0.12
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling chrono v0.4.46
+   Compiling atoi v2.0.0
+   Compiling futures-channel v0.3.34
+   Compiling base64 v0.22.1
+   Compiling dotenvy v0.15.7
+   Compiling tokio-stream v0.1.19
+   Compiling hex v0.4.3
+   Compiling hkdf v0.13.0
+   Compiling postgres-types v0.2.15
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling whoami v2.1.3
+   Compiling url v2.5.9
+   Compiling utoipa-gen v6.0.1
+   Compiling sqlx-core v0.9.1
+   Compiling heck v0.5.0
+   Compiling version_check v0.9.5
+   Compiling lazy_static v1.5.1
+   Compiling generic-array v0.14.7
+   Compiling sharded-slab v0.1.7
+   Compiling tracing-log v0.2.0
+   Compiling tracing-serde v0.2.1
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling async-trait v0.1.95
+   Compiling cpufeatures v0.2.17
+   Compiling num-conv v0.2.2
+   Compiling time-core v0.1.9
+   Compiling num-integer v0.1.47
+   Compiling time-macros v0.2.32
+   Compiling powerfmt v0.2.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling deranged v0.5.9
+   Compiling num-bigint v0.4.8
+   Compiling digest v0.10.7
+   Compiling sqlx-postgres v0.9.1
+   Compiling sha2 v0.10.9
+   Compiling matchers v0.2.0
+   Compiling hmac v0.12.1
+   Compiling tracing-subscriber v0.3.24
+   Compiling time v0.3.55
+   Compiling rand_core v0.6.4
+   Compiling base64ct v1.8.3
+   Compiling blake2 v0.10.6
+   Compiling password-hash v0.5.0
+   Compiling pem v3.0.6
+   Compiling argon2 v0.5.3
+   Compiling http v1.6.0
+   Compiling rustversion v1.0.23
+   Compiling ryu v1.0.23
+   Compiling httparse v1.10.1
+   Compiling tower-service v0.3.3
+   Compiling http-body v1.1.0
+   Compiling crc32fast v1.5.6
+   Compiling cfg_aliases v0.2.2
+   Compiling nix v0.32.0
+   Compiling utoipa v6.0.0
+   Compiling simple_asn1 v0.6.4
+   Compiling constant_time_eq v0.6.2
+   Compiling tower-layer v0.3.3
+   Compiling jsonwebtoken v9.3.1
+   Compiling csv-core v0.1.13
+   Compiling sqlx-macros-core v0.9.1
+   Compiling httpdate v1.0.4
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.3
+   Compiling bumpalo v3.20.4
+   Compiling zlib-rs v0.6.10
+   Compiling mime v0.3.18
+   Compiling simd-adler32 v0.3.10
+   Compiling hyper v1.13.1
+   Compiling zopfli v0.8.4
+   Compiling csv v1.4.0
+   Compiling http-body-util v0.1.5
+   Compiling unicase v2.10.0
+   Compiling typed-path v0.13.0
+   Compiling mime_guess v2.0.5
+   Compiling hyper-util v0.1.22
+   Compiling axum-core v0.5.6
+   Compiling tower v0.5.3
+   Compiling serde_urlencoded v0.7.1
+   Compiling serde_path_to_error v0.1.20
+   Compiling matchit v0.8.4
+   Compiling pastey v0.2.4
+   Compiling tower-http v0.7.1
+   Compiling axum v0.8.9
+   Compiling sqlx-macros v0.9.1
+   Compiling sqlx v0.9.1
+   Compiling flate2 v1.1.11
+   Compiling lt-core v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-core)
+   Compiling zip v9.10.1
+   Compiling utoipa-axum v0.3.0
+   Compiling lt-events v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-events)
+   Compiling lt-foundation v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-foundation)
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-enterprise)
+   Compiling lt-accounting v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-accounting)
+   Compiling lt-catalog v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-catalog)
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-inventory)
+   Compiling lt-identity v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-identity)
+   Compiling utoipa-swagger-ui v10.0.2
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-005a-pos-core/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.91s
+     Running unittests src/lib.rs (target/debug/deps/lt_accounting-02574f0c8a3e67d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/domain.rs (target/debug/deps/domain-5a2900f73b4f2007)
+
+running 3 tests
+test m05_unit_balance_direction_and_exact_4dp_normalization ... ok
+test m05_unit_reversal_swaps_every_side_without_changing_amount_or_party ... ok
+test m05_unit_pagination_is_bounded_and_overflow_safe ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_api-6c0958a822244696)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/gen_openapi.rs (target/debug/deps/gen_openapi-7fe91ecf2f501a0b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/server.rs (target/debug/deps/lt_server-e9ab478604805854)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/debug/deps/api-2f1a89e6bef2cede)
+
+running 5 tests
+test m01_openapi_31_spec_covers_routes_and_contract_schemas ... ok
+test m01_api_reuses_inbound_request_id ... ok
+test m01_api_health_returns_ok_and_version ... ok
+test m01_api_unknown_route_returns_unified_error_envelope ... ok
+test m01_openapi_spec_round_trips_through_json ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/error_envelope.rs (target/debug/deps/error_envelope-bfc28ce0d718a675)
+
+running 3 tests
+test m02_r7_identity_by_id_openapi_declares_405_error_envelope ... ok
+test m02_r7_identity_get_by_id_returns_401_or_405_envelope_without_extractor_panic ... ok
+test m02_r7_unregistered_methods_and_paths_never_return_500_or_text_plain ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.38s
+
+     Running tests/m00_us_001.rs (target/debug/deps/m00_us_001-a59ce093c3d9d855)
+
+running 8 tests
+test m01_api_openapi_covers_setup_and_auth_contracts ... ok
+test m01_api_stateless_router_still_serves_health_for_skeleton_probes ... ok
+test m01_api_setup_rejects_invalid_payload_with_field_details ... ok
+test m01_api_health_reports_503_when_database_unavailable ... ok
+test m01_api_health_returns_200_with_database_connection_ok ... ok
+test m01_api_login_rejects_bad_credentials_and_missing_token ... ok
+test m01_api_setup_is_locked_after_first_initialization ... ok
+test m01_api_admin_can_login_and_read_own_profile ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+     Running tests/m00_us_002.rs (target/debug/deps/m00_us_002-858b8216f3b45732)
+
+running 9 tests
+test m02_openapi_marks_identity_permissions_and_refresh ... ok
+test m02_ac4_external_auth_provider_stub_maps_local_role ... ok
+test m02_f1_meta_requires_bearer ... ok
+test m02_f3_repeated_denied_requests_have_zero_baseline_writes ... ok
+test m02_ac2_rbac_denies_stock_adjust_without_data_change ... ok
+test m02_ac3_store_and_warehouse_scope_isolation ... ok
+test m02_f2_identity_scope_enforced_without_client_headers ... ok
+test m02_ac1_login_and_session_validation ... ok
+test m02_ac5_master_crud_filters_and_immediate_role_changes ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.80s
+
+     Running tests/m00_us_003.rs (target/debug/deps/m00_us_003-2bb9c0e7c560dba6)
+
+running 12 tests
+test m03_dod_catalog_route_permissions_are_central_m03_subset ... ok
+test m03_dod_openapi_operations_have_security_and_matching_permissions ... ok
+test m03_dod_database_unique_indexes_reject_concurrent_duplicates ... ok
+test m03_dod_custom_field_schema_crud_indexes_and_outbox_events ... ok
+test m03_ac1_barcode_lookup_is_under_200ms_with_10000_products ... ok
+test m03_ac4_client_soft_delete_preserves_historical_order_trace ... ok
+test m03_ac2_dynamic_fields_labels_pos_display_and_exact_filtering ... ok
+test m03_ac3_missing_required_field_returns_422_with_named_detail ... ok
+test m03_ac3_rejects_wrong_number_boolean_date_enum_and_unknown_keys ... ok
+test m03_ac1_create_product_barcode_lookup_and_unique_conflicts ... ok
+test m03_dod_product_soft_delete_list_filter_and_event ... ok
+test m03_dod_permission_denial_returns_403_with_zero_data_change ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.29s
+
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-2d0cf058544cdf82)
+
+running 18 tests
+test m04_l01_checked_in_openapi_matches_generated ... ok
+test m04_ac1_ledger_drives_receipt_issue_and_database_immutability ... ok
+test m04_dod_60_concurrent_issues_never_oversell_or_deadlock ... ok
+test m04_low_r8_r9_every_protected_operation_matches_registry_openapi_and_permissions ... ok
+test m04_ac5_fifo_exact_cost_layer_transfer_and_valuation_conservation ... ok
+test m04_ac3_transfer_is_atomic_conserved_fifo_and_idempotent ... ok
+test m04_dod_transfer_and_stock_take_state_machines_reject_invalid_transitions ... ok
+test m04_ac4_stock_take_approval_appends_difference_with_actor_and_idempotency ... ok
+test m04_openapi_inventory_operations_have_security_permissions_and_error_contracts ... ok
+test m04_l03_idempotency_replay_with_different_payload_is_conflict ... ok
+test m04_ac2_negative_policy_rejects_atomically_and_allowed_warehouse_emits_alert ... ok
+test m04_dod_repeated_mixed_movements_always_reconcile_ledger_and_layers ... ok
+test m04_l06_layer_remaining_value_exactly_matches_signed_ledger_at_4dp ... ok
+test m04_dod_permission_scope_exact_overview_and_ledger_pagination ... ok
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... ok
+test m04_m04_stock_take_rejects_book_quantity_changed_after_submission ... ok
+test m04_m05_negative_deficit_layers_reconcile_quantity_and_value_to_zero ... ok
+test m04_m06_m07_m08_pagination_and_openapi_rejections_are_safe_and_exact ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.62s
+
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 18 tests
+test m06_ac1_csv_dry_run_reports_exact_rows_and_writes_nothing ... ok
+test m06_ac3_opening_export_never_emits_nonpositive_unimportable_rows ... ok
+test m06_ac1_json_dry_run_uses_one_based_array_positions ... ok
+test m06_ac4_chunked_oversize_bad_format_and_excess_rows_are_json_errors ... ok
+test m06_ac2_mid_batch_database_failure_rolls_back_every_row_and_event ... ok
+test m06_ac3_export_is_bounded_and_paginated ... ok
+test m06_openapi_import_export_contract_is_reachable_and_bounded ... ok
+test m06_ac2_atomic_import_opening_balance_reconciles_and_emits_real_audit_events ... ok
+test m06_ac3_bom_and_non_bom_csv_both_preserve_utf8 ... ok
+test m06_ac4_known_oversize_is_rejected_before_any_body_poll ... ok
+test m06_dod_export_emits_actor_timestamp_and_calls_audit_hook ... ok
+test m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards ... ok
+test m06_ac3_opening_balance_export_can_be_imported_into_fresh_organization ... ok
+test m06_dod_all_six_templates_download_and_parse_with_their_own_importer ... ok
+test m06_dod_extreme_inputs_never_panic_and_return_explicit_json_errors ... ok
+test m06_ac3_csv_json_round_trip_preserves_chinese_and_custom_field_types ... ok
+test m06_dod_missing_import_or_export_permission_is_403_with_zero_changes ... ok
+test m06_review_medium_1_2_csv_round_trip_preserves_missing_custom_fields ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.55s
+
+     Running tests/m00_us_006_review_fixes.rs (target/debug/deps/m00_us_006_review_fixes-88f3c6b0cb39c842)
+
+running 1 test
+test m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+     Running tests/m00_us_010.rs (target/debug/deps/m00_us_010-d48799d63eb9a852)
+
+running 14 tests
+test m05_ac1_legacy_organization_is_seeded_idempotently_on_first_use ... ok
+test m05_dod_database_append_only_acl_guc_truncate_and_non_owner_bypass_probes ... ok
+test m05_ac2_line_count_positive_amount_scale_and_overflow_guards ... ok
+test m05_ac3_posted_is_http_immutable_reversal_is_auditable_single_and_balanced ... ok
+test m05_openapi_registry_permissions_statuses_and_optional_fields_are_exact ... ok
+test m05_ac2_ar_ap_require_exact_party_type_and_zero_writes ... ok
+test m05_ac2_post_is_exact_atomic_idempotent_and_emits_versioned_event ... ok
+test m05_dod_50_concurrent_posts_zero_deadlock_and_full_reconciliation ... ok
+test m05_ac2_unbalanced_is_422_with_zero_writes ... ok
+test m05_ac1_default_coa_custom_types_duplicate_deactivate_and_delete_guards ... ok
+test m05_ac4_trial_balance_party_subledgers_and_exact_date_party_filters ... ok
+test m05_dod_pagination_rejections_and_path_errors_are_bounded_json ... ok
+test m05_dod_post_journal_in_tx_shares_caller_commit_and_rollback ... ok
+test m05_dod_permission_negatives_are_403_and_real_post_scope_allows_plugin_style_credential ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.89s
+
+     Running tests/m00_us_010_provisioning.rs (target/debug/deps/m00_us_010_provisioning-22e7e9c7dd442799)
+
+running 2 tests
+test m05_role_guard_drops_temporary_role_and_schema_even_when_test_panics ... ok
+test m05_op1_existing_nologin_role_is_repaired_idempotently_and_can_connect ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+
+     Running tests/m00_us_010_review_fixes.rs (target/debug/deps/m00_us_010_review_fixes-cbb58e36ebab7528)
+
+running 10 tests
+test m05_review_m05_foundation_has_no_runtime_or_test_dependency_on_m05 ... ok
+test m05_review_c_migrate_url_is_optional_and_falls_back_to_runtime_url ... ok
+test m05_review_openapi_declares_pagination_party_period_and_string_amount_semantics ... ok
+test m05_review_m05_seeder_failure_rolls_back_organization_and_setup_lock ... ok
+test m05_review_l06_m04_and_m05_definer_functions_have_no_public_execute_and_runtime_grant ... ok
+test m05_review_m07_custom_ar_account_uses_data_driven_party_rule_everywhere ... ok
+test m05_runtime_role_provisioning_sql_is_idempotent_on_existing_schema ... ok
+test m05_review_m02_m03_closing_is_cumulative_and_party_filters_whole_balanced_entries ... ok
+test m05_review_m06_l01_l02_l03_pagination_and_decimal_wire_contracts_are_strict ... ok
+test m05_review_c_least_privilege_role_posts_but_cannot_bypass_ledger_guards ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.26s
+
+     Running tests/m00_us_010_shell_provisioning.rs (target/debug/deps/m00_us_010_shell_provisioning-1c1874f2901d6f2b)
+
+running 1 test
+test m05_shell_wrapper_provisions_new_and_existing_nologin_roles ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.88s
+
+     Running tests/role_guard.rs (target/debug/deps/role_guard-d05251cd6d9abf15)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/server_startup.rs (target/debug/deps/server_startup-56a9f6c8a59c74e8)
+
+running 3 tests
+test m01_foundation_server_aborts_naming_every_missing_env_var ... ok
+test m01_foundation_server_aborts_on_malformed_values ... ok
+test m01_foundation_server_aborts_without_leaking_secrets_when_database_unreachable ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.70s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_catalog-866b68b4f9500a23)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/csv_io.rs (target/debug/deps/csv_io-155b50b6153ac4b9)
+
+running 3 tests
+test m06_unit_json_flattens_custom_fields_without_float_arithmetic ... ok
+test m06_unit_malformed_inputs_are_structured_errors_not_panics ... ok
+test m06_unit_csv_bom_quotes_crlf_embedded_newline_round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_core-0945e0a8be310d8e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/core.rs (target/debug/deps/core-1b72d641d785c826)
+
+running 6 tests
+test m01_core_error_code_maps_to_default_http_status ... ok
+test m01_core_error_code_serializes_to_stable_screaming_snake ... ok
+test m01_core_log_format_parses_env_value ... ok
+test m01_core_sqlx_09_query_requires_static_str_or_audited_dynamic ... ok
+test m01_core_error_envelope_matches_unified_contract ... ok
+test m01_core_structured_log_emits_json_with_fields ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_enterprise-3e8810e1e47e6df6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/enterprise.rs (target/debug/deps/enterprise-cf968f38cc0aba78)
+
+running 3 tests
+test m01_ee_traits_are_object_safe_extension_points ... ok
+test m01_ee_audit_hook_is_noop_in_ce_without_failing_core ... ok
+test m01_ee_ce_mode_degrades_gracefully_without_license ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_events-bb307093045b04bf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/events.rs (target/debug/deps/events-3e8f335da361046f)
+
+running 4 tests
+test m01_events_signature_header_names_are_contract_constants ... ok
+test m01_events_webhook_signature_is_hmac_sha256_of_timestamp_dot_body ... ok
+test m01_events_envelope_matches_outbox_v1_contract ... ok
+test m01_events_envelope_round_trips ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_foundation-7d10ca8cc32c5b6b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/auth.rs (target/debug/deps/auth-204739c31b178d5e)
+
+running 4 tests
+test m01_foundation_token_round_trips_and_rejects_tampering ... ok
+test m01_foundation_login_rejects_wrong_password_and_unknown_email ... ok
+test m01_foundation_initial_admin_can_login_with_issued_credentials ... ok
+test m01_foundation_password_hash_is_argon2id_and_salted ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+
+     Running tests/config.rs (target/debug/deps/config-cab7e55fa8c4e01d)
+
+running 8 tests
+test m01_foundation_config_exit_code_is_distinct_from_panic ... ok
+test m01_foundation_config_blank_value_counts_as_missing ... ok
+test m01_foundation_config_rejects_malformed_optional_values ... ok
+test m01_foundation_config_missing_required_keys_are_named ... ok
+test m01_foundation_config_accepts_valid_env_and_applies_defaults ... ok
+test m01_foundation_config_rejects_short_or_placeholder_jwt_secret ... ok
+test m01_foundation_config_rejects_wrong_database_url_scheme ... ok
+test m01_foundation_config_applies_database_retry_default ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/setup.rs (target/debug/deps/setup-f2dc45ba3d948607)
+
+running 8 tests
+test m01_foundation_setup_defaults_store_and_warehouse_codes ... ok
+test m01_foundation_setup_validation_is_pure_and_field_level ... ok
+test m01_foundation_setup_rejects_invalid_payload_without_writing ... ok
+test m01_foundation_fresh_database_reports_not_initialized ... ok
+test m01_foundation_setup_creates_org_admin_store_and_default_warehouse ... ok
+test m01_foundation_second_setup_call_is_locked_and_writes_nothing ... ok
+test m01_foundation_data_survives_restart_and_migration_is_idempotent ... ok
+test m01_foundation_concurrent_setup_only_one_wins ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_identity-af5f735395b9c526)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/lt_inventory-206ff3931ab0dad3)
+
+running 2 tests
+test models::tests::m04_l08_document_state_machines_reject_skips_and_terminal_mutation ... ok
+test models::tests::m04_l08_page_offset_is_bounded_and_overflow_safe ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_accounting
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_catalog
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_enterprise
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_events
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_foundation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_identity
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lt_inventory
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

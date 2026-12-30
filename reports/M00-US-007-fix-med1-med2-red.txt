@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+
+thread 'm07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire' (11352335) panicked at crates/lt-api/tests/m00_us_007.rs:1197:10:
+錯 HMAC 不得入 delivery: PgQueryResult { rows_affected: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire ... FAILED
+
+failures:
+
+failures:
+    m07_fix_med1_med2_db_verifies_hmac_and_attempt_matches_wire
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 1.04s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

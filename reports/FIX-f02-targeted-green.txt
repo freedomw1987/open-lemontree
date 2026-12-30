@@ -1,0 +1,58 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/fix-f02/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running tests/m00_us_011.rs (target/debug/deps/m00_us_011-c4316b610389728a)
+
+running 8 tests
+test m09_openapi_permissions_are_live_not_dead_codes ... ok
+M09_SUPPLIER_DB_DELETE ERROR: error returned from database: supplier with purchase orders can only be soft deleted at line 3913
+test m09_ac4_filters_pagination_trace_links_and_bad_queries ... ok
+test m09_ac2_multi_item_receipt_fifo_journal_party_outbox_and_idempotency ... ok
+M09_RECON fifo_remaining=65.7036 account_1201=65.7036 balances=8.5000 signed_ledger=8.5000 unbalanced=0 balance_mismatch=0
+M09_DB_GUARDS direct_insert=ERROR: error returned from database: direct purchasing writes are forbidden; use SECURITY DEFINER purchasing functions at line 3913
+M09_DB_GUARDS direct_update=ERROR: error returned from database: direct purchasing writes are forbidden; use SECURITY DEFINER purchasing functions at line 3913
+M09_DB_GUARDS direct_return=ERROR: error returned from database: direct purchasing writes are forbidden; use SECURITY DEFINER purchasing functions at line 3913
+M09_DB_GUARDS lt_app_insert=ERROR: error returned from database: permission denied for table purchase_orders at line 2812
+M09_DB_GUARDS null_journal=ERROR: error returned from database: purchase receipt requires non-null journal_entry_id at line 3913
+M09_DB_GUARDS wrong_journal=ERROR: error returned from database: purchase receipt journal must belong to order and organization at line 3913
+M09_DB_GUARDS controlled_overreturn=ERROR: error returned from database: purchase return quantity exceeds original receipt quantity at line 3913
+M09_DEFINER_ACL functions=9 public_execute=0 runtime_execute=all; append_purchase_return lt_app=t PUBLIC=f
+test m09_ac1_supplier_crud_unique_soft_delete_and_history ... ok
+test m09_dod_reconciliation_db_guards_acl_and_controlled_overreturn ... ok
+test m09_ac3_original_po_fifo_return_status_reversal_and_overreturn_guards ... ok
+M09_REPLAY_CONCURRENT=30 succeeded=30 orders=1 ledger=3 elapsed_ms=1050 deadlocks=0
+test m09_ac2_atomic_rollback_input_guards_and_concurrent_replay ... ok
+M09_RETURN_CONCURRENT=30 created=10 rejected=20 final_balance=0 returned=10.0000 elapsed_ms=1056 deadlocks=0
+test m09_permissions_scope_and_concurrent_zero_overreturn ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.73s
+
+     Running tests/m00_us_011_review_fixes.rs (target/debug/deps/m00_us_011_review_fixes-3cf9f4d687ae819c)
+
+running 6 tests
+F_HIGH2_SELF_REGISTER ERROR: error returned from database: permission denied for function register_inventory_movement at line 2812
+F_HIGH2_DIRECT_MARKER ERROR: error returned from database: permission denied for table inventory_movement_documents at line 2812
+F_HIGH2_RANDOM_REFERENCE ERROR: error returned from database: stock ledger reference document not found or inconsistent: receipt at line 3913
+F02_MISSING_REFERENCE ERROR: error returned from database: purchase return reference must be a pending return in organization at line 3913
+F02_CROSS_ORG_REFERENCE ERROR: error returned from database: purchase return reference must be a pending return in organization at line 3913
+F_MED1_DIRECT_UPDATE ERROR: error returned from database: direct purchasing writes are forbidden; use SECURITY DEFINER purchasing functions at line 3913
+F_MED1_CONTROLLED_DIRECT_UPDATE ERROR: error returned from database: completed purchase return FIFO allocations are immutable at line 3913
+F_MED1_OLD_SIGNATURE ERROR: error returned from database: permission denied for function purchasing_set_return_allocations at line 2812
+F04_COMPLETED_ALLOCATIONS ERROR: error returned from database: completed purchase return FIFO allocations are immutable at line 3913
+F_MED1_CROSS_ORG ERROR: error returned from database: purchase return line organization mismatch at line 3913
+F02_COMPLETED_REFERENCE ERROR: error returned from database: purchase return reference must be a pending return in organization at line 3913
+F03_MISSING_ORG ERROR: error returned from database: supplier organization not found at line 3913
+test m09_f_high2_runtime_cannot_self_issue_movement_credentials ... ok
+test m09_f_med1_completed_allocations_and_cross_org_updates_are_rejected ... ok
+test m09_f02_runtime_return_reference_is_pending_and_org_scoped ... ok
+test m09_f03_runtime_supplier_organization_is_explicitly_checked ... ok
+M09_FRACTIONAL_RECON fifo_formula=0.2781 account_1201=0.2781 balances=3.7500 signed_ledger=3.7500 unbalanced=0 mismatch=0
+F_HIGH1_M04_FAKE_RECEIPT ERROR: error returned from database: stock ledger reference document not found or inconsistent: receipt at line 3913
+F_HIGH1_M04_FAKE_ISSUE ERROR: error returned from database: stock ledger reference document not found or inconsistent: issue at line 3913
+F_HIGH1_PURCHASE_FAKE_RETURN ERROR: error returned from database: purchase return reference must be a pending return in organization at line 3913
+F_HIGH1_FAKE_JOURNAL ERROR: error returned from database: journal source reference document not found or inconsistent: purchase_receipt at line 3913
+F_HIGH1_PENDING_COMMIT ERROR: error returned from database: stock ledger reference document is not completed with a matching journal or internal movement marker: purchase_return at line 3913
+test m09_dod3_fractional_valuation_and_midpoint_ties_stay_exact ... ok
+test m09_f_high1_runtime_fake_references_and_commit_bypass_leave_zero_residue ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.25s
+

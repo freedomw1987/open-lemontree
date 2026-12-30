@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling lt-enterprise v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-enterprise)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running tests/license_ee.rs (target/debug/deps/license_ee-15d04e15380e438c)
+
+running 2 tests
+test m08_license_issue_verify_tamper_and_grace_boundaries ... ok
+test m08_issuer_binary_emits_a_real_license_accepted_by_the_offline_verifier ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+

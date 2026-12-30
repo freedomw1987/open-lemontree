@@ -1,0 +1,347 @@
+--- a/crates/lt-api/src/routes/auth.rs
++++ b/crates/lt-api/src/routes/auth.rs
+@@ -2,7 +2,7 @@
+ 
+ use axum::extract::rejection::JsonRejection;
+ use axum::extract::{Extension, State};
+-use axum::http::StatusCode;
++use axum::http::{HeaderMap, StatusCode};
+ use axum::response::{IntoResponse, Response};
+ use axum::Json;
+ use lt_core::{ApiError, ErrorCode};
+@@ -61,6 +61,7 @@
+ )]
+ pub async fn login(
+     State(state): State<AppState>,
++    headers: HeaderMap,
+     payload: Result<Json<LoginRequest>, JsonRejection>,
+ ) -> Response {
+     let Some(pool) = &state.db else {
+@@ -98,7 +99,25 @@
+     )
+     .await
+     {
+-        Ok(pair) => (StatusCode::OK, Json(LoginResponse::from(pair))).into_response(),
++        Ok(pair) => {
++            let event = lt_enterprise::audit::AuditEvent::new(
++                "auth.login",
++                Some(&pair.user.id.to_string()),
++            )
++            .organization(pair.user.organization_id.to_string())
++            .actor_email(&pair.user.email)
++            .source_ip(crate::audit::source_ip(&headers))
++            .entity("user", pair.user.id.to_string())
++            .snapshots(
++                Some(serde_json::json!({})),
++                Some(crate::audit::snapshot(&pair.user)),
++            )
++            .request_id(crate::middleware::current_request_id());
++            if let Err(response) = crate::audit::record(&state, &event).await {
++                return response;
++            }
++            (StatusCode::OK, Json(LoginResponse::from(pair))).into_response()
++        }
+         Err(lt_identity::error::IdentityError::Unauthorized) => crate::error::render(
+             ApiError::new(ErrorCode::Unauthorized, "帳號或密碼不正確，或帳號已停用"),
+         ),
+--- a/crates/lt-api/src/routes/identity.rs
++++ b/crates/lt-api/src/routes/identity.rs
+@@ -2,7 +2,7 @@
+ 
+ use axum::extract::rejection::JsonRejection;
+ use axum::extract::{Extension, Path, Query, State};
+-use axum::http::StatusCode;
++use axum::http::{HeaderMap, StatusCode};
+ use axum::response::{IntoResponse, Response};
+ use axum::Json;
+ use lt_core::{ApiError, ErrorCode};
+@@ -73,17 +73,8 @@
+ }
+ 
+ async fn allow_create<T>(
+-    _pool: &sqlx::PgPool,
+-    _auth: &AuthContext,
+-    _input: &T,
+-) -> Result<(), IdentityError> {
+-    Ok(())
+-}
+-
+-async fn allow_update<T>(
+     _pool: &sqlx::PgPool,
+     _auth: &AuthContext,
+-    _id: Uuid,
+     _input: &T,
+ ) -> Result<(), IdentityError> {
+     Ok(())
+@@ -343,15 +334,59 @@
+     update_employee,
+     employee_update_scope
+ );
+-update_api!(
+-    update_role,
+-    "/api/v1/identity/roles/{id}",
+-    "編輯角色權限矩陣",
+-    UpdateRole,
+-    Role,
+-    update_role,
+-    allow_update
+-);
++#[utoipa::path(
++    put, path = "/api/v1/identity/roles/{id}", tag = "identity", summary = "編輯角色權限矩陣",
++    description = "需要 identity:manage；權限變更實時生效，EE 下寫入 before/after Audit Log。",
++    security(("bearerAuth" = [])), extensions(("permission" = json!(MANAGE))),
++    request_body = UpdateRole, params(("id" = Uuid, Path, description = "角色 UUID")),
++    responses((status = 200, description = "角色已更新", body = Role), (status = 400, description = "UUID 格式錯誤", body = lt_core::ErrorEnvelope),
++        (status = 401, description = "未認證", body = lt_core::ErrorEnvelope), (status = 403, description = "權限不足或系統保護", body = lt_core::ErrorEnvelope),
++        (status = 404, description = "角色不存在", body = lt_core::ErrorEnvelope), (status = 405, description = "路徑存在但 HTTP method 未註冊", body = lt_core::ErrorEnvelope),
++        (status = 422, description = "權限碼驗證失敗", body = lt_core::ErrorEnvelope))
++)]
++pub async fn update_role(
++    State(state): State<AppState>,
++    Extension(auth): Extension<AuthContext>,
++    Path(id): Path<String>,
++    headers: HeaderMap,
++    payload: Result<Json<UpdateRole>, JsonRejection>,
++) -> Response {
++    let pool = match pool(&state) {
++        Ok(pool) => pool,
++        Err(response) => return response,
++    };
++    let id = match crate::routes::uuid_path(&id, "id") {
++        Ok(id) => id,
++        Err(response) => return response,
++    };
++    let input = match parse(payload) {
++        Ok(input) => input,
++        Err(response) => return response,
++    };
++    let before = match repository::get_role(pool, id).await {
++        Ok(role) => role,
++        Err(error) => return self::error(error),
++    };
++    match repository::update_role(pool, id, &input).await {
++        Ok(model) => {
++            let event = crate::audit::event(
++                &auth,
++                "identity.role.updated",
++                "role",
++                id,
++                Some(crate::audit::snapshot(&before)),
++                Some(crate::audit::snapshot(&model)),
++                &headers,
++            );
++            if let Err(response) = crate::audit::record(&state, &event).await {
++                return response;
++            }
++            (StatusCode::OK, Json(model)).into_response()
++        }
++        Err(error) => self::error(error),
++    }
++}
++
+ update_api!(
+     update_store,
+     "/api/v1/identity/stores/{id}",
+--- a/crates/lt-api/src/routes/catalog.rs
++++ b/crates/lt-api/src/routes/catalog.rs
+@@ -2,7 +2,7 @@
+ 
+ use axum::extract::rejection::JsonRejection;
+ use axum::extract::{Extension, Path, Query, State};
+-use axum::http::StatusCode;
++use axum::http::{HeaderMap, StatusCode};
+ use axum::response::{IntoResponse, Response};
+ use axum::Json;
+ use lt_catalog::models::*;
+@@ -257,15 +257,61 @@
+     };
+ }
+ 
+-update_api!(
+-    update_product,
+-    "/api/v1/catalog/products/{id}",
+-    "更新商品與 Custom Fields",
+-    UpdateProduct,
+-    Product,
+-    update_product,
+-    PRODUCT_WRITE
+-);
++#[utoipa::path(
++    put, path = "/api/v1/catalog/products/{id}", tag = "catalog", summary = "更新商品與 Custom Fields",
++    description = "需要 product:write；價格變更在 EE 下記錄 before/after Audit Log。",
++    security(("bearerAuth" = [])), extensions(("permission" = json!(PRODUCT_WRITE))),
++    params(("id" = Uuid, Path, description = "商品 UUID")), request_body = UpdateProduct,
++    responses((status = 200, description = "商品已更新", body = Product), (status = 400, description = "UUID 格式錯誤", body = lt_core::ErrorEnvelope),
++        (status = 401, description = "未認證", body = lt_core::ErrorEnvelope), (status = 403, description = "權限不足", body = lt_core::ErrorEnvelope),
++        (status = 404, description = "商品不存在", body = lt_core::ErrorEnvelope), (status = 405, description = "路徑存在但 HTTP method 未註冊", body = lt_core::ErrorEnvelope),
++        (status = 409, description = "唯一鍵衝突", body = lt_core::ErrorEnvelope), (status = 422, description = "欄位驗證失敗", body = lt_core::ErrorEnvelope))
++)]
++pub async fn update_product(
++    State(state): State<AppState>,
++    Extension(auth): Extension<AuthContext>,
++    Path(id): Path<String>,
++    headers: HeaderMap,
++    payload: Result<Json<UpdateProduct>, JsonRejection>,
++) -> Response {
++    let pool = match pool(&state) {
++        Ok(pool) => pool,
++        Err(response) => return response,
++    };
++    let id = match crate::routes::uuid_path(&id, "id") {
++        Ok(id) => id,
++        Err(response) => return response,
++    };
++    let input = match parse(payload) {
++        Ok(input) => input,
++        Err(response) => return response,
++    };
++    let before = match repository::get_product(pool, id).await {
++        Ok(product) => product,
++        Err(error) => return crate::error::render(error),
++    };
++    match repository::update_product(pool, id, &input, auth.user.id).await {
++        Ok(model) => {
++            if before.price != model.price {
++                let event = crate::audit::event(
++                    &auth,
++                    "catalog.product.price_changed",
++                    "product",
++                    id,
++                    Some(crate::audit::snapshot(&before)),
++                    Some(crate::audit::snapshot(&model)),
++                    &headers,
++                );
++                if let Err(response) = crate::audit::record(&state, &event).await {
++                    return response;
++                }
++            }
++            (StatusCode::OK, Json(model)).into_response()
++        }
++        Err(error) => crate::error::render(error),
++    }
++}
++
+ update_api!(
+     update_client,
+     "/api/v1/catalog/clients/{id}",
+--- a/crates/lt-api/src/routes/inventory.rs
++++ b/crates/lt-api/src/routes/inventory.rs
+@@ -2,7 +2,7 @@
+ 
+ use axum::extract::rejection::JsonRejection;
+ use axum::extract::{Extension, Path, State};
+-use axum::http::StatusCode;
++use axum::http::{HeaderMap, StatusCode};
+ use axum::response::{IntoResponse, Response};
+ use axum::Json;
+ use lt_core::{ApiError, ErrorCode};
+@@ -337,12 +337,57 @@
+     "提交盤點單",
+     submit_stock_take
+ );
+-stock_take_action_api!(
+-    approve_stock_take,
+-    "/api/v1/inventory/stock-takes/{id}/approve",
+-    "核准盤點並 append 差異調整",
+-    approve_stock_take
+-);
++#[utoipa::path(
++    post, path = "/api/v1/inventory/stock-takes/{id}/approve", tag = "inventory", summary = "核准盤點並 append 差異調整",
++    description = "需要 stock:adjust 與倉庫 Scope；EE 下記錄盤點調整 before/after Audit Log。",
++    security(("bearerAuth" = [])), extensions(("permission" = json!(STOCK_ADJUST))),
++    params(("id" = Uuid, Path, description = "盤點單 UUID")),
++    responses((status = 200, description = "盤點已核准", body = StockTake), (status = 400, description = "UUID 格式錯誤", body = lt_core::ErrorEnvelope),
++        (status = 401, description = "未認證", body = lt_core::ErrorEnvelope), (status = 403, description = "權限或倉庫 Scope 不足", body = lt_core::ErrorEnvelope),
++        (status = 404, description = "盤點單不存在", body = lt_core::ErrorEnvelope), (status = 405, description = "路徑存在但 HTTP method 未註冊", body = lt_core::ErrorEnvelope),
++        (status = 409, description = "狀態或庫存衝突", body = lt_core::ErrorEnvelope))
++)]
++pub async fn approve_stock_take(
++    State(state): State<AppState>,
++    Extension(auth): Extension<AuthContext>,
++    Path(id): Path<String>,
++    headers: HeaderMap,
++) -> Response {
++    let pool = match pool(&state) {
++        Ok(pool) => pool,
++        Err(response) => return response,
++    };
++    let id = match uuid(&id, "id") {
++        Ok(id) => id,
++        Err(response) => return response,
++    };
++    if let Err(response) = stock_take_scope(pool, &auth, id).await {
++        return response;
++    }
++    let before = match repository::get_stock_take(pool, id).await {
++        Ok(take) => take,
++        Err(error) => return crate::error::render(error),
++    };
++    match repository::approve_stock_take(pool, id, auth.user.id).await {
++        Ok(model) => {
++            let event = crate::audit::event(
++                &auth,
++                "inventory.stock_take.approved",
++                "stock_take",
++                id,
++                Some(crate::audit::snapshot(&before)),
++                Some(crate::audit::snapshot(&model)),
++                &headers,
++            );
++            if let Err(response) = crate::audit::record(&state, &event).await {
++                return response;
++            }
++            (StatusCode::OK, Json(model)).into_response()
++        }
++        Err(error) => crate::error::render(error),
++    }
++}
++
+ stock_take_action_api!(
+     cancel_stock_take,
+     "/api/v1/inventory/stock-takes/{id}/cancel",
+--- a/crates/lt-api/src/routes/pos.rs
++++ b/crates/lt-api/src/routes/pos.rs
+@@ -264,7 +264,7 @@
+         Ok(input) => input,
+         Err(response) => return response,
+     };
+-    match repository::get_order(pool, auth.user.organization_id, id).await {
++    let before_order = match repository::get_order(pool, auth.user.organization_id, id).await {
+         Ok(order) => {
+             if let Err(response) = store_scope(&auth, order.store_id) {
+                 return response;
+@@ -272,9 +272,10 @@
+             if let Err(response) = warehouse_scope(&auth, order.warehouse_id) {
+                 return response;
+             }
++            order
+         }
+         Err(error) => return crate::error::render(error),
+-    }
++    };
+     match repository::refund(
+         pool,
+         auth.user.organization_id,
+@@ -285,7 +286,21 @@
+     )
+     .await
+     {
+-        Ok(returned) => (StatusCode::CREATED, Json(returned)).into_response(),
++        Ok(returned) => {
++            let event = crate::audit::event(
++                &auth,
++                "pos.return.completed",
++                "sales_return",
++                returned.id,
++                Some(crate::audit::snapshot(&before_order)),
++                Some(crate::audit::snapshot(&returned)),
++                &headers,
++            );
++            if let Err(response) = crate::audit::record(&state, &event).await {
++                return response;
++            }
++            (StatusCode::CREATED, Json(returned)).into_response()
++        }
+         Err(error) => crate::error::render(error),
+     }
+ }

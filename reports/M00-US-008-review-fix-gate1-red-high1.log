@@ -1,0 +1,36 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-008-enterprise/crates/lt-api)
+error[E0433]: cannot find `ManualClock` in `ee`
+   --> crates/lt-api/tests/m00_us_008.rs:666:36
+    |
+666 |     let clock = lt_enterprise::ee::ManualClock::new(Utc::now());
+    |                                    ^^^^^^^^^^^ could not find `ManualClock` in `ee`
+
+error[E0599]: no associated function or constant named `with_clock` found for struct `EnterpriseRuntime` in the current scope
+   --> crates/lt-api/tests/m00_us_008.rs:679:57
+    |
+679 |     let runtime = lt_enterprise::ee::EnterpriseRuntime::with_clock(
+    |                                                         ^^^^^^^^^^ associated function or constant not found in `EnterpriseRuntime`
+    |
+note: if you're trying to build a new `EnterpriseRuntime` consider using one of the following associated functions:
+      EnterpriseRuntime::new
+      EnterpriseRuntime::from_env
+   --> crates/lt-enterprise/src/ee/runtime.rs:17:5
+    |
+ 17 | /     pub fn new(
+ 18 | |         pool: PgPool,
+ 19 | |         public_key: impl Into<String>,
+ 20 | |         initial_license: Option<&str>,
+ 21 | |         grace_days: i64,
+ 22 | |     ) -> Self {
+    | |_____________^
+...
+ 35 |       pub fn from_env(pool: PgPool) -> Self {
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0433, E0599.
+For more information about an error, try `rustc --explain E0433`.
+error: could not compile `lt-api` (test "m00_us_008") due to 2 previous errors

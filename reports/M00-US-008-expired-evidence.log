@@ -1,0 +1,13 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.99s
+     Running tests/m00_us_008.rs (target/debug/deps/m00_us_008-2f42c850b483efe1)
+
+running 1 test
+M08_EXPIRED pos_checkout=201 pos_refund=201 history=200 EE=402 audit_rows=0
+test m08_ac4_expired_license_degrades_to_ce_without_blocking_pos_refund_or_history ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.34s
+

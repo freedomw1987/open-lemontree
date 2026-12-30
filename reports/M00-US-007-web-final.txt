@@ -1,0 +1,132 @@
+
+> open-lemontree-web-admin@0.1.0 typecheck
+> tsc --noEmit
+
+
+> open-lemontree-web-admin@0.1.0 lint
+> oxlint
+
+
+> open-lemontree-web-admin@0.1.0 test
+> node --test src/*.test.ts
+
+TAP version 13
+# Subtest: M05 amount fields never silently coerce blank, zero, negative or excess scale
+ok 1 - M05 amount fields never silently coerce blank, zero, negative or excess scale
+  ---
+  duration_ms: 0.983291
+  type: 'test'
+  ...
+# Subtest: M05 accounting query keeps exact date and party filters with bounded pagination inputs
+ok 2 - M05 accounting query keeps exact date and party filters with bounded pagination inputs
+  ---
+  duration_ms: 0.402708
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL sends status=all for products, clients and schemas
+ok 3 - M03 catalog list URL sends status=all for products, clients and schemas
+  ---
+  duration_ms: 1.050292
+  type: 'test'
+  ...
+# Subtest: M03 catalog list URL keeps active-by-default when status is omitted
+ok 4 - M03 catalog list URL keeps active-by-default when status is omitted
+  ---
+  duration_ms: 0.116458
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL sends status=all for every namespace
+ok 5 - M02 identity list URL sends status=all for every namespace
+  ---
+  duration_ms: 0.176166
+  type: 'test'
+  ...
+# Subtest: M02 identity list URL omits status when it is not provided
+ok 6 - M02 identity list URL omits status when it is not provided
+  ---
+  duration_ms: 0.094
+  type: 'test'
+  ...
+# Subtest: M06 import/export page builds real endpoint paths and bounded export pagination
+ok 7 - M06 import/export page builds real endpoint paths and bounded export pagination
+  ---
+  duration_ms: 0.999417
+  type: 'test'
+  ...
+# Subtest: M06 dry-run table keeps exact row, field, code and 98/100 summary
+ok 8 - M06 dry-run table keeps exact row, field, code and 98/100 summary
+  ---
+  duration_ms: 0.118166
+  type: 'test'
+  ...
+# Subtest: M04 inventory overview query preserves filters and exact pagination
+ok 9 - M04 inventory overview query preserves filters and exact pagination
+  ---
+  duration_ms: 0.942458
+  type: 'test'
+  ...
+# Subtest: M04 product ledger and layers use their distinct paginated routes
+ok 10 - M04 product ledger and layers use their distinct paginated routes
+  ---
+  duration_ms: 0.17875
+  type: 'test'
+  ...
+# Subtest: M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+ok 11 - M04 M-09 blank stock-take cost uses server FIFO fallback instead of zero
+  ---
+  duration_ms: 9.181083
+  type: 'test'
+  ...
+# Subtest: M04 M-09 explicit stock-take cost remains independent and precise
+ok 12 - M04 M-09 explicit stock-take cost remains independent and precise
+  ---
+  duration_ms: 0.174959
+  type: 'test'
+  ...
+# Subtest: M07 UI subscriptions accept only server-defined event schemas
+ok 13 - M07 UI subscriptions accept only server-defined event schemas
+  ---
+  duration_ms: 0.76025
+  type: 'test'
+  ...
+# Subtest: M07 API key and HMAC secret exist only in one-time credential state
+ok 14 - M07 API key and HMAC secret exist only in one-time credential state
+  ---
+  duration_ms: 0.115292
+  type: 'test'
+  ...
+# Subtest: M07 dead-letter URL preserves filters and bounded pagination
+ok 15 - M07 dead-letter URL preserves filters and bounded pagination
+  ---
+  duration_ms: 0.143541
+  type: 'test'
+  ...
+# Subtest: M07 batch resend selects dead letters only and destructive actions confirm
+ok 16 - M07 batch resend selects dead letters only and destructive actions confirm
+  ---
+  duration_ms: 0.0695
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 101.825583
+
+> open-lemontree-web-admin@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.31 kB
+dist/assets/index-CQZ4VeqK.css   20.35 kB │ gzip:  4.76 kB
+dist/assets/index-C3eVqHeA.js   340.90 kB │ gzip: 93.45 kB
+
+✓ built in 84ms

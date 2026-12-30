@@ -1,0 +1,21 @@
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.54s
+     Running tests/m00_us_006.rs (target/debug/deps/m00_us_006-26936764e259f811)
+
+running 1 test
+test m06_review_low_1_2_body_limit_is_route_local_and_auth_precedes_body_guards ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.98s
+
+LOW12_GREEN_EXIT=0
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-006-import-export/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running tests/m00_us_006_review_fixes.rs (target/debug/deps/m00_us_006_review_fixes-88f3c6b0cb39c842)
+
+running 1 test
+M06_LOW7 lt_app_execute=3/3 public_execute=0/3 least_priv_user=lt_m06_least_a8c2c984b0aa435f87efff63b53714b4 receipt=3.0000 balance=3.0000 total_cost=37.5000
+test m06_review_low_7_lt_app_execute_grants_and_least_privilege_inventory_write ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.03s
+
+LOW7_GREEN_EXIT=0

@@ -1,0 +1,5 @@
+
+> open-lemontree-web-admin@0.1.0 lint
+> oxlint
+
+sh: oxlint: command not found

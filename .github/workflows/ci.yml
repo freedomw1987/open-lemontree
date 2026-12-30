@@ -1,0 +1,149 @@
+name: CI
+
+# TECH-401 DoD-3：PR 觸發 CI 全綠並驗證 OpenAPI 3.1 規格。
+# Rust job 現已可跑；前端（web-admin/）與 CDK（infra/aws-cdk/）為條件式，
+# 未落地前唔會假報通過（見 ENGINEERING.md §7）。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    name: Rust（fmt / clippy / test / OpenAPI）
+    runs-on: ubuntu-latest
+    services:
+      # M00-US-001 整合測試需要真 PostgreSQL（初始化鎖定、登入、/health 資料庫檢查）
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: lemon
+          POSTGRES_PASSWORD: lemon
+          POSTGRES_DB: lemon
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lemon -d lemon"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: cargo fmt --check
+        run: cargo fmt --all --check
+
+      - name: cargo clippy -D warnings
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: cargo test
+        env:
+          TEST_DATABASE_URL: postgres://lemon:lemon@localhost:5432/lemon
+        run: cargo test --workspace
+
+      - name: 生成 OpenAPI 3.1 規格
+        run: cargo run -q -p lt-api --bin gen-openapi -- openapi/openapi.json
+
+      - name: 防止 OpenAPI 與路由代碼漂移
+        run: git diff --exit-code openapi/openapi.json
+
+      - name: 驗證 OpenAPI 3.1（Redocly validator）
+        run: npx --yes @redocly/cli@2 lint --config openapi/redocly.yaml openapi/openapi.json
+
+      - name: 上傳 OpenAPI 規格（供前端／Plugin SDK 生成型別）
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openapi-spec
+          path: openapi/openapi.json
+
+  frontend:
+    name: 前端 typecheck / lint / test
+    runs-on: ubuntu-latest
+    needs: rust
+    if: ${{ hashFiles('web-admin/package.json') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.18"
+          cache: npm
+          cache-dependency-path: web-admin/package-lock.json
+      - name: npm ci
+        run: npm ci
+        working-directory: web-admin
+      - name: typecheck
+        run: npm run typecheck --if-present
+        working-directory: web-admin
+      - name: lint
+        run: npm run lint --if-present
+        working-directory: web-admin
+      - name: test
+        run: npm run test --if-present
+        working-directory: web-admin
+
+  frontend-pos:
+    name: POS 前端 typecheck / lint / test / build
+    runs-on: ubuntu-latest
+    needs: rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.18"
+          cache: npm
+          cache-dependency-path: pos-terminal/package-lock.json
+      - name: npm ci
+        run: npm ci
+        working-directory: pos-terminal
+      - name: typecheck
+        run: npm run typecheck
+        working-directory: pos-terminal
+      - name: lint
+        run: npm run lint
+        working-directory: pos-terminal
+      - name: test
+        run: npm test
+        working-directory: pos-terminal
+      - name: build
+        run: npm run build
+        working-directory: pos-terminal
+      - name: print smoke（Chrome 缺失會明確失敗）
+        run: CHROME_PATH="$(command -v google-chrome)" npm run test:print
+        working-directory: pos-terminal
+
+  cdk-synth:
+    name: AWS CDK synth
+    runs-on: ubuntu-latest
+    needs: rust
+    if: ${{ hashFiles('infra/aws-cdk/package.json') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: infra/aws-cdk/package-lock.json
+      - name: npm ci
+        run: npm ci
+        working-directory: infra/aws-cdk
+      - name: cdk synth
+        run: npx cdk synth --quiet
+        working-directory: infra/aws-cdk

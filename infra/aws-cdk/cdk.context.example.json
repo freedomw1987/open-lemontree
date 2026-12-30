@@ -1,0 +1,8 @@
+{
+  "stage": "dev",
+  "domainName": "dev.open-lemontree.example.invalid",
+  "databaseName": "lemon",
+  "apiImageUri": "open-lemontree/api:latest",
+  "webImageUri": "open-lemontree/web:latest",
+  "createBackupBucket": false
+}

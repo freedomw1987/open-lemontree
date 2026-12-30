@@ -1,0 +1,132 @@
+--- /tmp/us007-fix4-baseline/plugin-quickstart.md	2026-12-29 04:13:03
++++ guides/plugin-quickstart.md	2026-12-29 04:14:47
+@@ -2,7 +2,7 @@
+ 
+ 目標是在約 5 分鐘內啟動隨附的 **Jewelry GIA** Node.js 示範插件，理解 Webhook 訂閱、HMAC-SHA256 驗簽、Scoped Token 讀寫 Custom Fields，以及死信重送。你不需要修改 Rust；技術契約以 [plugins/QUICKSTART.md](../plugins/QUICKSTART.md)、[17 類 v1 事件 Schema](../plugins/EVENTS.md) 及[示範插件原始碼](../plugins/examples/jewelry-gia/)為準，本文只提供操作路線。
+ 
+-> **目前核心派送阻塞（2026-12-28 實測，不能略過）**：現行 [lt-server](../crates/lt-api/src/bin/server.rs) 沒有呼叫 `lt_plugins::dispatcher::spawn_worker`。因此正常商品更新只寫入 outbox，沒有背景 worker 將事件派到插件，原裝 `e2e.sh` 亦在觸發事件後等不到紀錄而失敗。下文保留完整操作步驟及真實失敗輸出，並用「直接送出帶真簽名的 Webhook」獨立驗證接收端、HMAC 與 Scoped Token；**這項接收端自測不代表核心 E2E 已通過**。核心須先接回 dispatcher，再把第 6 節作為修復驗收。
++> **核心派送已接通（2026-12-28 實測）**：現行 [lt-server](../crates/lt-api/src/bin/server.rs) 與出貨啟動測試都使用 `lt_api::dispatcher::start_dispatcher`，由背景 worker 消費 outbox。原裝 `e2e.sh` 已真跑至 EXIT 0，得到 `signature_verified=true`、`gia_status=valid` 及 `delivered|attempt_count=1`；壞簽名會回 HTTP 401。第 6 節是核心 E2E 驗收，第 7 節則用「直接送出帶真簽名的 Webhook」獨立驗證接收端、HMAC 與 Scoped Token；兩者用途不同，不要把接收端自測當成核心 E2E 的替代品。
+ 
+ ## 1. 前置需求
+ 
+@@ -143,7 +143,7 @@
+ 
+ 需要容器部署時，可直接使用示範目錄自己的 [Dockerfile](../plugins/examples/jewelry-gia/Dockerfile) 與 [docker-compose.yml](../plugins/examples/jewelry-gia/docker-compose.yml)；它不是 root Compose 的一部分，並仍需正確設定 Core URL、secret 與 token。
+ 
+-## 6. 觸發核心事件：修復前後都要跑的驗收
++## 6. 觸發核心事件：核心派送驗收
+ 
+ ```bash
+ curl -fsS -X PUT "$LT_CORE/api/v1/catalog/products/$PRODUCT_ID" \
+@@ -163,14 +163,14 @@
+ fi
+ ```
+ 
+-目前真實輸出是：
++核心 dispatcher 啟動後的實測輸出是：
+ 
+ ```text
+ GIA Diamond Ring Updated
+-CORE_DISPATCH_BLOCKED: no verified record after 20s
++{"recorded_at":"2026-12-28T19:16:38.998Z","event_id":"1ff2a7cf-a329-48fc-bce1-4e5ddb577cf6","product_id":"4ae03e05-df32-4227-b55b-02971f2ee7f4","certificate":"GIA-24891022","signature_verified":true,"action":"verified","result":"valid","reason":"format_ok"}
+ ```
+ 
+-原裝 [e2e.sh](../plugins/examples/jewelry-gia/e2e.sh) 的獨立執行亦得到 `Plugin did not produce verified execution record`。修復 dispatcher 啟動後，本節才應出現 `"signature_verified":true`；屆時核心更新仍是非同步，HTTP 更新成功不代表 Webhook 已送達。
++原裝 [e2e.sh](../plugins/examples/jewelry-gia/e2e.sh) 亦已獨立跑至 EXIT 0：`signature_verified=true`、商品 `gia_status=valid`，delivery log 為 `product.updated | delivered | 1`，壞簽名回 HTTP 401。核心更新仍是非同步，HTTP 更新成功不代表 Webhook 已送達；若 20 秒內未見紀錄，應保留 `CORE_DISPATCH_BLOCKED` 輸出並檢查 worker 與 delivery log。
+ 
+ ## 7. 用真 secret 驗 HMAC，並自測接收端
+ 
+@@ -233,21 +233,21 @@
+ python_signature_verified=true
+ ```
+ 
+-再把同一份 raw body 與真簽名直接送到示範接收端。這會令插件以 Scoped Token 讀商品、判斷 `GIA-` 加八位數字、寫回 `gia_status=valid`，並留下 JSONL 證據：
++再把同一份 raw body 與真簽名直接送到示範接收端。插件會以 Scoped Token 讀商品；若照順序已完成第 6 節，商品已有 `gia_status=valid`，所以這次是**重複檢核**，回 `already_checked`，不會再寫一次 `verified`。若獨立跳到本節、商品尚未有 `gia_status`，才會判斷 `GIA-` 加八位數字、寫回狀態並記 `verified`：
+ 
+ ```bash
+ curl -fsS -X POST "http://127.0.0.1:$PLUGIN_PORT/webhook" \
+   -H 'Content-Type: application/json' \
+   -H "X-LT-Timestamp: $TIMESTAMP" -H "X-LT-Signature: $SIGNATURE" \
+   --data-binary "$BODY"
+-grep '"action":"verified"' "$RECORD_FILE"
++grep '"action":"already_checked"' "$RECORD_FILE"
+ ```
+ 
+-本次實際回應及紀錄：
++照第 6 → 7 節順序執行時，實際回應及紀錄如下（`recorded_at` 會是本次執行時間）：
+ 
+ ```json
+-{"event_id":"00000000-0000-4000-8000-000000000402","product_id":"5030cfff-adde-4da3-ba55-6213cc036472","action":"verified","result":"valid","reason":"format_ok","signature_verified":true}
+-{"recorded_at":"2026-12-28T19:05:14.194Z","event_id":"00000000-0000-4000-8000-000000000402","product_id":"5030cfff-adde-4da3-ba55-6213cc036472","certificate":"GIA-24891022","signature_verified":true,"action":"verified","result":"valid","reason":"format_ok"}
++{"event_id":"00000000-0000-4000-8000-000000000402","product_id":"5030cfff-adde-4da3-ba55-6213cc036472","action":"already_checked","signature_verified":true}
++{"recorded_at":"<本次執行時間>","event_id":"00000000-0000-4000-8000-000000000402","product_id":"5030cfff-adde-4da3-ba55-6213cc036472","signature_verified":true,"action":"already_checked","result":"valid"}
+ ```
+ 
+ 生產接收端應在解析 JSON **之前**保留 raw body、驗時間戳與簽名，並以 constant-time comparison 比較 digest；不要只檢查 `X-LT-Signature` 是否存在。
+@@ -344,7 +344,7 @@
+ fi
+ ```
+ 
+-目前由於第 6 節的核心 dispatcher 阻塞，實測只能得到 `dead_letter_total=0` 與 `RESEND_NOT_RUN: no dead_letter`；**成功重送尚未完成端到端驗證**。修復後應先令 endpoint 回 500 或離線，確認 retries→dead letter，再恢復 endpoint 並重送；不要直接改資料庫狀態冒充運維演練。
++核心真 server 已完成端到端驗證：endpoint 連續四次回 500 後，delivery 經有界退避進入 `dead_letter`；恢復 endpoint 並手動重送，第 5 次得到 HTTP 200，最終為 `delivered`，且保留原 `event_id`。自行演練時亦應先令 endpoint 回 500 或離線，確認 retries→dead letter，再恢復 endpoint 並重送；不要直接改資料庫狀態冒充運維演練。
+ 
+ 撤銷 token 會即時生效；本段會令之後的插件 API 呼叫回 403，因此放在最後：
+ 
+@@ -367,7 +367,7 @@
+ 
+ ## 10. 部署前必讀的安全與一致性限制
+ 
+-1. **`lt_app` 目前可讀 `plugin_secrets`（已知高風險限制）**：[docker/runtime-role-grants.sql](../docker/runtime-role-grants.sql) 對全 schema 所有 tables 做 blanket `SELECT, INSERT, UPDATE, DELETE` grant。因此在文件化 provisioning 路徑下，即使 migration 對 secrets 另有 ACL，`lt_app` 仍能讀 `plugin_secrets`；least-privilege 硬化尚未完成，不能把現狀描述成 secret 對 HTTP runtime 不可讀。
+-2. **HMAC secret at rest 不是應用層加密**：[plugins migration](../crates/lt-plugins/migrations/0001_plugins_init.sql) 將 64 位小寫 hex secret 以 text 存在獨立 `plugin_secrets` 表。API 只在建立時回一次、後續不讀回，與 token 只存 SHA-256 hash 是兩回事；資料庫擁有者、上述 blanket grant 身份及可讀備份的人都可能接觸明文。上生產前須完成權限硬化、備份加密／存取控制與 secret rotation 設計。
+-3. **非同步不是即時保證**：主交易只追加 outbox，不等 Webhook 成功。但目前 server 更完全沒有啟動 dispatcher（第 6 節），所以不可將「非同步」誤當成「稍後一定送達」；須先修復並監察 outbox／delivery。
++1. **D-2 least-privilege 已落地，但舊 volume 必須重跑 provisioning**：現行 [docker/runtime-role-grants.sql](../docker/runtime-role-grants.sql) 會先撤走舊 blanket table ACL，再按表／欄授權；`plugin_secrets` 對 `lt_app` 是零 table grant，`plugins.api_key_hash`、token hash 與一次性 claim token 也不可讀。只更新 SQL 檔不會撤走舊資料庫已存在的 ACL，因此未完成重跑的舊部署不可視為已硬化。
++2. **HMAC secret at rest 不是應用層加密**：[plugins migration](../crates/lt-plugins/migrations/0001_plugins_init.sql) 將 64 位小寫 hex secret 以 text 存在獨立 `plugin_secrets` 表。API 只在建立時回一次、後續不讀回，與 token 只存 SHA-256 hash 是兩回事；資料庫擁有者、尚未完成 D-2 權限撤收的舊 runtime 身份及可讀備份的人都可能接觸明文。上生產前仍須完成舊 volume provisioning、備份加密／存取控制與 secret rotation 設計。
++3. **非同步不是即時保證**：主交易只追加 outbox，不等 Webhook 成功；server 雖已啟動 dispatcher，仍須監察 worker、outbox／delivery、退避與死信，不可將「非同步」誤當成有即時送達 SLA。
+ 4. **診斷不可把 `null` 當零**：企業診斷目前仍未接入 Webhook failure rate；請同時查投遞日誌及核心 worker 狀態，詳見 [企業支援說明](enterprise-support.md)。
+--- /tmp/us007-fix4-baseline/enterprise-support.md	2026-12-29 04:13:03
++++ guides/enterprise-support.md	2026-12-29 04:15:07
+@@ -53,7 +53,7 @@
+ 3. 最近備份 manifest、SHA-256 與恢復演練結果；不要提交密碼、私鑰、JWT、API token、HMAC secret 或完整 DB URL。
+ 4. 離線授權客戶只提供 License tier／state／到期／寬限資訊；不必開放外網授權連線。
+ 5. Webhook 問題附 `GET /api/v1/webhooks/deliveries` 的狀態、attempt count 與錯誤摘要；**診斷回應中的 `webhook.failure_rate=null` 不是零失敗**。目前企業診斷仍標示 Webhook failure rate 未接入，outbox 亦沒有 `failed` 狀態，其 `failed=null` 同樣不可當 `0`。
+-6. 插件上線前先讀 [插件快速上手的安全限制](plugin-quickstart.md)：目前核心 server 未啟動 dispatcher，且文件化 blanket grant 令 `lt_app` 可讀 `plugin_secrets`；這些是待修復／硬化事項，不是 SLA 可以掩蓋的產品現況。
++6. 插件上線前先讀 [插件快速上手的安全限制](plugin-quickstart.md)：核心 server 已啟動 dispatcher，D-2 權威 provisioning 亦已撤走 blanket grant 並禁止 `lt_app` 讀 `plugin_secrets`；舊 volume 必須重跑 provisioning 才會撤走既有 ACL。Webhook 仍是非同步、secret at rest 仍非應用層加密，這些運維邊界不是 SLA 可以掩蓋的產品現況。
+ 
+ `GET /api/v1/enterprise/backup-guide` 只回 `pg_dump` custom-format、`pg_restore --list` 與 SHA-256 **指引**，`destructive_command_executed=false`；API 不會代客執行備份、還原或破壞性指令。實際 RPO／RTO、備份保留及恢復演練頻率請填入第 2 節合約欄位。
+ 
+@@ -66,7 +66,7 @@
+ - 有支援範圍、升級／安全修復政策及對應有效 EE License feature；
+ - 不把社群、合作夥伴或客戶自行開發插件重新包裝成「官方」。
+ 
+-**目前 repository 沒有任何官方企業行業插件，`official_plugins` feature flag 仍為 `available=false`／`enabled=false`。** CE 已有標準插件框架；[Jewelry GIA 示範插件](../plugins/examples/jewelry-gia/) 是 Apache-2.0 CE 示例，用來展示 Webhook、HMAC、Scoped Token 與 Custom Fields，**不是官方企業插件，也不附商業支援承諾**。插件安裝與目前阻塞請以 [插件快速上手](plugin-quickstart.md) 為準。
++**目前 repository 沒有任何官方企業行業插件，`official_plugins` feature flag 仍為 `available=false`／`enabled=false`。** CE 已有標準插件框架；[Jewelry GIA 示範插件](../plugins/examples/jewelry-gia/) 是 Apache-2.0 CE 示例，用來展示 Webhook、HMAC、Scoped Token 與 Custom Fields，**不是官方企業插件，也不附商業支援承諾**。插件安裝與現行派送／安全限制請以 [插件快速上手](plugin-quickstart.md) 為準。
+ 
+ | 插件服務欄位 | 發佈前填寫 |
+ | --- | --- |
+@@ -124,7 +124,7 @@
+ 
+ | 選項 | 適用場景與入口 | 企業待填／必查事項 |
+ | --- | --- | --- |
+-| Docker Compose 自託管 | 單組織、自管 PostgreSQL／API／Web；依 [5 分鐘自託管指南](self-host-5min.md)。首次 build 時間與之後啟動時間不同。 | `<主機、網絡、備份、監控、更新責任>`；least-privilege runtime role 是 opt-in，且現有 blanket grant 限制須先評估。 |
++| Docker Compose 自託管 | 單組織、自管 PostgreSQL／API／Web；依 [5 分鐘自託管指南](self-host-5min.md)。首次 build 時間與之後啟動時間不同。 | `<主機、網絡、備份、監控、更新責任>`；least-privilege runtime role 是 opt-in，D-2 已提供逐表／逐欄白名單，舊 volume 須重跑 provisioning 撤走既有 blanket ACL。 |
+ | AWS CDK `stage=prod` | ECS Fargate、私有 RDS、HTTPS ALB、Secrets Manager 與 CloudWatch；依 [AWS CDK 部署指南](aws-cdk-deploy.md) 及 [DEPLOY.md](../infra/aws-cdk/DEPLOY.md)。 | `prod` 預設雙 tasks、RDS Multi-AZ／encryption／7 日 backups、deletion protection 與 RETAIN；映像用 immutable digest。真 AWS 部署須由 operator 驗證，synth 不等同 live deploy。 |
+ | 離線／私網 EE | EE build＋本地 License 驗證；設定與秘密邊界見 [lt-enterprise README](../crates/lt-enterprise/README.md)。 | `<public key／License 交付、寬限、審計 HMAC secret、trusted proxy>`；不需要外網授權伺服器。 |
+ 
+@@ -134,6 +134,6 @@
+ 
+ - [ ] 所有 `<尖括號>` 已填寫並由商務／法務／技術簽核；沒有虛構 SLA、聯絡方式或價格。
+ - [ ] 沒有把 CE 示範插件稱為官方企業插件，也沒有把 SSO／官方插件邊界稱為已交付功能。
+-- [ ] 已如實保留目前插件 dispatcher、secret 權限及診斷 `null` 限制；修復後更新而非靜默刪除歷史證據。
++- [ ] 已如實說明插件 dispatcher 已接入、D-2 secret 權限硬化與舊 volume 重跑要求，以及診斷 `null` 限制；後續修復亦要更新而非靜默刪除歷史證據。
+ - [ ] 遷移範圍以真 DDL、live profiling 與對帳驗收為準，沒有承諾完整歷史遷移。
+ - [ ] 安全通報連到 [SECURITY.md](../SECURITY.md)；授權條款與 [LICENSE](../LICENSE) 的 CE／EE 邊界一致。
+--- /tmp/us007-fix4-baseline/guides-README.md	2026-12-29 04:13:03
++++ guides/README.md	2026-12-29 04:14:55
+@@ -14,6 +14,6 @@
+ - **TECH-402a（已交付）**：DoD-1 的 `LICENSE`／`CONTRIBUTING.md`／`SECURITY.md`／`CODE_OF_CONDUCT.md`，以及 DoD-2 的 **5 分鐘 Docker 自託管指南**與 **AWS CDK 部署指南**。
+ - **TECH-402b（已交付）**：DoD-2 的**非 Rust 開發者插件快速上手指南**，以及 DoD-3 的**企業支援服務說明頁模板**（SLA／官方行業插件／舊系統遷移／CE vs EE／企業部署）。
+ 
+-文件驗證時發現現行 `lt-server` 未啟動插件 dispatcher，因此核心 Webhook E2E 仍受阻；插件指南已保留真實失敗輸出與可獨立驗證的 HMAC／Scoped Token 步驟，不把文件完成等同該程式缺陷已修復。
++現行 `lt-server` 已啟動插件 dispatcher，核心 Webhook E2E 已真跑綠：原裝 `e2e.sh` EXIT 0，得到 `signature_verified=true`、`gia_status=valid` 及 `delivered|attempt_count=1`。插件指南保留核心驗收與可獨立驗證的 HMAC／Scoped Token 步驟，並如實記錄非同步派送、secret 權限與其他已知限制。
+ 
+ 參與開發請先讀 [CONTRIBUTING.md](../CONTRIBUTING.md)。安全問題請依 [SECURITY.md](../SECURITY.md) 私下通報，不要放入公開部署 issue。

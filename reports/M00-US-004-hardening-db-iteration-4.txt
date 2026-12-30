@@ -1,0 +1,10 @@
+   Compiling lt-inventory v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-inventory)
+   Compiling lt-api v0.1.0 (/Users/apple/orca/workspaces/open-lemontree/us-004-inventory/crates/lt-api)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.19s
+     Running tests/m00_us_004.rs (target/debug/deps/m00_us_004-fb27e2ccc4dd6013)
+
+running 1 test
+test m04_m01_m02_m03_m10_raw_sql_cannot_forge_ledger_layers_status_or_truncate ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.95s
+

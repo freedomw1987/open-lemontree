@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC — M00-US-006</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; color: #1f2937; max-width: 860px; margin: 24px auto; padding: 0 20px; }
+    h1 { font-size: 1.4rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; }
+    h2 { font-size: 1.15rem; margin-top: 24px; color: #111827; border-left: 4px solid #2563eb; padding-left: 10px; }
+    h3 { font-size: 1rem; margin: 16px 0 6px; color: #1e40af; }
+    ul { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .ac-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; break-inside: avoid; }
+    .dod-list { list-style: none; padding-left: 4px; }
+    .dod-list li::before { content: "☐ "; font-weight: bold; }
+    @media print {
+      body { max-width: 100%; margin: 0; padding: 0; font-size: 11pt; color: #000; }
+      .ac-card { border: 1px solid #999; page-break-inside: avoid; }
+      code { background: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Acceptance Criteria — M00-US-006</h1>
+
+  <h2>Given-When-Then</h2>
+  <div class="ac-card">
+    <h3>AC-1：匯入前乾跑驗證（Dry-Run）與逐行錯誤報告</h3>
+    <ul>
+      <li><strong>Given</strong> 企業 IT 上傳一份包含 100 筆商品的 CSV／JSON 檔案，其中第 12 行缺少必填 SKU、第 45 行售價為負數</li>
+      <li><strong>When</strong> 執行匯入預覽驗證（Dry-Run）</li>
+      <li><strong>Then</strong> 系統不寫入任何正式資料，並回傳結構化錯誤清單（含行號、欄位名、錯誤原因與可匯入筆數摘要）</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-2：通過驗證後批次匯入主數據與期初庫存</h3>
+    <ul>
+      <li><strong>Given</strong> 一份通過驗證的商品、客戶與期初庫存 CSV／JSON 檔案</li>
+      <li><strong>When</strong> 企業 IT 確認執行匯入</li>
+      <li><strong>Then</strong> 商品與客戶成功寫入，期初庫存自動轉換為對應倉庫的 <code>opening_balance</code> Stock Ledger 入庫流水，所有餘額與流水帳 100% 一致</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-3：標準格式資料匯出</h3>
+    <ul>
+      <li><strong>Given</strong> 系統內已有商品目錄、客戶名單與當前倉庫庫存</li>
+      <li><strong>When</strong> 具匯出權限的管理員選擇匯出 CSV 或 JSON（含自定義欄位）</li>
+      <li><strong>Then</strong> 系統產出符合標準範本格式且可被本系統重新匯入的檔案，UTF-8 編碼正確無中文亂碼</li>
+    </ul>
+  </div>
+  <div class="ac-card">
+    <h3>AC-4：單批次大小限制與失敗保護</h3>
+    <ul>
+      <li><strong>Given</strong> 上傳超過上限（如 &gt; 10MB 或非法格式）的檔案</li>
+      <li><strong>When</strong> 提交匯入 API</li>
+      <li><strong>Then</strong> 系統立即拒絕並回傳明確 HTTP 413／400 錯誤訊息，不造成記憶體暴漲或資料庫鎖死</li>
+    </ul>
+  </div>
+
+  <h2>Definition of Done (DoD)</h2>
+  <ul class="dod-list">
+    <li>提供商品、客戶、期初庫存三類官方 CSV／JSON 範本檔下載</li>
+    <li>期初庫存匯入必須透過 Stock Ledger 引擎寫入，遵守不可變流水規則</li>
+    <li>實作 Dry-Run 預覽與正式匯入的交易保護（支援整批原子或明確部分回報模式）</li>
+    <li>涵蓋中文編碼（UTF-8 with/without BOM）、自定義欄位映射及異常格式測試</li>
+    <li>匯入／匯出操作記錄操作人與時間，預留寫入 Audit Log 事件</li>
+  </ul>
+</body>
+</html>

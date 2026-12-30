@@ -1,0 +1,7 @@
+wrote openapi/openapi.json
+validating ../openapi/openapi.json...
+../openapi/openapi.json: validated in 46ms
+
+Woohoo! Your API description is valid. 🎉
+
+wrote /tmp/M00-US-006-openapi.json

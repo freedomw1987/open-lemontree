@@ -1,0 +1,42 @@
+[package]
+name = "spike501-proto"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# SPIKE-501 最小驗證原型：只驗證技術棧假設，非正式產品代碼（正式骨架由 TECH-401 建立）
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+rust_decimal = { version = "1", features = ["db-postgres", "serde-with-str"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.9", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "macros",
+    "json",
+    "rust_decimal",
+    "chrono",
+    "uuid",
+] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+debug = false
+opt-level = 3
+
+[[bin]]
+name = "seed"
+path = "src/bin/seed.rs"
+
+[[bin]]
+name = "bench_jsonb"
+path = "src/bin/bench_jsonb.rs"
+
+[[bin]]
+name = "bench_concurrency"
+path = "src/bin/bench_concurrency.rs"

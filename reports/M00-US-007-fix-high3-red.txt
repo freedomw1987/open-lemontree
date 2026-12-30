@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/m00_us_007.rs (target/debug/deps/m00_us_007-20c913b2f39d6296)
+
+running 1 test
+
+thread 'm07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets' (11351713) panicked at crates/lt-api/tests/m00_us_007.rs:1145:10:
+runtime 直插 plugins 必須 permission denied: PgQueryResult { rows_affected: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test m07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets ... FAILED
+
+failures:
+
+failures:
+    m07_fix_high3_runtime_cannot_write_plugins_or_read_signing_secrets
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.93s
+
+error: test failed, to rerun pass `-p lt-api --test m00_us_007`

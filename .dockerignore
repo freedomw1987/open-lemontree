@@ -1,0 +1,15 @@
+# 建置 API 映像時排除（縮小 context、避免把本機產物帶入映像）
+target/
+**/node_modules/
+**/dist/
+.git/
+.github/
+.agents/
+docs/
+prototype/
+spikes/
+openapi/
+docker-compose.yml
+README.md
+.env
+.env.local
